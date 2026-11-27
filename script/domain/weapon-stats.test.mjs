@@ -14,7 +14,7 @@ const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-8
 const contribution = (id, refinement = 1, stats = {}) => weaponContributions(weapons[id], weaponCurves, { level: 90, ascension: 6, refinement, stats });
 
 test('every catalogued weapon resolves all legal levels, both sides of ascensions and legal refinements', () => {
-    assert.equal(Object.keys(weapons).length, 255);
+    assert.equal(Object.keys(weapons).length, 256);
     assert.deepEqual(validateWeaponCatalog(catalog.generated), []);
     let combinations = 0;
     for (const w of Object.values(weapons)) {

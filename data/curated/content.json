@@ -887,7 +887,8 @@
     ],
     "10000109": [
       "monoStat.EM",
-      "supp.EM"
+      "supp.EM",
+      "carryNoEle.EM"
     ],
     "10000110": [
       "supp.ATK",
@@ -975,6 +976,16 @@
       "carryEMNoEle.ATK",
       "carryERNoEle.ATK",
       "carryEMERNoEle.ATK"
+    ],
+    "10000136": [
+      "carryNoEle.EM",
+      "carryERNoEle.EM"
+    ],
+    "10000137": [
+      "supp.ATK",
+      "monoStat.ATK",
+      "suppFav.ATK",
+      "monoStatFav.ATK"
     ],
     "10000140": [
       "monoStat.HP",

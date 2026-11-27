@@ -14,7 +14,7 @@ const close = (a, b) => assert.ok(Math.abs(a - b) < 1e-8, `${a} != ${b}`);
 const character = (id, level, ascension) => characterStatsAtLevel(g.characters[id], g.characterCurves, level, ascension);
 
 test('all character variants have complete legal levels, ascensions and extended level data', () => {
-    assert.equal(Object.keys(g.characters).length, 156);
+    assert.equal(Object.keys(g.characters).length, 158);
     assert.deepEqual(validateCharacterAndSetCatalog(g), []);
     let combinations = 0;
     for (const c of Object.values(g.characters)) {
@@ -92,6 +92,10 @@ test('importer reads mastery from the avatar source, defaults omitted zero and r
         extraLevels: [{ DEJBOJMHHJB: 90, BBPEGJLEEEC: 95 }, { DEJBOJMHHJB: 95, BBPEGJLEEEC: 100 }] };
     const imported = () => buildCharacterStats({ 1: {} }, source, {}).characters[1].progression.innateStats.FIGHT_PROP_ELEMENT_MASTERY;
     assert.equal(imported(), 0);
+    avatar.AOBCHLDFLOD = 200;
+    source.extraLevels = [{ DEBJGHMLJKG: 90, IICJAJNFIOC: 95 }, { DEBJGHMLJKG: 95, IICJAJNFIOC: 100 }];
+    assert.equal(imported(), 200);
+    delete avatar.AOBCHLDFLOD;
     for (const value of [0, 100, 200, 75]) { avatar.elementMastery = value; assert.equal(imported(), value); }
     for (const value of [-1, '100', NaN, Infinity]) { avatar.elementMastery = value; assert.throws(imported, /Invalid character innate stat/); }
 });
