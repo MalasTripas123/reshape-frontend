@@ -9,13 +9,17 @@ let quickGrid;
 let visibilityFrame;
 const requestedBanners = new Set();
 
-export function initCharacterGrids() {
+export function initCharacterGrids(selectCharacter) {
     mainGrid = document.getElementById('char-grid');
     quickPicker = document.getElementById('quick-character-picker');
     quickGrid = document.getElementById('quick-char-grid');
     window.addEventListener('scroll', scheduleVisibilityUpdate, { passive: true });
     window.addEventListener('resize', scheduleVisibilityUpdate);
     for (const grid of [mainGrid, quickGrid]) {
+        grid.addEventListener('click', event => {
+            const button = event.target.closest('.char-btn');
+            if (button) selectCharacter(Number(button.dataset.id), grid === mainGrid);
+        });
         grid.addEventListener('pointerover', preloadBanner);
         grid.addEventListener('focusin', preloadBanner);
     }

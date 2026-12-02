@@ -6,9 +6,7 @@ const SUPPORTED_LANGUAGES = ['es', 'en'];
 const translations = {
     es: {
         app: {
-            tagline: 'Optimiza los artefactos de tus personajes de Genshin Impact',
-            description: 'Calcula el máximo de substats posibles según los requerimientos de la build',
-            promise: 'Averigua cuánto margen de mejora tienen tus personajes',
+            tagline: 'Revisa tus artefactos y descubre cuánto puedes mejorar tu build.',
         },
         controls: {
             theme: 'Tema',
@@ -185,9 +183,7 @@ const translations = {
     },
     en: {
         app: {
-            tagline: 'Optimize your Genshin Impact characters’ artifacts',
-            description: 'Calculate the highest possible substat count for your build requirements',
-            promise: 'Find out how much room your characters still have to improve',
+            tagline: 'Review your artifacts and see how much you can improve your build.',
         },
         controls: {
             theme: 'Theme',

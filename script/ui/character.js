@@ -48,20 +48,6 @@ let characterScrollTimer;
 
 export function initCharacterEvents() {
     document.addEventListener('click', (event) => {
-        const charBtn = event.target.closest('.char-btn');
-        if (charBtn) {
-            const id = Number(charBtn.dataset.id);
-            if (charBtn.closest('#quick-character-picker')) {
-                if (id === currentSelectedChar?.avatarId) return;
-                const top = window.scrollY;
-                showCharacter(id, false);
-                window.scrollTo({ top, behavior: 'instant' });
-            } else {
-                showCharacter(id);
-            }
-            return;
-        }
-
         if (event.target.closest('#eq-section .view-toggle-btn')) {
             toggleView();
         }

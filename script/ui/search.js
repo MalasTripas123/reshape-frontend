@@ -10,14 +10,18 @@ import {
     setCurrentSelectedChar
 } from '../state.js';
 import { fetchPlayerProfile, localizeCharacterProfile, normalizeUid, refreshPlayerProfile, validateUid } from '../api/enka-client.js';
+import { catalog } from '../catalog/store.js';
+import { linkedCharacterId } from '../domain/character-link.js';
 import { hideLoading, showLoading } from './loading.js';
 import { requestSectionNavigationSync } from './navigation.js';
 import { showCharacter } from './character.js';
 import { onLanguageChange, t } from './language.js';
 import { renderPlayerCard, renderPlayerStats, renderLastUpdated } from './player-card.js';
-import { initCharacterGrids, renderCharacterGrids } from './character-grid.js';
+import { initCharacterGrids, renderCharacterGrids, syncCharacterGridSelection } from './character-grid.js';
 
 const PROFILE_UID_PARAM = 'uid';
+const PROFILE_CHARACTER_PARAM = 'char';
+let searchRevision = 0;
 let isSearchBusy = false;
 let refreshCooldownTimer = null;
 let refreshCooldownSeconds = 0;
@@ -25,10 +29,10 @@ let isRefreshBusy = false;
 
 // inicia los eventos relevantes de search
 export function initSearchEvents() {
-    initCharacterGrids();
+    initCharacterGrids(selectCharacterFromGrid);
     document.getElementById('btn-search').addEventListener('click', () => searchPlayer());
     document.getElementById('refresh-profile-btn').addEventListener('click', refreshCurrentProfile);
-    window.addEventListener('popstate', handleProfileUrlChange);
+    window.addEventListener('popstate', () => loadProfileFromUrl({ resetEmpty: true }));
     onLanguageChange(refreshVisibleProfileLanguage);
     renderRefreshButton();
     loadProfileFromUrl();
@@ -54,6 +58,7 @@ export async function searchPlayer(options = {}) {
 
     const {
         uid: requestedUid = null,
+        characterReference = '',
         updateUrl = true,
         replaceUrl = false,
         loadingTitle = t('search.loadingSearch'),
@@ -70,6 +75,7 @@ export async function searchPlayer(options = {}) {
         return;
     }
 
+    const revision = ++searchRevision;
     let profile;
     setSearchBusy(true);
 
@@ -77,20 +83,26 @@ export async function searchPlayer(options = {}) {
         showLoading({ title: loadingTitle });
         profile = await fetchPlayerProfile(uid);
     } catch (error) {
-        setSearchError(error.message || t('search.genericError'));
+        if (revision === searchRevision) setSearchError(error.message || t('search.genericError'));
         return;
     } finally {
-        hideLoading();
-        setSearchBusy(false);
+        if (revision === searchRevision) {
+            hideLoading();
+            setSearchBusy(false);
+        }
     }
 
-    applyProfile(profile, { updateUrl, replaceUrl });
+    if (revision !== searchRevision) return;
+    const characterId = applyProfile(profile, { characterReference });
+    if (updateUrl) setProfileUrl(profile.uid, { replace: replaceUrl, characterId });
+    else if (characterReference && !characterId) clearCharacterUrl();
 }
 
 async function refreshCurrentProfile() {
     const uid = normalizeUid(currentPlayerId || document.getElementById('player-id').value);
     if (!uid || isRefreshBusy || refreshCooldownSeconds > 0) return;
 
+    const revision = searchRevision;
     isRefreshBusy = true;
     setSearchError('');
     renderRefreshButton();
@@ -98,10 +110,11 @@ async function refreshCurrentProfile() {
     try {
         showLoading({ title: t('search.loadingRefresh') });
         const profile = await refreshPlayerProfile(uid);
-        applyProfile(profile, { updateUrl: false, keepSelectedCharacter: true });
+        if (revision === searchRevision) applyProfile(profile, { keepSelectedCharacter: true });
     } catch (error) {
+        if (revision !== searchRevision) return;
         if (error.profile) {
-            applyProfile(error.profile, { updateUrl: false, keepSelectedCharacter: true });
+            applyProfile(error.profile, { keepSelectedCharacter: true });
         }
 
         if (error.status === 429) {
@@ -113,24 +126,19 @@ async function refreshCurrentProfile() {
 
         setSearchError(error.message || t('search.genericError'));
     } finally {
-        hideLoading();
+        if (revision === searchRevision) hideLoading();
         isRefreshBusy = false;
         renderRefreshButton();
     }
 }
 
-function applyProfile(profile, {
-    updateUrl = true,
-    replaceUrl = false,
-    keepSelectedCharacter = false,
-} = {}) {
-    const selectedCharacterId = keepSelectedCharacter ? currentSelectedChar?.avatarId ?? null : null;
-
+function applyProfile(profile, { characterReference = '', keepSelectedCharacter = false } = {}) {
+    const reference = keepSelectedCharacter ? currentSelectedChar?.avatarId : characterReference;
+    const characterId = linkedCharacterId(catalog, profile.characters, reference);
     setCurrentPlayerId(profile.uid);
     setCurrentPlayer(profile.player);
     setCharacters(profile.characters);
     setRefreshCooldown(profile.cache?.cooldownSecondsRemaining ?? 0);
-    if (updateUrl) setProfileUrl(profile.uid, { replace: replaceUrl });
 
     document.getElementById('header-section').classList.add('minimized');
     document.getElementById('player-info-bar').style.display = 'flex';
@@ -140,16 +148,32 @@ function applyProfile(profile, {
     document.getElementById('fav-toggle').classList.toggle('active', !!isFav);
 
     document.getElementById('results-area').style.display = 'block';
-    document.getElementById('character-detail').style.display = selectedCharacterId ? 'block' : 'none';
-    if (!selectedCharacterId) { setCurrentSelectedChar(null); syncCharacterTheme(); }
-
     renderCharacterGrids(profile.characters);
+    displayProfileCharacter(characterId, !keepSelectedCharacter);
+    if (keepSelectedCharacter && reference && !characterId) clearCharacterUrl();
+    return characterId;
+}
 
-    if (selectedCharacterId) {
-        showCharacter(selectedCharacterId, false);
+function displayProfileCharacter(id, shouldScroll = true) {
+    if (id) {
+        showCharacter(id, shouldScroll);
+        return;
     }
-
+    document.getElementById('character-detail').style.display = 'none';
+    setCurrentSelectedChar(null);
+    syncCharacterGridSelection();
+    syncCharacterTheme();
     requestSectionNavigationSync();
+}
+
+function selectCharacterFromGrid(id, shouldScroll) {
+    if (!currentPlayerId || !characters.some(character => character.avatarId === id)) return;
+    if (id !== currentSelectedChar?.avatarId) setProfileUrl(currentPlayerId, { characterId: id });
+    else if (!shouldScroll) return;
+
+    const top = window.scrollY;
+    showCharacter(id, shouldScroll);
+    if (!shouldScroll) window.scrollTo({ top, behavior: 'instant' });
 }
 
 function refreshVisibleProfileLanguage() {
@@ -214,6 +238,9 @@ function renderRefreshButton() {
 
 // reinicia la busqueda dejando los elementos relevantes en sus respectivos valores iniciales
 export function resetSearch({ updateUrl = true } = {}) {
+    ++searchRevision;
+    if (isSearchBusy || isRefreshBusy) hideLoading();
+    setSearchBusy(false);
     document.getElementById('header-section').classList.remove('minimized');
     document.getElementById('results-area').style.display = 'none';
     document.getElementById('character-detail').style.display = 'none';
@@ -230,43 +257,49 @@ export function resetSearch({ updateUrl = true } = {}) {
     requestSectionNavigationSync();
 }
 
-function loadProfileFromUrl() {
-    const uid = getProfileUidFromUrl();
-    if (!uid) return;
-
-    searchPlayer({
-        uid,
-        updateUrl: false,
-        loadingTitle: t('search.loadingProfile'),
-    });
-}
-
-function handleProfileUrlChange() {
-    const uid = getProfileUidFromUrl();
-
+function loadProfileFromUrl({ resetEmpty = false } = {}) {
+    const params = new URLSearchParams(window.location.search);
+    const uid = normalizeUid(params.get(PROFILE_UID_PARAM));
+    const characterReference = params.get(PROFILE_CHARACTER_PARAM) ?? '';
     if (!uid) {
-        resetSearch({ updateUrl: false });
+        if (resetEmpty) resetSearch({ updateUrl: false });
+        return;
+    }
+    if (uid === currentPlayerId) {
+        if (isSearchBusy) {
+            ++searchRevision;
+            hideLoading();
+            setSearchBusy(false);
+        }
+        document.getElementById('player-id').value = uid;
+        setSearchError('');
+        const characterId = linkedCharacterId(catalog, characters, characterReference);
+        displayProfileCharacter(characterId);
+        if (params.has(PROFILE_CHARACTER_PARAM) && !characterId) clearCharacterUrl();
         return;
     }
 
     searchPlayer({
         uid,
+        characterReference,
         updateUrl: false,
         loadingTitle: t('search.loadingProfile'),
     });
 }
 
-function getProfileUidFromUrl() {
-    const params = new URLSearchParams(window.location.search);
-    return normalizeUid(params.get(PROFILE_UID_PARAM));
-}
-
-function setProfileUrl(uid, { replace = false } = {}) {
+function setProfileUrl(uid, { replace = false, characterId = null } = {}) {
     const url = new URL(window.location.href);
     url.search = '';
     url.searchParams.set(PROFILE_UID_PARAM, uid);
+    if (characterId) url.searchParams.set(PROFILE_CHARACTER_PARAM, characterId);
     url.hash = '';
     updateHistoryUrl(url, { replace });
+}
+
+function clearCharacterUrl() {
+    const url = new URL(window.location.href);
+    url.searchParams.delete(PROFILE_CHARACTER_PARAM);
+    updateHistoryUrl(url, { replace: true });
 }
 
 function clearProfileUrl({ replace = false } = {}) {
