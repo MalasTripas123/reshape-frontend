@@ -69,6 +69,8 @@ assert.equal(calculateCritValue(electroGoblet), 25.6);
 
 const analysis = analyzeArtifact(electroGoblet, dpsStats, true);
 assert.equal(analysis.currentRv, 440);
+assert.equal(analysis.currentRolls, 5);
+assert.equal(analysis.initialSubstats, 4);
 assert.equal(analysis.currentMaxRolls, 8);
 assert.equal(analysis.theoreticalMaxRolls, 9);
 assert.equal(analysis.usefulSubstats.length, 3);
@@ -89,3 +91,28 @@ assert.equal(getMaxUsefulSubstats('corona', new Set(['ATK', 'DEF'])), 2);
 assert.equal(getMaxUsefulSubstats('copa', new Set(['HP%', 'ATK%', 'DEF%', 'CR', 'CD', 'EM', 'ER', 'HP', 'ATK', 'DEF'])), 4);
 assert.equal(countArtifactStats([electroGoblet], new Set(['DEF%'])).count, 0);
 assert.equal(countArtifactStats([electroGoblet], new Set(['DEF'])).count, 1);
+
+// Includes each useful base roll and each upgrade. A fourth selected substat
+// unlocks its base roll; three-start pieces have four upgrades instead of five.
+const flower = {
+    type: 'Flor', mainStat: 'HP', totalRolls: 9,
+    subStats: [['CR', 3], ['CD', 2], ['EM', 2], ['ER', 2]].map(([subStatName, count]) => ({
+        subStatName, upgrades: Array.from({ length: count }, () => ({ value: 1, rv: 100 })),
+    })),
+};
+const mityaStats = new Set(['CR', 'CD', 'EM']);
+const flowerAnalysis = analyzeArtifact(flower, mityaStats);
+assert.equal(flowerAnalysis.currentRolls, 7);
+assert.equal(flowerAnalysis.currentMaxRolls, 8);
+assert.equal(flowerAnalysis.currentRolls, countArtifactStats([flower], mityaStats).count);
+const withRecharge = analyzeArtifact(flower, new Set([...mityaStats, 'ER']));
+assert.equal(withRecharge.currentRolls, 9);
+assert.equal(withRecharge.currentMaxRolls, 9);
+const threeStart = { ...flower, totalRolls: 8, subStats: flower.subStats.map(stat => stat.subStatName === 'ER' ? { ...stat, upgrades: stat.upgrades.slice(0, 1) } : stat) };
+const threeStartAnalysis = analyzeArtifact(threeStart, mityaStats);
+assert.equal(threeStartAnalysis.initialSubstats, 3);
+assert.equal(threeStartAnalysis.currentRolls, 7);
+assert.equal(threeStartAnalysis.currentMaxRolls, 7);
+assert.equal(analyzeArtifact(threeStart, new Set([...mityaStats, 'ER'])).currentMaxRolls, 8);
+assert.equal(analyzeArtifact(flower, []).currentRolls, 0);
+assert.equal(analyzeArtifact(flower, []).currentMaxRolls, 0);

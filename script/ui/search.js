@@ -15,6 +15,7 @@ import { requestSectionNavigationSync } from './navigation.js';
 import { showCharacter } from './character.js';
 import { onLanguageChange, t } from './language.js';
 import { renderPlayerCard, renderPlayerStats, renderLastUpdated } from './player-card.js';
+import { initCharacterGrids, renderCharacterGrids } from './character-grid.js';
 
 const PROFILE_UID_PARAM = 'uid';
 let isSearchBusy = false;
@@ -24,6 +25,7 @@ let isRefreshBusy = false;
 
 // inicia los eventos relevantes de search
 export function initSearchEvents() {
+    initCharacterGrids();
     document.getElementById('btn-search').addEventListener('click', () => searchPlayer());
     document.getElementById('refresh-profile-btn').addEventListener('click', refreshCurrentProfile);
     window.addEventListener('popstate', handleProfileUrlChange);
@@ -44,22 +46,6 @@ function setSearchBusy(isBusy) {
     input.disabled = isBusy;
     button.disabled = isBusy;
     button.innerText = isBusy ? t('controls.searching') : t('controls.search');
-}
-
-function escapeHtml(value) {
-    return String(value)
-        .replaceAll('&', '&amp;')
-        .replaceAll('<', '&lt;')
-        .replaceAll('>', '&gt;')
-        .replaceAll('"', '&quot;')
-        .replaceAll("'", '&#39;');
-}
-
-function getNameLengthClass(name) {
-    if (name.length > 16) return 'ultralong';
-    if (name.length > 14) return 'verylong';
-    if (name.length > 12) return 'long';
-    return '';
 }
 
 // busca a un jugador y crea en el HTML los elementos necesarios
@@ -157,36 +143,13 @@ function applyProfile(profile, {
     document.getElementById('character-detail').style.display = selectedCharacterId ? 'block' : 'none';
     if (!selectedCharacterId) { setCurrentSelectedChar(null); syncCharacterTheme(); }
 
-    renderCharacterGrid(profile.characters);
+    renderCharacterGrids(profile.characters);
 
     if (selectedCharacterId) {
         showCharacter(selectedCharacterId, false);
     }
 
     requestSectionNavigationSync();
-}
-
-function renderCharacterGrid(profileCharacters = characters) {
-    const grid = document.getElementById('char-grid');
-    grid.innerHTML = profileCharacters.map(char => {
-        const longStyle = getNameLengthClass(char.name);
-
-        return `
-        <div class="char-btn" data-id="${char.avatarId}">
-            <div class="char-portrait">
-                <img class="char-img" id="${char.avatarId}" data-src="${escapeHtml(char.assets.profileIcon)}" alt="">
-                ${char.constellation > 0 ? `<span class="constellation-badge" aria-label="${t('character.constellation')} ${char.constellation}">${char.constellation}</span>` : ''}
-            </div>
-            <div class="char-name ${longStyle}">${escapeHtml(char.name)}</div>
-        </div>`;
-    }).join('');
-    for (const image of grid.querySelectorAll('img.char-img')) {
-        image.addEventListener('error', () => {
-            image.src = './assets/character-placeholder.svg';
-        }, { once: true });
-        image.src = image.dataset.src || './assets/character-placeholder.svg';
-        delete image.dataset.src;
-    }
 }
 
 function refreshVisibleProfileLanguage() {
@@ -202,7 +165,7 @@ function refreshVisibleProfileLanguage() {
     const selectedCharacterId = currentSelectedChar?.avatarId ?? null;
 
     setCharacters(localizedCharacters);
-    renderCharacterGrid(localizedCharacters);
+    renderCharacterGrids(localizedCharacters);
 
     if (selectedCharacterId) {
         showCharacter(selectedCharacterId, false);
@@ -261,6 +224,7 @@ export function resetSearch({ updateUrl = true } = {}) {
     setCurrentSelectedChar(null);
     syncCharacterTheme();
     setCharacters([]);
+    renderCharacterGrids([]);
     setRefreshCooldown(0);
     if (updateUrl) clearProfileUrl();
     requestSectionNavigationSync();

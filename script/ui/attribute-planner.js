@@ -2,7 +2,7 @@ import { catalog } from '../catalog/store.js';
 import { currentSelectedChar, selectedFilterStats } from '../state.js';
 import { getCurrentLanguage, t } from './language.js';
 import { escapeHtml } from './html.js';
-import { activeRollGoals, assignRolls, FLAT_STATS, initialPlan, MAIN_VALUES, plannerCharacter, plannerStatTotal, planSetCounts, reconcileRolls, rollBudget, rollValue, simulatePlan, SLOT_OPTIONS } from '../domain/attribute-planner.js';
+import { activeRollGoals, assignRolls, FLAT_STATS, initialPlan, MAIN_VALUES, plannerCharacter, plannerStatTotal, planSetCounts, reconcileRolls, rollBudget, rollLimits, rollValue, simulatePlan, SLOT_OPTIONS } from '../domain/attribute-planner.js';
 import { compareRollGoals } from '../domain/roll-goals.js';
 
 const messages = {
@@ -16,7 +16,8 @@ const messages = {
         scope: 'Simulación con la base del personaje, el arma y los artefactos de este panel. Los sliders parten de tus rolls equipados; al moverlos defines las metas de substats.',
         missing: 'Faltan {count} rolls', excess: 'Sobran {count} rolls', comparison: 'Tienes {current} · Meta {target}',
         statColumn: 'Atributo', sliderColumn: 'Distribución', rollsColumn: 'Rolls', equippedColumn: 'Equipados', bonusColumn: 'Bonificación', totalColumn: 'Total personaje',
-        note: 'Los rolls usan los valores visibles del juego. «Promedio» es la media de los cuatro valores. Sin atributo principal, la pieza sigue disponible para distribuir substats.',
+        note: 'Los rolls disponibles dependen del atributo y de los principales de cada pieza. Los valores usan las cifras visibles del juego; «Promedio» es la media de los cuatro valores. Sin atributo principal, la pieza sigue disponible para distribuir substats.',
+        rollLimit: 'Máximo con esta distribución: {count} rolls.',
         effects: 'Bonificaciones y alcance', effectsNote: 'Se suman los bonos permanentes a atributos generales. Las pasivas de personaje, constelaciones, buffs de equipo y efectos condicionados de combate no se simulan.',
         notAdded: 'No sumado a los atributos generales', applied: 'Bono permanente aplicado',
         limited: 'Distribución ajustada al presupuesto disponible.', error: 'No hay datos suficientes para calcular esta combinación de nivel y ascensión.',
@@ -34,7 +35,8 @@ const messages = {
         scope: 'Simulation using the character’s base, weapon and artifacts in this panel. Sliders start with your equipped rolls; move them to set your substat goals.',
         missing: '{count} rolls missing', excess: '{count} excess rolls', comparison: 'Equipped {current} · Target {target}',
         statColumn: 'Stat', sliderColumn: 'Distribution', rollsColumn: 'Rolls', equippedColumn: 'Equipped', bonusColumn: 'Bonus', totalColumn: 'Character total',
-        note: 'Rolls use the values displayed in game. Average is the mean of all four tiers. A slot without a main stat still contributes to the substat budget.',
+        note: 'Available rolls depend on the stat and each piece’s main stat. Values use the figures displayed in game; Average is the mean of all four tiers. A slot without a main stat still contributes to the substat budget.',
+        rollLimit: 'Maximum with this allocation: {count} rolls.',
         effects: 'Bonuses and scope', effectsNote: 'Permanent general-stat bonuses are included. Character passives, constellations, team buffs and conditional combat effects are not simulated.',
         notAdded: 'Not added to general stats', applied: 'Permanent bonus applied',
         limited: 'Allocation adjusted to the available budget.', error: 'Insufficient data for this level and ascension combination.',
@@ -133,10 +135,11 @@ function equipmentFields() {
 
 function renderSliders() {
     const stats = Object.keys(plan.rolls);
+    const limits = rollLimits(plan, selectedFilterStats);
     if (!stats.length) return `<p class="planner-help">${words().empty}</p>`;
     return `<div class="planner-roll-header" role="row">${['statColumn', 'sliderColumn', 'rollsColumn', 'equippedColumn', 'bonusColumn', 'totalColumn'].map(key => `<span role="columnheader">${words()[key]}</span>`).join('')}</div>` + stats.map(stat => `<div class="planner-roll-row" role="row">
         <label role="cell" for="planner-roll-${stat}">${statName(stat)}</label>
-        <div role="cell"><input id="planner-roll-${stat}" type="range" data-roll-stat="${stat}" min="0" max="30" step="1" value="${plan.rolls[stat]}"></div>
+        <div role="cell"><input id="planner-roll-${stat}" type="range" data-roll-stat="${stat}" min="0" max="${limits[stat]}" step="1" value="${plan.rolls[stat]}"></div>
         <div role="cell" class="planner-roll-count"><output data-roll-count="${stat}" for="planner-roll-${stat}">${plan.rolls[stat]}</output></div>
         <span role="cell" class="planner-roll-equipped" data-roll-equipped="${stat}">${plan.equippedRolls?.[stat] ?? 0}</span>
         <span role="cell" class="planner-roll-value" data-roll-value="${stat}"></span>
@@ -159,8 +162,11 @@ export function refreshPlanner(rebuildSliders = true) {
     document.getElementById('planner-quality-name').textContent = words().qualities[plan.quality - 1];
     document.getElementById('planner-quality').setAttribute('aria-valuetext', words().qualities[plan.quality - 1]);
     const comparisons = getPlannerComparisons();
+    const limits = rollLimits(plan, selectedFilterStats);
     document.querySelectorAll('[data-roll-stat]').forEach(input => {
         const stat = input.dataset.rollStat;
+        input.max = limits[stat];
+        input.title = formatMessage('rollLimit', { count: limits[stat] });
         input.value = plan.rolls[stat];
         const row = input.closest('.planner-roll-row');
         row.querySelector('output').textContent = plan.rolls[stat];

@@ -37,6 +37,7 @@ const artifactIcons = {
 };
 
 export let selectedBuild;
+const expandedSummaries = new Set();
 
 function hoverStatFrom(target) {
     if (!(target instanceof Element)) return null;
@@ -65,10 +66,14 @@ export function initMaximizerEvents() {
     document.addEventListener('click', (e) => {
         const summaryToggle = e.target.closest('.summary-toggle');
         if (summaryToggle) {
-            const expanded = document.getElementById('maximizer-output').classList.toggle('expanded');
+            const card = summaryToggle.closest('[data-summary-card]');
+            const expanded = card.classList.toggle('expanded');
+            if (expanded) expandedSummaries.add(card.dataset.summaryCard);
+            else expandedSummaries.delete(card.dataset.summaryCard);
+            document.getElementById(summaryToggle.getAttribute('aria-controls')).hidden = !expanded;
             summaryToggle.textContent = expanded ? '−' : '+';
             summaryToggle.setAttribute('aria-expanded', String(expanded));
-            summaryToggle.setAttribute('aria-label', t(expanded ? 'maximizer.collapseSummary' : 'maximizer.expandSummary'));
+            summaryToggle.setAttribute('aria-label', `${t(expanded ? 'maximizer.collapseSummary' : 'maximizer.expandSummary')}: ${card.querySelector('h4').textContent}`);
             return;
         }
         const statButton = e.target.closest('.toggle-stat-btn');
@@ -90,12 +95,13 @@ export function initMaximizerEvents() {
     });
 }
 
-export function renderMaximizerSection() {
+export function renderMaximizerSection(activeTab = 'analysis') {
     const artifacts = getArtifacts();
     const buildOptions = fillBuilds();
     initializePlanner(artifacts);
     const rollCounts = statRollCounts(artifacts);
     const totals = statValueTotals(artifacts);
+    const showPlanner = activeTab === 'planner';
     return `
         <div class="maximizer-section">
             <div style="display: flex; flex-direction: row;">
@@ -138,23 +144,35 @@ export function renderMaximizerSection() {
 
             </div>
 
-            <button class="summary-toggle" type="button" aria-controls="maximizer-output" aria-expanded="false" aria-label="${t('maximizer.expandSummary')}">+</button>
             <div class="summary-panel" id="maximizer-output">
                 ${renderMaximizerData()}
             </div>
 
             <div class="maximizer-workspace">
                 <div class="maximizer-tabs" role="tablist" aria-label="${t('sections.maximizer')}">
-                    <button type="button" role="tab" id="maximizer-tab-analysis" data-maximizer-tab="analysis" aria-controls="maximizer-panel-analysis" aria-selected="true">${t('maximizer.efficiencyTitle')}</button>
-                    <button type="button" role="tab" id="maximizer-tab-planner" data-maximizer-tab="planner" aria-controls="maximizer-panel-planner" aria-selected="false" tabindex="-1">${plannerTitle()}</button>
+                    <button type="button" role="tab" id="maximizer-tab-analysis" data-maximizer-tab="analysis" aria-controls="maximizer-panel-analysis" aria-selected="${!showPlanner}" tabindex="${showPlanner ? -1 : 0}">${t('maximizer.efficiencyTitle')}</button>
+                    <button type="button" role="tab" id="maximizer-tab-planner" data-maximizer-tab="planner" aria-controls="maximizer-panel-planner" aria-selected="${showPlanner}" tabindex="${showPlanner ? 0 : -1}">${plannerTitle()}</button>
                 </div>
-                <div id="maximizer-panel-analysis" class="breakdown-column" role="tabpanel" aria-labelledby="maximizer-tab-analysis">
+                <div id="maximizer-panel-analysis" class="breakdown-column" role="tabpanel" aria-labelledby="maximizer-tab-analysis" ${showPlanner ? 'hidden' : ''}>
                     <div id="vertical-breakdown-container">${renderVerticalBreakdown()}</div>
                 </div>
-                <div id="maximizer-panel-planner" role="tabpanel" aria-labelledby="maximizer-tab-planner" hidden>${renderPlanner()}</div>
+                <div id="maximizer-panel-planner" role="tabpanel" aria-labelledby="maximizer-tab-planner" ${showPlanner ? '' : 'hidden'}>${renderPlanner()}</div>
             </div>
         </div>
     `;
+}
+
+function summaryHeader(key, titleKey) {
+    const expanded = expandedSummaries.has(key);
+    const title = t(titleKey);
+    return `<div class="summary-card-header">
+        <h4 id="summary-${key}-title">${escapeHtml(title)}</h4>
+        <button class="summary-toggle" type="button" aria-controls="summary-${key}-details" aria-expanded="${expanded}" aria-label="${escapeHtml(`${t(expanded ? 'maximizer.collapseSummary' : 'maximizer.expandSummary')}: ${title}`)}">${expanded ? '−' : '+'}</button>
+    </div>`;
+}
+
+function summaryMetric(labelKey, value) {
+    return `<div class="summary-metric"><span class="label">${t(labelKey)}</span><span class="value">${value}</span></div>`;
 }
 
 function renderMaximizerData() {
@@ -165,43 +183,30 @@ function renderMaximizerData() {
     const missing = comparisons.reduce((sum, stat) => sum + stat.missing, 0);
 
     return `
-        <div class="info-tile">
-            <span class="label" style="font-size: 16px"><b>${t('maximizer.theoreticalTitle')}</b></span>
-            <div>
-                <span class="label">${t('maximizer.maxSubstats')} </span>
-                <span class="value">${theoreticalMax || 0}</span>
+        <div class="info-tile summary-card ${expandedSummaries.has('theoretical') ? 'expanded' : ''}" data-summary-card="theoretical" aria-labelledby="summary-theoretical-title">
+            ${summaryHeader('theoretical', 'maximizer.theoreticalTitle')}
+            <div class="summary-metrics">
+                ${summaryMetric('maximizer.maxSubstats', theoreticalMax || 0)}
+                ${summaryMetric('maximizer.maxEfficiency', `${theoreticalMax * 100}%`)}
             </div>
-            <div>
-                <span class="label">${t('maximizer.maxEfficiency')} </span>
-                <span class="value">${theoreticalMax * 100}%</span>
+            <div class="summary-details summary-help" id="summary-theoretical-details" ${expandedSummaries.has('theoretical') ? '' : 'hidden'}>
+                <span class="label">${t('maximizer.rollEfficiencyHelp')}</span>
+                <span class="label">${t('maximizer.fourStatsHelp')}</span>
+                <span class="label">${t('maximizer.balanceHelp')}</span>
             </div>
-            <div class="summary-extra summary-help"><span class="label">${t('maximizer.rollEfficiencyHelp')}</span>
-            <span class="label">${t('maximizer.fourStatsHelp')}</span>
-            <span class="label">${t('maximizer.balanceHelp')}</span></div>
         </div>
-        <div class="info-tile">
-            <span class="label" style="font-size: 16px"><b>${t('maximizer.currentTitle')}</b></span>
-            <p class="roll-goal-summary" role="status">${comparisons.length ? `${t('maximizer.rollGoalSummary', { missing, excess })}${excess ? ` ${t('maximizer.rollGoalQuality')}` : ''}` : ''}</p>
-            <div class="summary-current-row"><div>
-                <span class="label">${t('maximizer.currentSubstats')}</span>
-                <span class="value">${foundSubs.count}</span>
+        <div class="info-tile summary-card ${expandedSummaries.has('current') ? 'expanded' : ''}" data-summary-card="current" aria-labelledby="summary-current-title">
+            ${summaryHeader('current', 'maximizer.currentTitle')}
+            <div class="summary-metrics">
+                ${summaryMetric('maximizer.currentSubstats', foundSubs.count)}
+                ${summaryMetric('maximizer.currentEfficiency', `${foundSubs.rollQuality}%`)}
+                ${summaryMetric('maximizer.perfectionWithQuality', theoreticalMax === 0 ? '0%' : Number(((foundSubs.rollQuality * 100) / (theoreticalMax * 100)).toFixed(1)) + '%')}
             </div>
-            <div>
-                <span class="label">${t('maximizer.currentEfficiency')}</span>
-                <span class="value">${foundSubs.rollQuality}%</span>
-            </div></div>
-            <div class="summary-extra">
-                <span class="label">${t('maximizer.perfectionNoQuality')} </span>
-                <span class="value">${theoreticalMax === 0 ? '0%' : Number(((foundSubs.count * 100) / theoreticalMax).toFixed(1)) + '%'}</span>
-            </div>
-            <div>
-                <span class="label">${t('maximizer.perfectionWithQuality')} </span>
-                <span class="value">${theoreticalMax === 0 ? '0%' : Number(((foundSubs.rollQuality * 100) / (theoreticalMax * 100)).toFixed(1)) + '%'}</span>
-            </div>
-
-            <div class="summary-extra">
-                <span class="label">${t('maximizer.mainStats')}</span>
-                <span class="value">${foundSubs.principalStatsCount}/3</span>
+            ${comparisons.length ? `<p class="roll-goal-summary" role="status">${t('maximizer.rollGoalCompact', { missing, excess })}</p>` : ''}
+            <div class="summary-details" id="summary-current-details" ${expandedSummaries.has('current') ? '' : 'hidden'}>
+                ${summaryMetric('maximizer.perfectionNoQuality', theoreticalMax === 0 ? '0%' : Number(((foundSubs.count * 100) / theoreticalMax).toFixed(1)) + '%')}
+                ${summaryMetric('maximizer.mainStats', `${foundSubs.principalStatsCount}/3`)}
+                ${comparisons.length ? `<p class="roll-goal-summary">${t('maximizer.rollGoalSummary', { missing, excess })}${excess ? ` ${t('maximizer.rollGoalQuality')}` : ''}</p>` : ''}
             </div>
         </div>
     `;
@@ -218,12 +223,13 @@ function renderVerticalBreakdown() {
 
         return `
         <div class="gear-row-analisys">
-            <div class="gear-section-lateral">
+            <div class="gear-section-lateral gear-piece-summary">
+                <span class="analysis-subs-count" aria-label="${t('maximizer.usefulRolls', { current: analysis.currentRolls, max: analysis.currentMaxRolls })}">SUBS ${analysis.currentRolls}/${analysis.currentMaxRolls}</span>
                 <div class="gear-icon-sm" style="background-image: ${icon}"></div>
                 <div class="grid-column align-left">
                     <span class="analysis-label">${artifact.typeLabel ?? artifact.type}</span>
                     <span class="analysis-val">${artifact.mainStat}: ${artifact.mainStatValue} ${statIsUseful}</span>
-                    <span class="analysis-label">${t('maximizer.initialSubs')}: ${artifact.totalRolls === 9 ? '4' : '3'}</span>
+                    <span class="analysis-label">${t('maximizer.initialSubs')}: ${analysis.initialSubstats}</span>
                     ${excluded ? `<span class="analysis-label goal-excess">${t('maximizer.excludedRolls', { count: excluded })}</span>` : ''}
                 </div>
             </div>

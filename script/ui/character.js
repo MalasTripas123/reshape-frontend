@@ -28,6 +28,8 @@ import { t } from './language.js';
 import { equippedSets } from '../domain/artifact-summary.js';
 import { refreshPlanner, getPlannerRollGoals } from './attribute-planner.js';
 import { applyRollGoals } from '../domain/roll-goals.js';
+import { syncCharacterGridSelection } from './character-grid.js';
+import { localCharacterBanner } from '../domain/character-banner.js';
 
 function escapeHtml(value) {
     return String(value)
@@ -42,18 +44,25 @@ function getArtifactImageStyle(image) {
     return image ? ` style="--artifact-image: url('${escapeHtml(image)}')"` : '';
 }
 
-// inicia los eventos relevantes de character.js
+let characterScrollTimer;
+
 export function initCharacterEvents() {
-    // agrega al documento el evento 'click' - 
-    // asigna a una variable true o false según si el elemento clickeado más cercano es de clase '.char-btn'
-    document.addEventListener('click', (e) => {
-        const charBtn = e.target.closest('.char-btn');
-        // si charBtn truthy, llama a showCharacter(id)
+    document.addEventListener('click', (event) => {
+        const charBtn = event.target.closest('.char-btn');
         if (charBtn) {
-            showCharacter(Number(charBtn.dataset.id));
+            const id = Number(charBtn.dataset.id);
+            if (charBtn.closest('#quick-character-picker')) {
+                if (id === currentSelectedChar?.avatarId) return;
+                const top = window.scrollY;
+                showCharacter(id, false);
+                window.scrollTo({ top, behavior: 'instant' });
+            } else {
+                showCharacter(id);
+            }
+            return;
         }
 
-        if (e.target.closest('#eq-section .view-toggle-btn')) {
+        if (event.target.closest('#eq-section .view-toggle-btn')) {
             toggleView();
         }
     });
@@ -64,11 +73,14 @@ export function showCharacter(id, shouldScroll = true) {
     const char = characters.find(c => c.avatarId === id);
     if (!char) return;
 
+    clearTimeout(characterScrollTimer);
     setCurrentSelectedChar(char);
+    syncCharacterGridSelection();
     syncCharacterTheme();
     selectedFilterStats.clear();
     setElementalCupEnabled(false);
     const detail = document.getElementById('character-detail');
+    const keepPlannerOpen = !shouldScroll && detail.querySelector('#maximizer-tab-planner[aria-selected="true"]');
     detail.style.display = 'block';
     
     char.equipList.forEach((element, i) => {
@@ -102,6 +114,7 @@ export function showCharacter(id, shouldScroll = true) {
 
     detail.innerHTML = `
         <div class="detail-header" id="char-header">
+            <img class="character-banner" decoding="async" alt="">
             <div class="detail-icon" id="element-icon"></div>
             <div class="character-heading">
                 <p style="color:var(--accent-lavender); font-weight:700">${t('character.level')} ${char.level} / 90</p>
@@ -168,7 +181,17 @@ export function showCharacter(id, shouldScroll = true) {
 
         ${''}
     `;
-    detail.innerHTML += renderMaximizerSection();
+    detail.innerHTML += renderMaximizerSection(keepPlannerOpen ? 'planner' : 'analysis');
+    const banner = detail.querySelector('.character-banner');
+    const localBanner = localCharacterBanner(char.assets.banner);
+    banner.addEventListener('error', () => {
+        if (localBanner && banner.getAttribute('src') === localBanner) {
+            banner.src = char.assets.banner;
+        } else {
+            banner.hidden = true;
+        }
+    });
+    banner.src = localBanner || char.assets.banner;
     detail.querySelectorAll('.talent-icon img, .weapon-icon img').forEach(image => {
         image.addEventListener('error', () => {
             image.replaceWith(document.createTextNode('—'));
@@ -185,12 +208,13 @@ export function showCharacter(id, shouldScroll = true) {
         elementIcon.style.display = 'none';
     }
 
-    document.getElementById('char-header').style.backgroundImage = `url('${char.assets.banner}')`;
     requestSectionNavigationSync();
     
     
     if (shouldScroll) {
-        setTimeout(() => detail.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+        characterScrollTimer = setTimeout(() => {
+            if (currentSelectedChar === char) detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 100);
     }
 }
 

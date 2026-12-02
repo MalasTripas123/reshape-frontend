@@ -142,6 +142,7 @@ export function calculateArtifactRv(artifact, selectedStats) {
 export function analyzeArtifact(artifact, selectedStats, usesElementalGoblet = true) {
     const slot = getArtifactSlot(artifact?.type);
     const usefulSubstats = getUsefulSubstatBreakdown(artifact, selectedStats);
+    const currentRolls = usefulSubstats.reduce((total, subStat) => total + subStat.upgrades.length, 0);
     const currentRv = usefulSubstats.reduce((total, subStat) => total + subStat.totalRollValue, 0);
     const initialSubstats = getInitialSubstatsFromTotalRolls(artifact?.totalRolls);
     const currentMaxRolls = usefulSubstats.length === 0
@@ -152,6 +153,8 @@ export function analyzeArtifact(artifact, selectedStats, usesElementalGoblet = t
 
     return {
         slot,
+        initialSubstats,
+        currentRolls,
         currentRv,
         currentMaxRolls,
         theoreticalMaxSubstats,

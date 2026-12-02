@@ -83,15 +83,43 @@ export function rollBudget(selected, mains) {
     return { pieces, total: Object.values(pieces).reduce((a, b) => a + b, 0) };
 }
 
+function allocationConstraints(selected, mains) {
+    const stats = [...new Set(selected)].filter(stat => Object.hasOwn(ROLL_TIERS, stat));
+    const constraints = [];
+    // A piece can contribute one initial roll per eligible stat (at most four),
+    // plus five upgrades shared by those stats. Every subset must respect that
+    // capacity, not just the selected stats as a whole. Otherwise a newly enabled
+    // stat lends its initial rolls to stats that already exhausted their upgrades.
+    for (let mask = 1; mask < (1 << stats.length); mask++) {
+        const members = stats.filter((_, bit) => mask & (1 << bit));
+        const capacity = rollBudget(members, mains).total;
+        constraints.push({ members, capacity, used: 0 });
+    }
+    return { stats, constraints };
+}
+
+// Each limit holds all other slider values fixed. Considering all subsets also
+// handles pairs/groups competing for the same pieces and main-stat exclusions.
+export function rollLimits(plan, selected) {
+    const { stats, constraints } = allocationConstraints(selected, plan.mains);
+    const limits = Object.fromEntries(stats.map(stat => [stat, 30]));
+    for (const { members, capacity } of constraints) {
+        const used = members.reduce((sum, stat) => sum + (plan.rolls[stat] ?? 0), 0);
+        for (const stat of members) limits[stat] = Math.min(limits[stat], capacity - used + (plan.rolls[stat] ?? 0));
+    }
+    return Object.fromEntries(stats.map(stat => [stat, Math.max(0, limits[stat])]));
+}
+
 // None means no main-stat contribution; the slot still exists for substat planning.
 export function reconcileRolls(plan, selected) {
     const before = JSON.stringify(plan.rolls);
-    const budget = rollBudget(selected, plan.mains).total;
-    let available = budget;
-    plan.rolls = Object.fromEntries([...new Set(selected)].filter(stat => ROLL_TIERS[stat]).map(stat => {
+    const { stats, constraints } = allocationConstraints(selected, plan.mains);
+    plan.rolls = Object.fromEntries(stats.map(stat => {
         const requested = plan.rolls[stat] ?? plan.goals?.[stat] ?? plan.equippedRolls?.[stat] ?? 0;
-        const value = Math.max(0, Math.min(30, available, Math.floor(Number(requested) || 0)));
-        available -= value;
+        const relevant = constraints.filter(constraint => constraint.members.includes(stat));
+        const available = Math.min(30, ...relevant.map(constraint => constraint.capacity - constraint.used));
+        const value = Math.max(0, Math.min(available, Math.floor(Number(requested) || 0)));
+        for (const constraint of relevant) constraint.used += value;
         return [stat, value];
     }));
     return before !== JSON.stringify(plan.rolls);
@@ -100,8 +128,7 @@ export function reconcileRolls(plan, selected) {
 export function assignRolls(plan, selected, stat, requested) {
     reconcileRolls(plan, selected);
     if (!Object.hasOwn(plan.rolls, stat)) return;
-    const other = Object.entries(plan.rolls).reduce((sum, [key, value]) => sum + (key === stat ? 0 : value), 0);
-    plan.rolls[stat] = Math.max(0, Math.min(30, rollBudget(selected, plan.mains).total - other, Math.floor(Number(requested) || 0)));
+    plan.rolls[stat] = Math.max(0, Math.min(rollLimits(plan, selected)[stat], Math.floor(Number(requested) || 0)));
     plan.goals ??= {};
     if (plan.rolls[stat] === (plan.equippedRolls?.[stat] ?? 0)) delete plan.goals[stat];
     else plan.goals[stat] = plan.rolls[stat];

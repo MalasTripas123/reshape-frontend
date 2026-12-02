@@ -35,6 +35,9 @@ test('counts, RV and per-piece analysis agree on the exact same retained rolls',
     assert.deepEqual(pieceRv, [180, 190]);
     assert.equal(summary.rollQuality, pieceRv.reduce((a, b) => a + b, 0));
     assert.equal(summary.rollQuality, capped.reduce((sum, piece) => sum + calculateArtifactRv(piece, selected), 0));
+    assert.equal(summary.count, capped.reduce((sum, piece) => sum + analyzeArtifact(piece, selected).currentRolls, 0));
+    assert.equal(analyzeArtifact(capped[0], selected).currentRolls, 2);
+    assert.equal(analyzeArtifact(capped[0], selected).currentMaxRolls, analyzeArtifact(artifacts[0], selected).currentMaxRolls);
     assert.equal(countArtifactStats(artifacts, selected).count - summary.count, 2);
 });
 

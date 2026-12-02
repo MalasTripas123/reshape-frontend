@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { activeRollGoals, assignRolls, initialPlan, plannerCharacter, plannerStatTotal, planSetCounts, reconcileRolls, rollBudget, rollValue, simulatePlan } from './attribute-planner.js';
+import { activeRollGoals, assignRolls, initialPlan, plannerCharacter, plannerStatTotal, planSetCounts, reconcileRolls, rollBudget, rollLimits, rollValue, simulatePlan } from './attribute-planner.js';
 import { characterStatsAtLevel } from './character-stats.js';
 import { weaponStatsAtLevel } from './weapon-stats.js';
 
@@ -62,17 +62,17 @@ test('quality has five tiers, including the mean requested for CR', () => {
     assert.equal(rollValue('EM', 3), 19.75);
 });
 
-test('roll allocation never exceeds 30 per slider or the changing shared budget', () => {
+test('roll allocation respects individual and shared subset capacities as equipment changes', () => {
     const plan = { mains: { ...mains }, rolls: {} };
     const selected = new Set(['CR', 'CD', 'ATK%']);
     assignRolls(plan, selected, 'CR', 31);
     assignRolls(plan, selected, 'CD', 30);
-    assert.deepEqual(plan.rolls, { CR: 30, CD: 8, 'ATK%': 0 });
+    assert.deepEqual(plan.rolls, { CR: 30, CD: 4, 'ATK%': 0 });
     assignRolls(plan, selected, 'CR', 20);
     assignRolls(plan, selected, 'ATK%', 30);
-    assert.equal(plan.rolls['ATK%'], 10);
+    assert.equal(plan.rolls['ATK%'], 14);
     reconcileRolls(plan, new Set(['CD']));
-    assert.deepEqual(plan.rolls, { CD: 8 });
+    assert.deepEqual(plan.rolls, { CD: 4 });
     assignRolls(plan, ['CD'], 'CD', 30);
     assert.equal(plan.rolls.CD, 24);
     plan.rolls = { 'ATK%': 24 };
@@ -81,6 +81,76 @@ test('roll allocation never exceeds 30 per slider or the changing shared budget'
     assert.equal(plan.rolls['ATK%'], 18);
     reconcileRolls(plan, []);
     assert.deepEqual(plan.rolls, {});
+});
+
+test('adding ER reserves its five initial rolls instead of lending them to critical damage', () => {
+    const selected = new Set(['CR', 'CD', 'EM']);
+    const plan = { mains: { flower: 'HP', plume: 'ATK', sands: 'EM', goblet: 'EM', circlet: 'CR' }, rolls: { CR: 16, CD: 16, EM: 5 }, goals: { ER: 0 } };
+    assert.equal(rollBudget(selected, plan.mains).total, 37);
+    selected.add('ER');
+    reconcileRolls(plan, selected);
+    assert.equal(rollBudget(selected, plan.mains).total, 42);
+    assert.deepEqual(plan.rolls, { CR: 16, CD: 16, EM: 5, ER: 0 });
+    assert.deepEqual(rollLimits(plan, selected), { CR: 16, CD: 16, EM: 5, ER: 5 });
+    assignRolls(plan, selected, 'CD', 21);
+    assert.equal(plan.rolls.CD, 16);
+    assignRolls(plan, selected, 'ER', 5);
+    assert.deepEqual(plan.rolls, { CR: 16, CD: 16, EM: 5, ER: 5 });
+    assignRolls(plan, selected, 'ER', 0);
+    assignRolls(plan, selected, 'CD', 30);
+    assert.equal(plan.rolls.CD, 16);
+    // Freeing an actual upgrade of another stat can now increase CD by one.
+    assignRolls(plan, selected, 'CR', 15);
+    assert.equal(rollLimits(plan, selected).CD, 17);
+    assignRolls(plan, selected, 'CD', 17);
+    assert.equal(plan.rolls.CD, 17);
+});
+
+test('unrelated selected stats cannot loosen any group capacity, regardless of selection order', () => {
+    const selected = ['ER', 'DEF%', 'ATK', 'CD', 'HP%', 'EM', 'CR', 'DEF', 'ATK%', 'HP'];
+    const plan = { mains: { ...mains }, rolls: { CR: 24, CD: 10 } };
+    reconcileRolls(plan, ['CR', 'CD', ...selected]);
+    assert.equal(plan.rolls.CD, 10); // CR+CD have capacity 34 even with all ten stats selected.
+    assignRolls(plan, selected, 'CD', 30);
+    assert.equal(plan.rolls.CD, 10);
+    const reversed = { mains: { ...mains }, rolls: { CR: 24, CD: 10 } };
+    reconcileRolls(reversed, selected.toReversed());
+    assert.equal(reversed.rolls.CR, 24);
+    assert.equal(reversed.rolls.CD, 10);
+    const forbidden = { mains: { ...mains, flower: 'HP', plume: 'ATK' }, rolls: {} };
+    assert.equal(rollLimits(forbidden, ['HP', 'ATK']).HP, 24);
+    assert.equal(rollLimits(forbidden, ['HP', 'ATK']).ATK, 24);
+    forbidden.mains.circlet = 'CD';
+    assert.equal(rollLimits(forbidden, ['CR', 'CD']).CD, 24);
+    forbidden.mains.goblet = 'EM'; forbidden.mains.sands = 'EM'; forbidden.mains.circlet = 'EM';
+    assert.equal(rollLimits(forbidden, ['EM', 'ER', 'CR']).EM, 12);
+});
+
+test('real per-piece allocations survive reconciliation and remain stable on repeated refreshes', () => {
+    // Generate legal pieces directly: four distinct initial substats and five
+    // upgrades to those substats, with no main stat repeated as a substat.
+    const allStats = ['HP', 'ATK', 'DEF', 'HP%', 'ATK%', 'DEF%', 'CR', 'CD', 'EM', 'ER'];
+    let seed = 42;
+    const random = max => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed % max; };
+    for (let sample = 0; sample < 60; sample++) {
+        const selected = allStats.filter(() => random(3) !== 0);
+        const sampleMains = { flower: 'HP', plume: 'ATK', sands: ['EM', 'ATK%', 'ER'][random(3)], goblet: ['EM', 'Pyro%', 'HP%'][random(3)], circlet: ['CD', 'CR', 'EM'][random(3)] };
+        const rolls = Object.fromEntries(selected.map(stat => [stat, 0]));
+        for (const main of Object.values(sampleMains)) {
+            const eligible = allStats.filter(stat => stat !== main);
+            const chosen = [];
+            while (chosen.length < 4) chosen.push(eligible.splice(random(eligible.length), 1)[0]);
+            const piece = [...chosen, ...Array.from({ length: 5 }, () => chosen[random(4)])];
+            for (const stat of piece) if (stat in rolls) rolls[stat]++;
+        }
+        const plan = { mains: sampleMains, rolls: { ...rolls } };
+        reconcileRolls(plan, selected);
+        assert.deepEqual(plan.rolls, rolls);
+        assert.equal(reconcileRolls(plan, selected), false);
+        // Every current value is still within its slider's legal bound.
+        const limits = rollLimits(plan, selected);
+        for (const stat of selected) assert.ok(limits[stat] >= rolls[stat]);
+    }
 });
 
 test('defaults copy equipment identities, not artifact levels, substats or final character stats', () => {
