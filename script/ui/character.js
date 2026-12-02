@@ -66,7 +66,7 @@ export function showCharacter(id, shouldScroll = true) {
     selectedFilterStats.clear();
     setElementalCupEnabled(false);
     const detail = document.getElementById('character-detail');
-    const keepPlannerOpen = !shouldScroll && detail.querySelector('#maximizer-tab-planner[aria-selected="true"]');
+    const activeMaximizerTab = shouldScroll ? undefined : detail.querySelector('[data-maximizer-tab][aria-selected="true"]')?.dataset.maximizerTab;
     detail.style.display = 'block';
     
     char.equipList.forEach((element, i) => {
@@ -167,7 +167,7 @@ export function showCharacter(id, shouldScroll = true) {
 
         ${''}
     `;
-    detail.innerHTML += renderMaximizerSection(keepPlannerOpen ? 'planner' : 'analysis');
+    detail.innerHTML += renderMaximizerSection(activeMaximizerTab);
     const banner = detail.querySelector('.character-banner');
     const localBanner = localCharacterBanner(char.assets.banner);
     banner.addEventListener('error', () => {
