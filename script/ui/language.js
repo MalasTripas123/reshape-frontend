@@ -1,12 +1,12 @@
 const LANGUAGE_STORAGE_KEY = 'artifactMinmaxingLanguage';
-const LANGUAGE_EVENT = 'artifact-minmaxing-language-change';
+const LANGUAGE_EVENT = 'reshape-language-change';
 const DEFAULT_LANGUAGE = 'es';
 const SUPPORTED_LANGUAGES = ['es', 'en'];
 
 const translations = {
     es: {
         app: {
-            tagline: 'Herramienta avanzada para la optimización de artefactos',
+            tagline: 'Optimiza los artefactos de tus personajes de Genshin Impact',
             description: 'Calcula el máximo de substats posibles según los requerimientos de la build',
             promise: 'Averigua cuánto margen de mejora tienen tus personajes',
         },
@@ -15,7 +15,8 @@ const translations = {
             languageToggle: 'Idioma: ES',
             search: 'BUSCAR',
             searching: 'BUSCANDO',
-            favorites: '★ Favoritos ▾',
+            favorites: '✦ Favoritos ▾',
+            favorite: 'Favorito',
             noFavorites: 'Sin favoritos guardados',
             refreshProfile: 'Actualizar datos',
             autoTheme: 'Tema según elemento',
@@ -184,7 +185,7 @@ const translations = {
     },
     en: {
         app: {
-            tagline: 'Advanced artifact optimization tool',
+            tagline: 'Optimize your Genshin Impact characters’ artifacts',
             description: 'Calculate the highest possible substat count for your build requirements',
             promise: 'Find out how much room your characters still have to improve',
         },
@@ -193,7 +194,8 @@ const translations = {
             languageToggle: 'Lang: EN',
             search: 'SEARCH',
             searching: 'SEARCHING',
-            favorites: '★ Favorites ▾',
+            favorites: '✦ Favorites ▾',
+            favorite: 'Favorite',
             noFavorites: 'No saved favorites',
             refreshProfile: 'Refresh data',
             autoTheme: 'Theme by element',

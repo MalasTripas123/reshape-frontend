@@ -71,8 +71,9 @@ function updateNavLayout() {
     if (!isDesktopNav()) return;
 
     const headerRect = document.getElementById('header-section').getBoundingClientRect();
-
-    sectionNav.style.setProperty(SECTION_NAV_TOP_VAR, `${Math.max(14, headerRect.bottom + 12)}px`);
+    // Anchor the fixed navigation where the header ends at the top of the page.
+    const headerBottom = window.scrollY + headerRect.bottom;
+    sectionNav.style.setProperty(SECTION_NAV_TOP_VAR, `${Math.max(14, headerBottom + 12)}px`);
 }
 
 function scrollToNavTarget(target) {

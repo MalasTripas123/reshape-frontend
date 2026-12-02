@@ -1,4 +1,5 @@
-import { initializePlanner, initPlannerEvents, renderPlanner, refreshPlanner, plannerTitle, getPlannerRollGoals, getPlannerComparisons, rollGoalLabel, PLANNER_CHANGE_EVENT } from './attribute-planner.js';
+import { initializePlanner, initPlannerEvents, renderPlanner, refreshPlanner, plannerTitle, getPlannerRollGoals, getPlannerComparisons, rollGoalLabel, PLANNER_CHANGE_EVENT, loadPlannerSettings, savePlannerSettings } from './attribute-planner.js';
+import { ROLL_TIERS } from '../domain/attribute-planner.js';
 import { applyRollGoals } from '../domain/roll-goals.js';
 import {
     currentSelectedChar,
@@ -97,8 +98,9 @@ export function initMaximizerEvents() {
 
 export function renderMaximizerSection(activeTab = 'analysis') {
     const artifacts = getArtifacts();
-    const buildOptions = fillBuilds();
-    initializePlanner(artifacts);
+    const saved = loadPlannerSettings();
+    const buildOptions = fillBuilds(saved?.selection);
+    initializePlanner(artifacts, saved?.simulation);
     const rollCounts = statRollCounts(artifacts);
     const totals = statValueTotals(artifacts);
     const showPlanner = activeTab === 'planner';
@@ -301,46 +303,53 @@ function getMainStatMarker(artifact, isUseful) {
     return isUseful ? '&#10003;' : '&#10007;';
 }
 
-function fillBuilds() {
-    const builds = currentSelectedChar.builds ?? [];
-    if (builds.length === 0) return `<option value="custom" selected>${t('maximizer.noPresets')}</option>`;
+function applyBuild(build) {
+    selectedBuild = build;
+    selectedFilterStats.clear();
+    build?.stats.filter(stat => !['HP', 'ATK', 'DEF'].includes(stat)).forEach(stat => selectedFilterStats.add(stat));
+    setElementalCupEnabled(build?.goblet === '');
+}
 
-    selectedBuild = builds[0];
-    selectedBuild.stats.filter(s => !['HP', 'ATK', 'DEF'].includes(s)).forEach(s => selectedFilterStats.add(s));
-    if (selectedBuild.goblet === '') setElementalCupEnabled(true);
+function fillBuilds(savedSelection) {
+    const builds = currentSelectedChar.builds ?? [];
+    if (Array.isArray(savedSelection?.stats)) {
+        selectedBuild = builds.find(build => build.id === savedSelection.preset);
+        selectedFilterStats.clear();
+        for (const stat of savedSelection.stats) {
+            if (typeof stat === 'string' && Object.hasOwn(ROLL_TIERS, stat)) selectedFilterStats.add(stat);
+        }
+        setElementalCupEnabled(savedSelection.elementalCup === true);
+    } else {
+        applyBuild(builds[0]);
+    }
 
     const options = builds
-        .slice(1)
-        .map(b => `<option class="build-presets-opt" value="${escapeHtml(b.id)}">${escapeHtml(b.nombre)}</option>`)
+        .map(b => `<option class="build-presets-opt" value="${escapeHtml(b.id)}"${b === selectedBuild ? ' selected' : ''}>${escapeHtml(b.nombre)}</option>`)
         .join('');
 
     return `
-        <option class="build-presets-opt" value="custom">${t('maximizer.custom')}</option>
-        <option class="build-presets-opt" value="${escapeHtml(selectedBuild.id)}" selected>${escapeHtml(selectedBuild.nombre)}</option>
+        <option class="build-presets-opt" value="custom"${selectedBuild ? '' : ' selected'}>${t(builds.length ? 'maximizer.custom' : 'maximizer.noPresets')}</option>
         ${options}
     `;
 }
 
 function selectBuild() {
     const buildSelect = document.getElementById('build-presets');
-    if (!buildSelect || buildSelect.value === 'custom') return;
-
-    selectedFilterStats.clear();
-    setElementalCupEnabled(false);
-
-    const builds = currentSelectedChar.builds ?? [];
-    const build = builds.find(b => b.id === buildSelect.value);
-    if (build) {
-        build.stats.filter(s => !['HP', 'ATK', 'DEF'].includes(s)).forEach(s => selectedFilterStats.add(s));
-        if (build.goblet === '') setElementalCupEnabled(true);
+    if (!buildSelect) return;
+    if (buildSelect.value === 'custom') {
+        selectedBuild = undefined;
+        savePlannerSettings();
+        return;
     }
 
+    applyBuild((currentSelectedChar.builds ?? []).find(b => b.id === buildSelect.value));
     refreshMaximizerSection();
 }
 
 function toggleFilter(stat) {
     const buildSelect = document.getElementById('build-presets');
     if (buildSelect) buildSelect.value = 'custom';
+    selectedBuild = undefined;
 
     if (selectedFilterStats.has(stat)) selectedFilterStats.delete(stat);
     else selectedFilterStats.add(stat);
@@ -375,6 +384,7 @@ function refreshGoalAnalysis() {
 
 function refreshMaximizerSection() {
     refreshPlanner();
+    savePlannerSettings();
     const btns = document.querySelectorAll('.toggle-stat-btn');
     btns.forEach(btn => {
         const stat = btn.dataset.id;

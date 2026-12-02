@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Genshin min-maxing</title>
+    <title>Reshape</title>
+    <meta name="description" content="Optimiza los artefactos de tus personajes de Genshin Impact y planifica tus metas de atributos con Reshape.">
     <link rel="icon" href="icon.ico">
-    <link rel="stylesheet" href="style.css?v=character-banners">
+    <link rel="stylesheet" href="style.css?v=theme-toggle">
 </head>
 <body data-theme="dark">
     <script>
@@ -18,8 +19,10 @@
                 || read(() => decodeURIComponent(document.cookie.split('; ').find(c => c.startsWith(key + '='))?.slice(key.length + 1) || ''))
                 || read(() => JSON.parse(window.name || '{}').artifactMinmaxing?.theme)
                 || read(() => history.state?.artifactMinmaxing?.theme);
-            if ((read(() => localStorage.getItem('artifactMinmaxingAutoTheme')) || read(() => sessionStorage.getItem('artifactMinmaxingAutoTheme'))) === 'true') {
-                theme = read(() => localStorage.getItem('artifactMinmaxingNeutralTheme')) || read(() => sessionStorage.getItem('artifactMinmaxingNeutralTheme')) || 'dark';
+            const autoTheme = read(() => localStorage.getItem('artifactMinmaxingAutoTheme')) ?? read(() => sessionStorage.getItem('artifactMinmaxingAutoTheme'));
+            if (autoTheme !== 'false' && !['dark', 'light', 'pastel'].includes(theme)) {
+                const neutral = read(() => localStorage.getItem('artifactMinmaxingNeutralTheme')) ?? read(() => sessionStorage.getItem('artifactMinmaxingNeutralTheme'));
+                theme = ['dark', 'light', 'pastel'].includes(neutral) ? neutral : 'dark';
             }
             if (['dark', 'light', 'pastel', 'pyro', 'hydro', 'electro', 'dendro', 'cryo', 'anemo', 'geo'].includes(theme)) {
                 document.body.dataset.theme = theme;
@@ -34,7 +37,10 @@
     <div class="theme-selector">
         <button id="language-toggle-btn" class="fav-menu-btn language-toggle-btn">Idioma: ES</button>
         <button id="theme-selector-btn" class="fav-menu-btn">Tema: Oscuro ▾</button>
-        <label class="auto-theme-label"><input type="checkbox" id="auto-element-theme"><span data-i18n="controls.autoTheme">Tema según elemento</span></label>
+        <button type="button" id="auto-element-theme" class="auto-theme-toggle" aria-pressed="true">
+            <span class="auto-theme-track" aria-hidden="true"></span>
+            <span data-i18n="controls.autoTheme">Tema según elemento</span>
+        </button>
         <div class="theme-drop-content" id="theme-opts">
             <div class="theme-opt" data-theme="dark" data-i18n="themes.dark">Oscuro</div>
             <div class="theme-opt" data-theme="light" data-i18n="themes.light">Claro</div>
@@ -54,8 +60,8 @@
     <main class="main-pillar">
         <!-- HEADER -->
         <section id="header-section">
-            <h1>Genshin artifact's stats min-maxing</h1>
-            <p data-i18n="app.tagline">Herramienta avanzada para la optimización de artefactos</p>
+            <h1>Reshape</h1>
+            <p data-i18n="app.tagline">Optimiza los artefactos de tus personajes de Genshin Impact</p>
             <p data-i18n="app.description">Calcula el máximo de substats posibles según los requerimientos de la build</p>
             <p data-i18n="app.promise">Averigua cuánto margen de mejora tienen tus personajes</p>
             
@@ -70,7 +76,7 @@
 
                 <!-- LISTA DE FAVORITOS -->
                 <div class="favorites-dropdown">
-                    <button id="fav-menu-btn" class="fav-menu-btn" data-i18n="controls.favorites">★ Favoritos ▾</button>
+                    <button id="fav-menu-btn" class="fav-menu-btn" data-i18n="controls.favorites">✦ Favoritos ▾</button>
                     <div class="fav-content" id="favorites-list"></div>
                 </div>
             </div>
@@ -115,7 +121,7 @@
                 </div>
                 <div class="action-btns">
                     <button class="refresh-profile-btn" id="refresh-profile-btn" type="button" data-i18n="controls.refreshProfile">Actualizar datos</button>
-                    <button class="star-btn" id="fav-toggle" title="Favorito">★</button>
+                    <button class="star-btn" id="fav-toggle" title="Favorito" aria-label="Favorito" data-i18n-title="controls.favorite" data-i18n-aria-label="controls.favorite">✦</button>
                     <button class="close-btn" id="close-btn" title="Cerrar">×</button>
                     <small id="player-last-updated" tabindex="0"></small>
                 </div>

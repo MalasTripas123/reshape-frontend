@@ -1,9 +1,10 @@
 import { catalog } from '../catalog/store.js';
-import { currentSelectedChar, selectedFilterStats } from '../state.js';
+import { currentPlayerId, currentSelectedChar, elementalCupEnabled, selectedFilterStats } from '../state.js';
 import { getCurrentLanguage, t } from './language.js';
 import { escapeHtml } from './html.js';
 import { activeRollGoals, assignRolls, FLAT_STATS, initialPlan, MAIN_VALUES, plannerCharacter, plannerStatTotal, planSetCounts, reconcileRolls, rollBudget, rollLimits, rollValue, simulatePlan, SLOT_OPTIONS } from '../domain/attribute-planner.js';
 import { compareRollGoals } from '../domain/roll-goals.js';
+import { createPlannerPreferences, restorePlan, snapshotPlan } from '../domain/planner-preferences.js';
 
 const messages = {
     es: {
@@ -47,9 +48,11 @@ const messages = {
 };
 const words = () => messages[getCurrentLanguage()] ?? messages.es;
 const g = catalog.generated;
+const preferences = createPlannerPreferences();
 let plan;
+let hasSimulationEdits = false;
 let equippedArtifacts = [];
-export const PLANNER_CHANGE_EVENT = 'artifact-minmaxing-planner-change';
+export const PLANNER_CHANGE_EVENT = 'reshape-planner-change';
 const filterKeys = { 'HP%': 'hp', 'ATK%': 'attack', 'DEF%': 'defense', CR: 'critRate', CD: 'critDamage', EM: 'mastery', ER: 'recharge', HP: 'HP', ATK: 'ATK', DEF: 'DEF' };
 const number = value => Number(value.toFixed(2)).toLocaleString(getCurrentLanguage(), { maximumFractionDigits: 2 });
 const nameOf = item => item?.names?.[getCurrentLanguage()] ?? item?.names?.es ?? '';
@@ -66,9 +69,24 @@ const none = chosen => option('', words().none, chosen);
 
 export function plannerTitle() { return words().title; }
 
-export function initializePlanner(artifacts) {
+export function loadPlannerSettings() {
+    return preferences.load(currentPlayerId, currentSelectedChar);
+}
+
+export function savePlannerSettings() {
+    const buildSelect = document.getElementById('build-presets');
+    if (!buildSelect) return;
+    preferences.save(currentPlayerId, currentSelectedChar, {
+        selection: { stats: [...selectedFilterStats], elementalCup: elementalCupEnabled, preset: buildSelect.value },
+        simulation: hasSimulationEdits ? snapshotPlan(plan) : null,
+    });
+}
+
+export function initializePlanner(artifacts, savedSimulation) {
     equippedArtifacts = artifacts;
     plan = initialPlan(currentSelectedChar, g, artifacts);
+    hasSimulationEdits = Boolean(savedSimulation && typeof savedSimulation === 'object');
+    if (hasSimulationEdits) restorePlan(plan, savedSimulation, g, currentSelectedChar);
     reconcileRolls(plan, selectedFilterStats);
 }
 
@@ -235,6 +253,8 @@ export function initPlannerEvents() {
         if (event.target.id === 'planner-quality') plan.quality = Number(event.target.value);
         else if (event.target.dataset.rollStat) assignRolls(plan, selectedFilterStats, event.target.dataset.rollStat, event.target.value);
         else return;
+        hasSimulationEdits = true;
+        savePlannerSettings();
         refreshPlanner(false);
     });
     document.addEventListener('change', event => {
@@ -265,6 +285,8 @@ export function initPlannerEvents() {
         else return;
         document.getElementById('planner-equipment-fields').innerHTML = equipmentFields();
         refreshPlanner();
+        hasSimulationEdits = true;
+        savePlannerSettings();
         document.getElementById(id)?.focus();
     });
     document.addEventListener('click', event => {
@@ -273,6 +295,7 @@ export function initPlannerEvents() {
             document.getElementById('planner-quality').value = plan.quality;
             document.getElementById('planner-equipment-fields').innerHTML = equipmentFields();
             refreshPlanner();
+            savePlannerSettings();
         }
         const tab = event.target.closest('[data-maximizer-tab]');
         if (tab) activateTab(tab.dataset.maximizerTab);

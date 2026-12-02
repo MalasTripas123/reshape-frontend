@@ -3,7 +3,7 @@ import { characterWeapon } from '../domain/character-weapon.js';
 import { getCurrentLanguage, t } from '../ui/language.js';
 import { characterConstellation, characterTalents } from '../domain/character-talents.js';
 
-const REMOTE_API_BASE_URL = 'https://artifact-minmaxing-backend.onrender.com';
+const REMOTE_API_BASE_URL = 'https://reshape-backend-api.onrender.com';
 const LOCAL_API_BASE_URL = 'http://127.0.0.1:3000';
 
 export class EnkaApiError extends Error {

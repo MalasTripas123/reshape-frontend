@@ -168,10 +168,12 @@ function loadStoredTheme() {
 export function initThemeEvents() {
     loadStoredTheme();
     if (['dark', 'light', 'pastel'].includes(getAppliedTheme())) savePreference('NeutralTheme', getAppliedTheme());
-    const checkbox = document.getElementById('auto-element-theme');
-    checkbox.checked = readPreference('AutoTheme') === 'true';
-    checkbox.addEventListener('change', () => {
-        savePreference('AutoTheme', String(checkbox.checked));
+    const toggle = document.getElementById('auto-element-theme');
+    toggle.setAttribute('aria-pressed', String(readPreference('AutoTheme') !== 'false'));
+    toggle.addEventListener('click', () => {
+        const enabled = toggle.getAttribute('aria-pressed') !== 'true';
+        toggle.setAttribute('aria-pressed', String(enabled));
+        savePreference('AutoTheme', String(enabled));
         syncCharacterTheme();
     });
     syncCharacterTheme();
@@ -220,7 +222,7 @@ function savePreference(suffix, value) {
     try { sessionStorage.setItem(key, value); } catch {}
 }
 export function syncCharacterTheme() {
-    if (!document.getElementById('auto-element-theme')?.checked) return;
+    if (document.getElementById('auto-element-theme')?.getAttribute('aria-pressed') !== 'true') return;
     const element = String(currentSelectedChar?.element ?? '').toLowerCase();
     const aliases = { fire: 'pyro', water: 'hydro', electric: 'electro', grass: 'dendro', ice: 'cryo', wind: 'anemo', rock: 'geo' };
     const neutral = readPreference('NeutralTheme');

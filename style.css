@@ -152,7 +152,6 @@
         #header-section h1 { 
             color: var(--primary-purple); 
             font-size: 1.8rem; /* Reducido */
-            text-transform: uppercase; 
             letter-spacing: 1px; 
             text-shadow: 0 0 15px rgba(123, 44, 191, 0.3);
             transition: font-size 0.5s cubic-bezier(0.4, 0, 0.2, 1), margin-bottom 0.5s ease;
@@ -1206,8 +1205,13 @@
 .flat-stat-btn .stat-filter-total { font-size: .75rem; }
 #player-info-bar .action-btns { display: grid; grid-template-columns: auto auto auto; align-items: center; column-gap: 6px; row-gap: 5px; }
 #player-last-updated { grid-column: 1; grid-row: 2; text-align: center; font-size: .6rem; color: var(--text-muted); }
-.auto-theme-label { display: flex; align-items: center; gap: 4px; font-size: .7rem; background: var(--card-bg); color: var(--text-main); padding: 4px 6px; border-radius: 5px; cursor: pointer; }
-.auto-theme-label input { margin: 0; accent-color: var(--accent-lavender); }
+.auto-theme-toggle { display: flex; align-items: center; gap: 6px; font-size: .7rem; background: var(--card-bg); color: var(--text-main); padding: 4px 7px; border: 1px solid var(--border-color); border-radius: 5px; cursor: pointer; }
+.auto-theme-toggle:hover { border-color: var(--accent-lavender); }
+.auto-theme-toggle:focus-visible { outline: 2px solid var(--accent-lavender); outline-offset: 2px; }
+.auto-theme-track { display: flex; align-items: center; width: 24px; height: 14px; padding: 2px; border-radius: 10px; background: var(--bg-color); border: 1px solid var(--border-color); }
+.auto-theme-track::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--text-muted); }
+.auto-theme-toggle[aria-pressed="true"] .auto-theme-track { background: var(--accent-lavender); border-color: var(--accent-lavender); }
+.auto-theme-toggle[aria-pressed="true"] .auto-theme-track::before { margin-inline-start: auto; background: var(--pillar-bg); }
 @media (max-width: 600px) { .flat-stat-btn { min-width: 66px; padding: 6px; } }
 
 /* Hover previews use amber; the persistent selection retains the theme color. */
