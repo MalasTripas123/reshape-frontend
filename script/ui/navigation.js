@@ -5,7 +5,6 @@ const SECTION_NAV_HEIGHT_VAR = '--section-nav-height';
 const SECTION_NAV_TOP_VAR = '--section-nav-top';
 
 let sectionNav;
-let layoutFrame = null;
 
 export function initSectionNavigation() {
     sectionNav = document.getElementById('section-nav');
@@ -22,28 +21,24 @@ export function initSectionNavigation() {
     window.addEventListener('resize', requestSectionNavigationSync);
     onLanguageChange(requestSectionNavigationSync);
 
+    const layoutObserver = new ResizeObserver(() => {
+        if (sectionNav.hidden) return;
+        updateNavLayout();
+        updateActiveNavItem();
+    });
+    layoutObserver.observe(document.getElementById('header-section'), { box: 'border-box' });
+    layoutObserver.observe(sectionNav, { box: 'border-box' });
+
     requestSectionNavigationSync();
 }
 
 export function requestSectionNavigationSync() {
-    if (layoutFrame) cancelAnimationFrame(layoutFrame);
-
-    syncSectionNavigation();
-
-    layoutFrame = requestAnimationFrame(() => {
-        layoutFrame = null;
-        syncSectionNavigation();
-    });
-}
-
-function syncSectionNavigation() {
     if (!sectionNav) return;
 
     const hasResults = isResultsVisible();
     sectionNav.hidden = !hasResults;
     sectionNav.classList.toggle('is-visible', hasResults);
     document.body.classList.toggle('has-results-nav', hasResults);
-    void document.body.offsetWidth;
 
     if (!hasResults) {
         document.documentElement.style.setProperty(SECTION_NAV_HEIGHT_VAR, '0px');
@@ -76,7 +71,7 @@ function updateNavLayout() {
     sectionNav.style.setProperty(SECTION_NAV_TOP_VAR, `${Math.max(14, headerBottom + 12)}px`);
 }
 
-function scrollToNavTarget(target) {
+export function scrollToNavTarget(target) {
     if (target === 'home') {
         window.scrollTo({ top: 0, behavior: 'smooth' });
         return;

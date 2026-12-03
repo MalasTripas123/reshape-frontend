@@ -6,11 +6,13 @@ import { initPlayerEvents } from './ui/player.js';
 import { initCharacterEvents } from './ui/character.js';
 import { initMaximizerEvents } from './ui/maximizer.js';
 import { initSectionNavigation } from './ui/navigation.js';
+import { initPageAtmosphere } from './ui/page-atmosphere.js';
 
 //console.log('CONECTADO AL MAIN');
 
 initLanguageEvents();
 initThemeEvents();
+initPageAtmosphere();
 initSectionNavigation();
 initFavoritesEvents();
 initSearchEvents();

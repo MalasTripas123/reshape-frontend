@@ -22,8 +22,9 @@ import {
 import {
     calculateArtifactRv,
     calculateCritValue,
+    isMainStatUseful,
 } from '../domain/maximizer-calculator.js';
-import { requestSectionNavigationSync } from './navigation.js';
+import { requestSectionNavigationSync, scrollToNavTarget } from './navigation.js';
 import { t } from './language.js';
 import { equippedSets } from '../domain/artifact-summary.js';
 import { refreshPlanner, getPlannerRollGoals } from './attribute-planner.js';
@@ -44,8 +45,6 @@ function getArtifactImageStyle(image) {
     return image ? ` style="--artifact-image: url('${escapeHtml(image)}')"` : '';
 }
 
-let characterScrollTimer;
-
 export function initCharacterEvents() {
     document.addEventListener('click', (event) => {
         if (event.target.closest('#eq-section .view-toggle-btn')) {
@@ -59,7 +58,6 @@ export function showCharacter(id, shouldScroll = true) {
     const char = characters.find(c => c.avatarId === id);
     if (!char) return;
 
-    clearTimeout(characterScrollTimer);
     setCurrentSelectedChar(char);
     syncCharacterGridSelection();
     syncCharacterTheme();
@@ -195,12 +193,20 @@ export function showCharacter(id, shouldScroll = true) {
     }
 
     requestSectionNavigationSync();
-    
-    
-    if (shouldScroll) {
-        characterScrollTimer = setTimeout(() => {
-            if (currentSelectedChar === char) detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 100);
+    if (shouldScroll) scrollToRenderedCharacter(char, detail);
+}
+
+async function scrollToRenderedCharacter(char, detail) {
+    const characterHeader = detail.firstElementChild;
+    const pageHeader = document.getElementById('header-section');
+    const headerTransitions = pageHeader.getAnimations({ subtree: true })
+        .filter(animation => animation instanceof CSSTransition);
+
+    // Both the shrinking page header and the detail entrance can move the scroll target.
+    await Promise.allSettled([...headerTransitions, ...detail.getAnimations()].map(animation => animation.finished));
+
+    if (currentSelectedChar === char && detail.firstElementChild === characterHeader) {
+        scrollToNavTarget('character');
     }
 }
 
@@ -286,11 +292,8 @@ export function getArtifacts(){
 // crea los artefactos del personaje en pantalla
 function renderGears() {
     const artifacts = getArtifacts();
-
-    //const abd = countStats().artifactBreakDown;
-
-    let i = 0;
-    return artifacts.map(artifact => {
+    const usefulMainStat = escapeHtml(t('artifacts.usefulMainStat'));
+    return artifacts.map((artifact, i) => {
         return `
         <div class="equipment-card">
             <div class="eq-artifact-visual"${getArtifactImageStyle(artifact.image)}>
@@ -303,13 +306,13 @@ function renderGears() {
                         artifact.mainStat === 'DEF' ||
                         artifact.mainStat === 'EM'
                          ? '' : '%'}</b>
-                    <div style="font-size:0.65rem; color:var(--text-muted)">${artifact.mainStat}</div>
+                    <div style="font-size:0.65rem; color:var(--text-muted)">${artifact.mainStat}<span class="artifact-main-stat-star" id="main-stat-star-${i}" hidden role="img" aria-label="${usefulMainStat}" title="${usefulMainStat}">✦</span></div>
                 </div>
             </div>
             <div class="substats-list">
                 ${artifact.subStats.map(sub => renderSub(sub.subStatName, sub.upgrades, sub.subStatName)).join('')}
             </div>
-            <div class="eq-footer"><span id="rv-${i++}">RV: - %</span></div>
+            <div class="eq-footer"><span id="rv-${i}">RV: - %</span></div>
             <div class="eq-footer"><span id="cv-${artifact.type}">CV: ${calculateCritValue(artifact).toFixed(1)}</span></div>
         </div>`}).join('');
 }
@@ -347,6 +350,7 @@ export function applyRVValues(){
     artifacts.forEach((artifact, i) => {
         const rv = calculateArtifactRv(artifact, selectedFilterStats);
         document.getElementById('rv-'+i).innerText = 'RV: ' + rv + '%';
+        document.getElementById(`main-stat-star-${i}`).hidden = !isMainStatUseful(artifact, selectedFilterStats, elementalCupEnabled);
     });
 }
 

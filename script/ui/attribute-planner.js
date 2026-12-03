@@ -122,6 +122,7 @@ export function renderPlanner() {
             <div class="planner-roll-table-wrap"><div id="planner-sliders" role="table" aria-label="${words().distribution}">${renderSliders()}</div></div>
             <p id="planner-status" class="planner-help" role="status"></p>
             <p class="planner-help">${words().note}</p>
+            <p id="planner-goal-summary" class="planner-help planner-goal-summary" role="status"></p>
         </section>
         <details class="planner-effects"><summary>${words().effects}</summary><p class="planner-help">${words().effectsNote}</p><div id="planner-effects"></div></details>
         <button type="button" class="view-toggle-btn" id="planner-reset">${words().reset}</button>
@@ -180,6 +181,13 @@ export function refreshPlanner(rebuildSliders = true) {
     document.getElementById('planner-quality-name').textContent = words().qualities[plan.quality - 1];
     document.getElementById('planner-quality').setAttribute('aria-valuetext', words().qualities[plan.quality - 1]);
     const comparisons = getPlannerComparisons();
+    const goals = Object.values(comparisons);
+    const goalSummary = document.getElementById('planner-goal-summary');
+    const missing = goals.reduce((sum, stat) => sum + stat.missing, 0);
+    const excess = goals.reduce((sum, stat) => sum + stat.excess, 0);
+    goalSummary.textContent = goals.length
+        ? t('maximizer.rollGoalSummary', { missing, excess }) + (excess ? ` ${t('maximizer.rollGoalQuality')}` : '')
+        : '';
     const limits = rollLimits(plan, selectedFilterStats);
     document.querySelectorAll('[data-roll-stat]').forEach(input => {
         const stat = input.dataset.rollStat;
