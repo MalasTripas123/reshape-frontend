@@ -28,6 +28,7 @@ const translations = {
         backgrounds: {
             particles: 'Partículas',
             teyvat: 'Cielo de Teyvat',
+            constellations: 'Constelaciones',
         },
         themes: {
             dark: 'Oscuro',
@@ -230,6 +231,7 @@ const translations = {
         backgrounds: {
             particles: 'Particles',
             teyvat: 'Teyvat Sky',
+            constellations: 'Constellations',
         },
         themes: {
             dark: 'Dark',

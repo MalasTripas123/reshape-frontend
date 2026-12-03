@@ -1,7 +1,10 @@
+import { createConstellations, drawConstellations } from './constellations.js';
+
 const FRAME_INTERVAL = 1000 / 30;
 const BACKGROUND_STORAGE_KEY = 'artifactMinmaxingBackground';
 const PARTICLE_EDGE_PADDING = 5;
 const BAND_RISE = .72;
+const SIMPLE_BAND_RISE = .64;
 const PALETTE = ['--accent-lavender', '--text-main', '--primary-purple', '--text-muted'];
 const TWINKLE_TIMING = {
     brief: { rest: [1.05, 4.8], rise: [.15, .6], hold: [.1, .68], fade: [.32, 1.35], peak: [.66, .96] },
@@ -53,6 +56,28 @@ function drawParticles(context, particles, palette, width, height, elapsed) {
         context.fill();
     }
     context.globalAlpha = 1;
+}
+
+function createSimpleStars(gutter, width, height) {
+    const perSide = Math.min(210, Math.round(gutter * height / 1300));
+    return [0, width - gutter].flatMap(left => Array.from({ length: perSide }, () => {
+        const x = left + Math.random() * gutter;
+        const inBand = Math.random() < .85;
+        const dust = inBand && Math.random() < .55;
+        const glint = !dust && Math.random() < .09;
+        const center = .5 + SIMPLE_BAND_RISE * (.5 - x / width);
+        const spread = (Math.random() + Math.random() + Math.random() - 1.5) * .19;
+        return {
+            x,
+            y: height * (inBand ? center + spread : Math.random()),
+            radius: dust ? randomBetween(.35, .77) : .65 + Math.random() ** 2.5 * 1.05,
+            glint,
+            phase: randomBetween(0, 2 * Math.PI),
+            frequency: randomBetween(.85, 3.45),
+            opacity: dust ? randomBetween(.23, .52) : randomBetween(.48, .90),
+            color: glint ? 0 : Math.floor(Math.random() * PALETTE.length),
+        };
+    }));
 }
 
 function bandCenter(x) {
@@ -305,8 +330,11 @@ export function initPageAtmosphere() {
 
     const texture = document.createElement('canvas');
     const motion = matchMedia('(prefers-reduced-motion: no-preference) and (forced-colors: none)');
-    let showSky = false;
+    let background = 'particles';
     let particles = [];
+    let simpleStars = [];
+    let constellations = [];
+    let constellationColors;
     let dust = [];
     let twinkling = [];
     let palette;
@@ -349,8 +377,37 @@ export function initPageAtmosphere() {
         skyContext.globalAlpha = 1;
     }
 
+    function paintSimpleBand() {
+        if (!simpleStars.length) return;
+        skyContext.clearRect(0, 0, width, height);
+        // The gradient crosses the same diagonal along which the distant stars cluster.
+        const slope = height * SIMPLE_BAND_RISE / width;
+        const dy = height * .21 / Math.hypot(slope, 1);
+        const dx = slope * dy;
+        const glow = skyContext.createLinearGradient(width / 2 - dx, height / 2 - dy, width / 2 + dx, height / 2 + dy);
+        glow.addColorStop(0, palette[0] + '00');
+        glow.addColorStop(.42, palette[0]);
+        glow.addColorStop(.58, palette[2]);
+        glow.addColorStop(1, palette[2] + '00');
+        skyContext.globalAlpha = .10;
+        skyContext.fillStyle = glow;
+        skyContext.fillRect(0, 0, gutter, height);
+        skyContext.fillRect(width - gutter, 0, gutter, height);
+        skyContext.globalAlpha = 1;
+    }
+
+    function paintConstellationSky() {
+        context.clearRect(0, 0, width, height);
+        for (const star of simpleStars) {
+            const pulse = .5 + .5 * Math.sin(star.phase + elapsed * star.frequency);
+            drawStar(context, star, palette, star.opacity * (.36 + .64 * pulse ** 2));
+        }
+        drawConstellations(context, constellations, constellationColors, elapsed, motion.matches);
+    }
+
     function paintFrame() {
-        if (showSky) paintStars();
+        if (background === 'teyvat') paintStars();
+        else if (background === 'constellations') paintConstellationSky();
         else drawParticles(context, particles, palette, width, height, elapsed);
     }
 
@@ -376,7 +433,7 @@ export function initPageAtmosphere() {
         if (frame !== null) cancelAnimationFrame(frame);
         frame = null;
         lastFrame = null;
-        if (motion.matches && !document.hidden && (twinkling.length || particles.length)) {
+        if (motion.matches && !document.hidden && (twinkling.length || particles.length || simpleStars.length || constellations.length)) {
             frame = requestAnimationFrame(animate);
         }
         if (!motion.matches) paintFrame();
@@ -386,15 +443,24 @@ export function initPageAtmosphere() {
         const style = getComputedStyle(canvas);
         const readColor = property => style.getPropertyValue(property).trim();
         palette = PALETTE.map(readColor);
-        if (!showSky) {
+        if (background === 'particles') {
             paintFrame();
             return;
         }
-        const background = rgb(readColor('--bg-color'));
+        const base = rgb(readColor('--bg-color'));
+        const brightness = .2126 * base[0] + .7152 * base[1] + .0722 * base[2];
+        const pale = brightness > 190;
+        if (background === 'constellations') {
+            constellationColors = pale
+                ? { core: readColor('--pillar-bg'), glow: readColor('--bg-color'), line: palette[0] }
+                : { core: palette[1], glow: palette[0], line: palette[1] };
+            paintSimpleBand();
+            paintConstellationSky();
+            return;
+        }
+
         const accent = rgb(palette[0]);
         const primary = rgb(palette[2]);
-        const brightness = .2126 * background[0] + .7152 * background[1] + .0722 * background[2];
-        const pale = brightness > 190;
         const text = rgb(palette[1]);
         if (pale) {
             palette[1] = readColor('--pillar-bg');
@@ -405,7 +471,7 @@ export function initPageAtmosphere() {
         nebulaColors = {
             accent,
             primary,
-            shadow: pale ? primary.map((value, channel) => mix(value, text[channel], .62)) : background,
+            shadow: pale ? primary.map((value, channel) => mix(value, text[channel], .62)) : base,
             highlight: rgb(palette[1]),
             pale,
         };
@@ -414,15 +480,18 @@ export function initPageAtmosphere() {
     }
 
     function rebuildScene() {
-        particles = showSky ? [] : createParticles(gutter, width, height);
-        const stars = showSky ? createStars(gutter, width, height) : [];
+        particles = background === 'particles' ? createParticles(gutter, width, height) : [];
+        const stars = background === 'teyvat' ? createStars(gutter, width, height) : [];
+        simpleStars = background === 'constellations' ? createSimpleStars(gutter, width, height) : [];
+        constellations = background === 'constellations' ? createConstellations(gutter, width, height, elapsed) : [];
         dust = stars.filter(star => !star.twinkle);
         twinkling = stars.filter(star => star.twinkle);
         // Limit the backing buffer on high-resolution screens.
         const scale = Math.min(devicePixelRatio || 1, 1.5);
+        const starCount = stars.length + simpleStars.length;
         for (const [layer, layerContext, hasContent] of [
-            [canvas, context, particles.length || stars.length],
-            [sky, skyContext, stars.length],
+            [canvas, context, particles.length || starCount || constellations.length],
+            [sky, skyContext, starCount],
         ]) {
             layer.width = hasContent ? Math.round(width * scale) : 1;
             layer.height = hasContent ? Math.round(height * scale) : 1;
@@ -449,19 +518,19 @@ export function initPageAtmosphere() {
         const cloudImage = new Image();
         cloudImage.addEventListener('load', () => {
             cloudMask = readCloudMask(cloudImage, texture);
-            if (showSky) paintSky();
+            if (background === 'teyvat') paintSky();
         }, { once: true });
         cloudImage.addEventListener('error', () => {
             cloudMask = null;
-            if (showSky) paintSky();
+            if (background === 'teyvat') paintSky();
         }, { once: true });
         cloudImage.src = new URL('../../assets/milky-way-clouds.webp', import.meta.url).href;
     }
 
     function applyBackground() {
-        showSky = selector.value === 'teyvat';
-        sky.hidden = !showSky;
-        if (showSky) loadClouds();
+        background = selector.value;
+        sky.hidden = background === 'particles';
+        if (background === 'teyvat') loadClouds();
         resize(true);
     }
 
@@ -471,7 +540,8 @@ export function initPageAtmosphere() {
     } catch {
         // The selector still works when the browser blocks storage.
     }
-    selector.value = savedBackground === 'teyvat' ? 'teyvat' : 'particles';
+    selector.value = savedBackground ?? 'particles';
+    if (!selector.value) selector.value = 'particles';
     applyBackground();
     selector.addEventListener('change', () => {
         applyBackground();
