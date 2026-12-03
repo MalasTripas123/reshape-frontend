@@ -64,6 +64,7 @@ const translations = {
         },
         nav: {
             aria: 'Navegación de resultados',
+            menu: 'Navegación',
             quickCharacters: 'Cambiar de personaje',
             home: 'Inicio',
             characters: 'Personajes',
@@ -265,6 +266,7 @@ const translations = {
         },
         nav: {
             aria: 'Results navigation',
+            menu: 'Navigation',
             quickCharacters: 'Switch character',
             home: 'Home',
             characters: 'Characters',

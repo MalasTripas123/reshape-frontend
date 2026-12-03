@@ -100,8 +100,10 @@ export function showCharacter(id, shouldScroll = true) {
             <img class="character-banner" decoding="async" alt="">
             <div class="detail-icon" id="element-icon"></div>
             <div class="character-heading">
-                <p style="color:var(--accent-lavender); font-weight:700">${t('character.level')} ${char.level} / 90</p>
-                <p class="character-constellation">${t('character.constellation')} ${char.constellation}</p>
+                <div class="character-progress">
+                    <p>${t('character.level')} ${char.level} / 90</p>
+                    <p class="character-constellation">${t('character.constellation')} ${char.constellation}</p>
+                </div>
                 <h2 class="character-name-stacked" aria-label="${escapeHtml(char.name)}">${char.name.split(/\s+/).map(word => `<span>${escapeHtml(word)}</span>`).join(' ')}</h2>
                 ${!char.metadataAvailable ? `<p>${t('character.metadataPending')}</p>` : ''}
                 ${char.buildStatus === 'pending' ? `<p>${t('maximizer.noPresets')}</p>` : ''}
@@ -120,7 +122,7 @@ export function showCharacter(id, shouldScroll = true) {
                     <div class="character-talent${talent.extra > 0 ? ' boosted' : ''}" title="${escapeHtml(t(`character.${talent.kind}`))}${talent.level !== null && talent.extra > 0 ? ` · ${talent.base} + ${talent.extra}` : ''}">
                         <span class="talent-label">${t(`character.${talent.kind}Short`)}</span>
                         <div class="talent-icon">${talent.icon ? `<img src="${escapeHtml(talent.icon)}" alt="${escapeHtml(t(`character.${talent.kind}`))}">` : '<span aria-hidden="true">—</span>'}</div>
-                        <span class="talent-level">${t('character.level')} ${talent.level ?? '—'}</span>
+                        <span class="talent-level"><span class="talent-level-prefix">${t('character.level')} </span>${talent.level ?? '—'}</span>
                     </div>
                 `).join('')}
             </div>
