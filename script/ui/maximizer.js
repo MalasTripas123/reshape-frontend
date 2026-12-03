@@ -16,6 +16,7 @@ import {
 import { t } from './language.js';
 import { escapeHtml } from './html.js';
 import { statRollCounts, statValueTotals } from '../domain/artifact-summary.js';
+import { initReshapeEvents, refreshReshape, renderReshape } from './artifact-reshape.js';
 
 function getStatFilters() {
     return [
@@ -55,7 +56,11 @@ function highlightMatchingSubstats(stat) {
 
 export function initMaximizerEvents() {
     initPlannerEvents();
-    document.addEventListener(PLANNER_CHANGE_EVENT, refreshGoalAnalysis);
+    initReshapeEvents();
+    document.addEventListener(PLANNER_CHANGE_EVENT, () => {
+        refreshGoalAnalysis();
+        refreshReshape();
+    });
     // Delegation also covers artifact cards and filters rendered after a character change.
     document.addEventListener('mouseover', event => {
         highlightMatchingSubstats(hoverStatFrom(event.target));
@@ -127,6 +132,7 @@ function activateMaximizerTab(selected) {
         document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
     }
     if (selected.dataset.maximizerTab === 'planner') refreshPlanner();
+    if (selected.dataset.maximizerTab === 'reshape') refreshReshape();
 }
 
 export function renderMaximizerSection(activeTab = 'analysis') {
@@ -196,7 +202,7 @@ export function renderMaximizerSection(activeTab = 'analysis') {
                 </div>
                 <div id="maximizer-panel-planner" role="tabpanel" aria-labelledby="maximizer-tab-planner" ${activeTab === 'planner' ? '' : 'hidden'}>${renderPlanner()}</div>
                 <div id="maximizer-panel-reshape" role="tabpanel" aria-labelledby="maximizer-tab-reshape" tabindex="0" ${activeTab === 'reshape' ? '' : 'hidden'}>
-                    <p>${t('maximizer.reshapePending')}</p>
+                    ${renderReshape(artifacts)}
                 </div>
             </div>
         </div>

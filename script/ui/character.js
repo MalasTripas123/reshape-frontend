@@ -71,7 +71,7 @@ export function showCharacter(id, shouldScroll = true) {
     
     char.equipList.forEach((element, i) => {
         if (element.reliquary) {
-            const initialStatsAmmount = element.reliquary.appendPropIdList.length == 8 ? 3 : 4;
+            const initialStatsAmmount = element.reliquary.appendPropIdList?.length == 8 ? 3 : 4;
             if (!gearInitialStats[id]) {
                 gearInitialStats[id] ??= {};
             }
@@ -230,6 +230,7 @@ export function getArtifacts(){
             artifact.image = getArtifactPieceImage(item.flat.icon);
             // nivel
             artifact.level = item.reliquary.level - 1;
+            artifact.rarity = Number(item.flat.rankLevel);
             // stat principal
             artifact.mainStat = getStatNameParced(item.flat.reliquaryMainstat.mainPropId);
             artifact.mainStatValue = item.flat.reliquaryMainstat.statValue;
@@ -237,9 +238,9 @@ export function getArtifacts(){
             //es elemental
             if (elementalIdList.includes(item.flat.reliquaryMainstat.mainPropId)) artifact.isElemental = true;
             // total rolls
-            artifact.totalRolls = item.reliquary.appendPropIdList.length;
+            const upgradesList = item.reliquary.appendPropIdList ?? [];
+            artifact.totalRolls = upgradesList.length;
             // subs
-            let upgradesList = item.reliquary.appendPropIdList; // lista de todos los upgrades del artefacto
             for (const rawSubstat of item.flat.reliquarySubstats ?? []) {
                 // crea un objeto que representa a un substat y le asigna un nombre que es el nombre del substat conseguido del artefacto del json
                 let subStat = {
@@ -255,7 +256,7 @@ export function getArtifacts(){
                     // asigna a una variable el objeto de esa mejora - props: valor, stat (nombre del stat), RV
                     const stat = getUpgradesValue(upgrade);
                     // si el nombre de la mejora conseguida es igual al nombre del substat asignado antes
-                    if (stat?.stat == subStat.subStatName) {
+                    if (stat && stat.stat === subStat.subStatName) {
                         // parcea el valor
                         let value = stat.valor;
                         if (subStat.subStatName == 'ER' || 

@@ -232,14 +232,15 @@
                 }
                 @media (prefers-reduced-motion: no-preference) {
                     #header-section:not(.minimized) h1 > span {
-                        animation: wordmark-particle-drift 9s ease-in-out infinite alternate;
+                        animation: wordmark-particle-drift 4.8s linear infinite;
                     }
                 }
             }
         }
         @keyframes wordmark-particle-drift {
             from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
-            to { background-position: 0 0, 5px -4px, -3px -6px, 7px -3px, -4px -6px, 3px -5px, 0 0; }
+            /* Shift each repeating texture by a whole tile for a seamless loop. */
+            to { background-position: 0 0, 13px -17px, -11px -19px, 23px 0, -17px -11px, 0 -29px, 0 0; }
         }
         .brand-icon {
             flex: none;
@@ -987,12 +988,12 @@
             .maximizer-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
         }
 
-        .toggle-stat-btn {
+        .toggle-stat-btn, .reshape-piece {
             background: var(--pillar-bg); border: 1px solid var(--border-color); color: var(--text-muted);
             padding: 6px 4px; border-radius: 6px; cursor: pointer; font-size: 0.65rem; font-weight: bold;
             transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1); text-align: center;
         }
-        .toggle-stat-btn.active { 
+        .toggle-stat-btn.active, .reshape-piece[aria-pressed="true"] {
             background: var(--primary-purple); color: white; border-color: var(--accent-lavender); 
             transform: scale(1.02); box-shadow: 0 0 8px rgba(123, 44, 191, 0.4); 
         }
@@ -1298,7 +1299,10 @@
 
 /* Selected artifact rolls and independent flat-stat controls. */
 .substat { padding: 3px 5px; border-radius: 4px; }
-.substat.selected-substat { background: color-mix(in srgb, var(--accent-lavender) 18%, var(--card-bg)); box-shadow: inset 2px 0 var(--accent-lavender); }
+.substat.selected-substat, .reshape-substat.is-useful {
+    background: color-mix(in srgb, var(--accent-lavender) 18%, var(--card-bg));
+}
+.substat.selected-substat { box-shadow: inset 2px 0 var(--accent-lavender); }
 .maximizer-secondary-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 12px; flex-wrap: wrap; }
 .maximizer-secondary-row > [data-id="goblet"] { min-height: 32px; }
 .flat-stat-filters { display: flex; gap: 6px; margin-left: auto; }
@@ -1315,8 +1319,8 @@
 .auto-theme-toggle[aria-pressed="true"] .auto-theme-track::before { margin-inline-start: auto; background: var(--pillar-bg); }
 @media (max-width: 600px) { .flat-stat-btn { min-width: 66px; padding: 6px; } }
 
-/* Hover previews use amber; the persistent selection retains the theme color. */
-.substat.hovered-substat {
+/* Artifact hover previews and reshape priorities share the amber highlight. */
+.substat.hovered-substat, .reshape-substat:has(input:checked) {
     background: #ffe3a1;
     color: #352400;
     box-shadow: inset 3px 0 #c47c00, 0 0 0 1px #c47c00;
@@ -1377,6 +1381,96 @@
 .planner-effects small { display: block; color: var(--text-muted); }
 #planner-reset { justify-self: start; }
 
+.reshape-simulator { display: grid; gap: 14px; }
+.reshape-note { margin: 0; color: var(--text-muted); font-size: .78rem; line-height: 1.5; }
+.reshape-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(140px, .45fr);
+    align-items: start;
+    gap: 16px;
+}
+.reshape-piece-picker, .reshape-guarantee { display: grid; gap: 8px; min-width: 0; }
+.reshape-piece-picker > span, .reshape-guarantee > label { font-size: .8rem; font-weight: 700; }
+.reshape-pieces { display: grid; grid-template-columns: repeat(5, minmax(0, 56px)); gap: 8px; }
+.reshape-piece {
+    min-width: 0;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    padding: 2px;
+}
+.reshape-piece img { width: 100%; aspect-ratio: 1; object-fit: contain; }
+.reshape-piece:hover:not(:disabled) { border-color: var(--accent-lavender); }
+.reshape-piece:disabled { opacity: .55; cursor: default; }
+.reshape-guarantee input { width: 100%; margin: 5px 0 0; accent-color: var(--accent-lavender); }
+.reshape-guarantee-ticks {
+    display: flex;
+    justify-content: space-between;
+    padding-inline: 5px;
+    color: var(--text-muted);
+    font-size: .75rem;
+    font-variant-numeric: tabular-nums;
+}
+.reshape-guarantee-ticks .active { color: var(--text-main); font-weight: 700; }
+.reshape-priorities { min-width: 0; margin: 0; padding: 10px; border: 1px solid var(--border-color); border-radius: 8px; }
+.reshape-priorities legend { padding-inline: 4px; font-size: .85rem; font-weight: 700; }
+.reshape-substats { display: grid; gap: 6px; margin-top: 8px; }
+.reshape-substat {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 9px;
+    min-height: 36px;
+    padding: 5px 9px;
+    background: transparent;
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: .82rem;
+    cursor: pointer;
+}
+.reshape-substat:has(input:checked) { border-color: #c47c00; }
+.reshape-substat:has(input:disabled) { cursor: default; }
+.reshape-substat-count {
+    display: grid;
+    place-items: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, currentColor 15%, transparent);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+.reshape-substat-count.is-zero { background: transparent; }
+.reshape-substat-value { font-weight: 700; font-variant-numeric: tabular-nums; }
+.reshape-substat input {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    color: inherit;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    cursor: inherit;
+}
+.reshape-substat input:checked { background: radial-gradient(circle, currentColor 0 42%, transparent 46%); }
+.reshape-substat input:disabled { opacity: .6; }
+.reshape-piece:focus-visible, .reshape-guarantee input:focus-visible, .reshape-substat input:focus-visible {
+    outline: 2px solid var(--accent-lavender);
+    outline-offset: 2px;
+}
+.reshape-comparison small { display: block; color: var(--text-muted); font-size: .72rem; font-weight: 400; }
+.reshape-results { display: grid; gap: 8px; }
+.reshape-results > p { margin: 0; font-size: .8rem; }
+.reshape-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin: 0; }
+.reshape-metrics > div { min-width: 0; display: grid; align-content: space-between; gap: 6px; padding: 9px; background: var(--bg-color); border-radius: 6px; font-size: .75rem; }
+.reshape-metrics dd { margin: 0; color: var(--accent-lavender); font-size: .95rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.reshape-comparison { padding: 10px; border: 1px solid var(--border-color); border-radius: 8px; }
+.reshape-comparison summary { font-size: .82rem; font-weight: 700; cursor: pointer; }
+.reshape-comparison-table table { width: 100%; margin-top: 8px; border-collapse: collapse; font-size: .75rem; }
+.reshape-comparison-table :is(th, td) { padding: 6px; text-align: start; border-top: 1px solid var(--border-color); }
+.reshape-comparison-table td { font-variant-numeric: tabular-nums; }
+
 /* Keep the brand typeface on headings and displayed names. */
 :is(h1, h2, h3, h4, h5, h6),
 #header-section h1 > span,
@@ -1392,6 +1486,8 @@
 }
 
 @media (max-width: 600px) {
+    .reshape-controls { grid-template-columns: 1fr; }
+    .reshape-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .maximizer-tabs button { padding-inline: 5px; font-size: .75rem; }
     .maximizer-workspace [role="tabpanel"] { padding: 10px; }
     .planner-equipment-grid, .planner-mains { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1399,4 +1495,8 @@
     .planner-quality { flex-basis: 100%; }
     .planner-budget { width: 100%; box-sizing: border-box; }
     .planner-roll-row { font-size: .72rem; }
+}
+
+@media (forced-colors: active) {
+    .reshape-substat input { appearance: auto; }
 }
