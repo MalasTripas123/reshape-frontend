@@ -57,6 +57,12 @@
             --sky-start: #c46a85; --sky-end: var(--bg-color);
         }
 
+        body[data-theme="pastel"] #header-section:not(.minimized) h1 {
+            --primary-purple: #bb4265;
+            --accent-lavender: #db6483;
+            --wordmark-deep: #963753;
+        }
+
         :root:has(> body[data-theme="ocean"]) {
             --bg-color: #001219; --pillar-bg: #001d29; --primary-purple: #0077b6;
             --accent-lavender: #90e0ef; --text-main: #caf0f8; --text-muted: #48cae4;
@@ -818,23 +824,33 @@
         .detail-header .character-name-stacked { font-size: 1.45rem; line-height: 1.08; margin: 5px 0 0; }
         .character-name-stacked span { display: block; }
         .character-talents { margin-left: auto; display: flex; gap: 8px; flex-shrink: 0; }
+        .character-talent,
+        .character-weapon {
+            background-color: color-mix(in srgb, var(--pillar-bg) 82%, var(--primary-purple));
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-main);
+        }
         .character-talent {
             width: 68px; padding: 7px 4px; display: flex; flex-direction: column;
-            align-items: center; gap: 4px; border-radius: 8px;
-            background: rgba(12,18,30,.78); border: 1px solid rgba(255,255,255,.22); color: #f1f5ff;
+            align-items: center; gap: 4px;
         }
         .talent-label { font-size: .65rem; font-weight: 700; }
         .talent-icon { height: 36px; width: 36px; display: grid; place-items: center; }
-        .talent-icon img { width: 100%; height: 100%; object-fit: contain; }
+        .talent-icon img { width: 100%; height: 100%; object-fit: contain; filter: var(--talent-icon-filter, none); }
         .talent-level { font-size: .72rem; font-weight: 800; }
-        .boosted .talent-level { color: #8dd9ff; }
-        .character-weapon { width: 82px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 5px 3px; border-radius: 8px; background: rgba(12,18,30,.78); border: 1px solid rgba(255,255,255,.22); color: #f1f5ff; text-align: center; }
+        .boosted .talent-level { color: var(--accent-lavender); }
+        .character-weapon { width: 82px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 5px 3px; text-align: center; }
         .weapon-icon { width: 36px; height: 36px; flex-shrink: 0; display: grid; place-items: center; }
         .weapon-icon img { width: 100%; height: 100%; object-fit: contain; }
         .weapon-copy { display: flex; flex-direction: column; gap: 4px; min-width: 0; width: 100%; }
         .weapon-copy strong { font-size: .6rem; line-height: 1.15; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
         .weapon-copy .weapon-level { font-size: .55rem; white-space: nowrap; }
-        .weapon-refinement { color: #f5d58c; font-size: .48rem; letter-spacing: -.5px; }
+        .weapon-refinement { color: var(--weapon-refinement-color, #f5d58c); font-size: .48rem; letter-spacing: -.5px; }
+        body:is([data-theme="light"], [data-theme="pastel"]) .detail-header {
+            --talent-icon-filter: invert(1) brightness(.75);
+            --weapon-refinement-color: color-mix(in srgb, var(--star-color) 31%, var(--text-main));
+        }
         @media (max-width: 600px) {
             .detail-header { flex-wrap: wrap; }
             .detail-icon { flex-shrink: 0; }
@@ -927,7 +943,7 @@
         .stat-value { font-size: 0.85rem; font-weight: 800; color: var(--text-main); }
         .stat-breakdown { font-size: 0.6rem; color: var(--accent-lavender); font-family: 'Courier New', monospace; margin-top: 1px; }
 
-        .detail-equipment { padding: 15px; /* Reducido */ background: rgba(0,0,0,0.2); border-top: 1px solid var(--border-color); }
+        .detail-equipment { padding: 15px; background: color-mix(in srgb, var(--pillar-bg) 75%, var(--bg-color)); border-top: 1px solid var(--border-color); }
         .eq-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
 
         .view-toggle-btn { 
@@ -947,49 +963,49 @@
             border-radius: 8px; padding: 10px; display: flex; flex-direction: column; overflow: hidden;
         }
         .eq-artifact-visual {
-            position: relative;
-            isolation: isolate;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            grid-template-rows: auto auto 1fr;
+            gap: 3px 6px;
             min-height: 116px;
             margin: -10px -10px 8px;
             padding: 10px 10px 8px;
             overflow: hidden;
             border-radius: 7px 7px 4px 4px;
-            border-bottom: 1px solid rgba(255,255,255,0.08);
-            background: linear-gradient(160deg, rgba(255,255,255,0.08), rgba(0,0,0,0.12));
+            border-bottom: 1px solid var(--border-color);
+            background:
+                radial-gradient(ellipse at center, color-mix(in srgb, var(--accent-lavender) 13%, transparent), transparent 74%),
+                linear-gradient(155deg,
+                    color-mix(in srgb, var(--card-bg) 83%, var(--primary-purple)),
+                    color-mix(in srgb, var(--pillar-bg) 72%, var(--bg-color)));
         }
         .eq-artifact-visual::before {
             content: "";
-            position: absolute;
-            inset: 0;
-            z-index: 0;
-            background-image: var(--artifact-image);
+            grid-area: 3 / 1;
+            min-height: 60px;
+            background-image: var(--artifact-image, none);
             background-repeat: no-repeat;
-            background-position: center 55%;
-            background-size: 100px 100px;
-            opacity: 0.68;
-            filter: drop-shadow(0 8px 12px rgba(0,0,0,0.45));
-        }
-        .eq-artifact-visual::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            z-index: 1;
+            background-position: center;
+            background-size: contain;
             pointer-events: none;
-            background:
-                linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.58)),
-                radial-gradient(circle at center, rgba(255,255,255,0.08), transparent 62%);
+            filter: drop-shadow(0 3px 6px #0004);
         }
-        .eq-artifact-visual > * {
-            position: relative;
-            z-index: 2;
+        .eq-header {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: space-between;
+            gap: 4px;
+            font-size: 0.6rem;
+            line-height: 1.1;
+            color: var(--accent-lavender);
+            text-transform: uppercase;
         }
-        .eq-header { 
-            line-height: 1.1em;
-            min-height: 2.2em;
-            font-size: 0.6rem; color: var(--accent-lavender); text-transform: uppercase; margin-bottom: -3px; display: flex; justify-content: space-between; }
-        .eq-main-box { text-align: center; padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.05); margin-bottom: 6px; }
-        .eq-artifact-visual .eq-header { text-shadow: 0 2px 6px rgba(0,0,0,0.85); }
-        .eq-artifact-visual .eq-main-box { border-bottom: 0; margin-bottom: 0; padding: 10px 0 0; text-shadow: 0 2px 8px rgba(0,0,0,0.85); }
+        .eq-header + .eq-header { min-height: 2.2em; }
+        .eq-main-box {
+            grid-area: 3 / 2;
+            align-self: center;
+            text-align: center;
+        }
         .eq-main-box b { font-size: 0.9rem; }
         .eq-main-box div { font-size: 0.55rem; color: var(--text-muted); }
         .artifact-main-stat-star { margin-inline-start: .3em; color: var(--star-color); }
@@ -1152,6 +1168,9 @@
 
         @media (min-width: 1320px) {
             .section-nav {
+                --sky-nav-text: color-mix(in srgb, white 79%, var(--accent-lavender));
+                --sky-nav-active: color-mix(in srgb, white 95%, var(--accent-lavender));
+                --sky-nav-halo: color-mix(in srgb, #08070c 75%, var(--tooltip-bg));
                 position: fixed;
                 top: var(--section-nav-top, 120px);
                 left: calc(50% + 466px);
@@ -1176,12 +1195,6 @@
                 display: none;
             }
 
-            body:is([data-theme="light"], [data-theme="pastel"], [data-theme="anemo"]) .section-nav {
-                background: var(--pillar-bg);
-                border: 1px solid var(--border-color);
-                border-radius: 8px;
-            }
-
             .section-nav::before {
                 content: "";
                 position: absolute;
@@ -1193,7 +1206,7 @@
                     to bottom,
                     transparent,
                     var(--border-color) 10%,
-                    var(--accent-lavender) 50%,
+                    var(--sky-nav-active) 50%,
                     var(--border-color) 90%,
                     transparent
                 );
@@ -1210,26 +1223,22 @@
                 background: transparent;
                 border: none;
                 border-radius: 0;
-                color: var(--text-muted);
+                color: var(--sky-nav-text);
                 font-size: 0.72rem;
                 letter-spacing: 0.12em;
                 line-height: 1.25;
                 text-align: left;
                 text-transform: uppercase;
                 box-shadow: none;
+                text-shadow: 0 -1px 1px var(--sky-nav-halo), 0 1px 1px var(--sky-nav-halo), 0 0 5px var(--sky-nav-halo);
             }
 
-            .section-nav-btn:hover,
-            .section-nav-btn.active {
+            .section-nav-btn:is(:hover, :focus-visible, .active) {
                 background: transparent;
                 border-color: transparent;
                 box-shadow: none;
-                color: var(--accent-lavender);
+                color: var(--sky-nav-active);
                 transform: translateX(2px);
-            }
-
-            .section-nav-btn.active {
-                text-shadow: 0 0 10px rgba(200, 182, 255, 0.35);
             }
 
             .section-nav-prefix {
@@ -1243,14 +1252,10 @@
                 width: 27px;
                 min-width: 27px;
                 justify-content: center;
-                color: var(--text-muted);
-                text-shadow: 0 0 8px var(--pillar-bg);
-                transition: color 0.2s ease, transform 0.2s ease;
+                transition: transform 0.2s ease;
             }
 
-            .section-nav-btn.active .section-nav-mark,
-            .section-nav-btn:hover .section-nav-mark {
-                color: var(--accent-lavender);
+            .section-nav-btn:is(:hover, :focus-visible, .active) .section-nav-mark {
                 transform: scale(1.18);
             }
 
