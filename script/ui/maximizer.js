@@ -16,6 +16,7 @@ import {
 import { t } from './language.js';
 import { escapeHtml } from './html.js';
 import { statRollCounts, statValueTotals } from '../domain/artifact-summary.js';
+import { initReshapeEvents, refreshReshape, renderReshape } from './artifact-reshape.js';
 
 function getStatFilters() {
     return [
@@ -55,7 +56,11 @@ function highlightMatchingSubstats(stat) {
 
 export function initMaximizerEvents() {
     initPlannerEvents();
-    document.addEventListener(PLANNER_CHANGE_EVENT, refreshGoalAnalysis);
+    initReshapeEvents();
+    document.addEventListener(PLANNER_CHANGE_EVENT, () => {
+        refreshGoalAnalysis();
+        refreshReshape();
+    });
     // Delegation also covers artifact cards and filters rendered after a character change.
     document.addEventListener('mouseover', event => {
         highlightMatchingSubstats(hoverStatFrom(event.target));
@@ -65,6 +70,12 @@ export function initMaximizerEvents() {
     });
     window.addEventListener('blur', () => highlightMatchingSubstats(null));
     document.addEventListener('click', (e) => {
+        const tab = e.target.closest('[data-maximizer-tab]');
+        if (tab) {
+            activateMaximizerTab(tab);
+            return;
+        }
+
         const summaryToggle = e.target.closest('.summary-toggle');
         if (summaryToggle) {
             const card = summaryToggle.closest('[data-summary-card]');
@@ -89,11 +100,39 @@ export function initMaximizerEvents() {
         toggleFilter(stat);
     });
 
+    document.addEventListener('keydown', event => {
+        const tab = event.target.closest('[data-maximizer-tab]');
+        if (!tab || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+        event.preventDefault();
+
+        const tabs = maximizerTabs(tab);
+        const direction = event.key === 'ArrowLeft' ? -1 : 1;
+        const adjacentIndex = (tabs.indexOf(tab) + direction + tabs.length) % tabs.length;
+        const target = event.key === 'Home' ? tabs[0] : event.key === 'End' ? tabs.at(-1) : tabs[adjacentIndex];
+        activateMaximizerTab(target);
+        target.focus();
+    });
+
     document.addEventListener('change', (e) => {
         if (e.target.closest('.build-select')) {
             selectBuild();
         }
     });
+}
+
+function maximizerTabs(tab) {
+    return [...tab.closest('[role="tablist"]').querySelectorAll('[data-maximizer-tab]')];
+}
+
+function activateMaximizerTab(selected) {
+    for (const tab of maximizerTabs(selected)) {
+        const active = tab === selected;
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+        document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+    }
+    if (selected.dataset.maximizerTab === 'planner') refreshPlanner();
+    if (selected.dataset.maximizerTab === 'reshape') refreshReshape();
 }
 
 export function renderMaximizerSection(activeTab = 'analysis') {
@@ -103,7 +142,11 @@ export function renderMaximizerSection(activeTab = 'analysis') {
     initializePlanner(artifacts, saved?.simulation);
     const rollCounts = statRollCounts(artifacts);
     const totals = statValueTotals(artifacts);
-    const showPlanner = activeTab === 'planner';
+    const tabs = [
+        ['analysis', t('maximizer.efficiencyTitle')],
+        ['planner', plannerTitle()],
+        ['reshape', t('maximizer.reshapeTitle')],
+    ];
     return `
         <div class="maximizer-section">
             <div style="display: flex; flex-direction: row;">
@@ -152,13 +195,15 @@ export function renderMaximizerSection(activeTab = 'analysis') {
 
             <div class="maximizer-workspace">
                 <div class="maximizer-tabs" role="tablist" aria-label="${t('sections.maximizer')}">
-                    <button type="button" role="tab" id="maximizer-tab-analysis" data-maximizer-tab="analysis" aria-controls="maximizer-panel-analysis" aria-selected="${!showPlanner}" tabindex="${showPlanner ? -1 : 0}">${t('maximizer.efficiencyTitle')}</button>
-                    <button type="button" role="tab" id="maximizer-tab-planner" data-maximizer-tab="planner" aria-controls="maximizer-panel-planner" aria-selected="${showPlanner}" tabindex="${showPlanner ? 0 : -1}">${plannerTitle()}</button>
+                    ${tabs.map(([id, title]) => `<button type="button" role="tab" id="maximizer-tab-${id}" data-maximizer-tab="${id}" aria-controls="maximizer-panel-${id}" aria-selected="${activeTab === id}" tabindex="${activeTab === id ? 0 : -1}">${title}</button>`).join('')}
                 </div>
-                <div id="maximizer-panel-analysis" class="breakdown-column" role="tabpanel" aria-labelledby="maximizer-tab-analysis" ${showPlanner ? 'hidden' : ''}>
+                <div id="maximizer-panel-analysis" class="breakdown-column" role="tabpanel" aria-labelledby="maximizer-tab-analysis" ${activeTab === 'analysis' ? '' : 'hidden'}>
                     <div id="vertical-breakdown-container">${renderVerticalBreakdown()}</div>
                 </div>
-                <div id="maximizer-panel-planner" role="tabpanel" aria-labelledby="maximizer-tab-planner" ${showPlanner ? '' : 'hidden'}>${renderPlanner()}</div>
+                <div id="maximizer-panel-planner" role="tabpanel" aria-labelledby="maximizer-tab-planner" ${activeTab === 'planner' ? '' : 'hidden'}>${renderPlanner()}</div>
+                <div id="maximizer-panel-reshape" role="tabpanel" aria-labelledby="maximizer-tab-reshape" tabindex="0" ${activeTab === 'reshape' ? '' : 'hidden'}>
+                    ${renderReshape(artifacts)}
+                </div>
             </div>
         </div>
     `;

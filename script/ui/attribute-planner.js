@@ -297,25 +297,5 @@ export function initPlannerEvents() {
             refreshPlanner();
             savePlannerSettings();
         }
-        const tab = event.target.closest('[data-maximizer-tab]');
-        if (tab) activateTab(tab.dataset.maximizerTab);
     });
-    document.addEventListener('keydown', event => {
-        const tab = event.target.closest('[data-maximizer-tab]');
-        if (!tab || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
-        event.preventDefault();
-        const target = event.key === 'Home' ? 'analysis' : event.key === 'End' ? 'planner' : tab.dataset.maximizerTab === 'analysis' ? 'planner' : 'analysis';
-        activateTab(target);
-        document.getElementById(`maximizer-tab-${target}`).focus();
-    });
-}
-
-function activateTab(name) {
-    document.querySelectorAll('[data-maximizer-tab]').forEach(tab => {
-        const active = tab.dataset.maximizerTab === name;
-        tab.setAttribute('aria-selected', String(active));
-        tab.tabIndex = active ? 0 : -1;
-        document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
-    });
-    if (name === 'planner') refreshPlanner();
 }
