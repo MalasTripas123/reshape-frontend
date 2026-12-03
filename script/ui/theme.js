@@ -4,7 +4,6 @@ import { onLanguageChange, t } from './language.js';
 const THEME_STORAGE_KEY = 'artifactMinmaxingTheme';
 const THEME_COOKIE_NAME = 'artifactMinmaxingTheme';
 const WINDOW_NAME_KEY = 'artifactMinmaxing';
-const THEME_DROPDOWN_MARK = '\u25BE';
 
 function getThemeOptions() {
     return Array.from(document.querySelectorAll('.theme-opt'));
@@ -151,9 +150,8 @@ function saveHistoryTheme(theme) {
 
 function applyTheme(theme) {
     document.body.setAttribute('data-theme', theme);
-    const button = document.getElementById('theme-selector-btn');
-    button.innerText = `${t('controls.theme')}: ${getThemeText(theme)} ${THEME_DROPDOWN_MARK}`;
-    button.dataset.shortLabel = t('controls.theme');
+    const label = document.getElementById('theme-selector-label');
+    label.textContent = `${t('controls.theme')}: ${getThemeText(theme)}`;
 }
 
 function loadStoredTheme() {
@@ -182,21 +180,18 @@ export function initThemeEvents() {
         applyTheme(getAppliedTheme());
     });
 
-    getThemeOptions().forEach(el => {
-        el.addEventListener('click', () => {
-            setTheme(el.dataset.theme);
+    const themePicker = document.getElementById('theme-picker');
+    const themeSummary = themePicker.querySelector('summary');
+    getThemeOptions().forEach(option => {
+        option.addEventListener('click', () => {
+            setTheme(option.dataset.theme);
+            themePicker.open = false;
+            themeSummary.focus();
         });
     });
 
-    document.getElementById('theme-selector-btn')
-        .addEventListener('click', () => {
-            document.getElementById('theme-opts').classList.toggle('show');
-        });
-
-    document.addEventListener('click', (e) => {
-        if (!e.target.closest('.theme-selector')) {
-            document.getElementById('theme-opts').classList.remove('show');
-        }
+    document.getElementById('settings-panel').addEventListener('toggle', (event) => {
+        if (event.newState === 'closed') themePicker.open = false;
     });
 }
 
@@ -208,7 +203,6 @@ export function setTheme(theme) {
     applyTheme(theme);
     saveTheme(theme);
     if (['dark', 'light', 'pastel'].includes(theme)) savePreference('NeutralTheme', theme);
-    document.getElementById('theme-opts').classList.remove('show');
 }
 
 function readPreference(suffix) {

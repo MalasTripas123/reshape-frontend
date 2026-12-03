@@ -6,7 +6,7 @@
     <title>Reshape</title>
     <meta name="description" content="Optimiza los artefactos de tus personajes de Genshin Impact y planifica tus metas de atributos con Reshape.">
     <link rel="icon" type="image/png" sizes="256x256" href="./assets/dust_of_enlightenment_icon.png">
-    <link rel="stylesheet" href="style.css?v=reshape-banner-cards">
+    <link rel="stylesheet" href="style.css?v=reshape-background-picker">
 </head>
 <body data-theme="dark">
     <script>
@@ -30,33 +30,46 @@
         })();
     </script>
     <div class="page-atmosphere" aria-hidden="true">
-        <canvas id="background-nebula"></canvas>
+        <canvas id="background-nebula" hidden></canvas>
         <canvas id="background-particles"></canvas>
     </div>
     
     
-    <!-- SELECTOR DE TEMAS -->
-    <div class="theme-selector">
-        <button id="language-toggle-btn" class="fav-menu-btn language-toggle-btn">Idioma: ES</button>
-        <button id="theme-selector-btn" class="fav-menu-btn">Tema: Oscuro ▾</button>
+    <button type="button" class="fav-menu-btn settings-trigger" popovertarget="settings-panel"
+        aria-label="Ajustes" title="Ajustes" data-i18n-aria-label="controls.settings" data-i18n-title="controls.settings">
+        <span aria-hidden="true">⚙&#xFE0E;</span>
+    </button>
+    <div class="settings-panel" id="settings-panel" popover>
+        <button type="button" id="language-toggle-btn" class="fav-menu-btn">Idioma: ES</button>
+        <details id="theme-picker">
+            <summary class="fav-menu-btn">
+                <span id="theme-selector-label">Tema: Oscuro</span>
+                <span class="theme-picker-caret" aria-hidden="true">▾</span>
+            </summary>
+            <div class="theme-options">
+                <button type="button" class="theme-opt" data-theme="dark" data-i18n="themes.dark">Oscuro</button>
+                <button type="button" class="theme-opt" data-theme="light" data-i18n="themes.light">Claro</button>
+                <button type="button" class="theme-opt" data-theme="pastel" data-i18n="themes.pastel">Pastel</button>
+                <button type="button" class="theme-opt" data-theme="pyro" data-i18n="themes.pyro">Pyro</button>
+                <button type="button" class="theme-opt" data-theme="hydro" data-i18n="themes.hydro">Hydro</button>
+                <button type="button" class="theme-opt" data-theme="electro" data-i18n="themes.electro">Electro</button>
+                <button type="button" class="theme-opt" data-theme="dendro" data-i18n="themes.dendro">Dendro</button>
+                <button type="button" class="theme-opt" data-theme="cryo" data-i18n="themes.cryo">Cryo</button>
+                <button type="button" class="theme-opt" data-theme="anemo" data-i18n="themes.anemo">Anemo</button>
+                <button type="button" class="theme-opt" data-theme="geo" data-i18n="themes.geo">Geo</button>
+            </div>
+        </details>
         <button type="button" id="auto-element-theme" class="auto-theme-toggle" aria-pressed="true">
             <span class="auto-theme-track" aria-hidden="true"></span>
             <span data-i18n="controls.autoTheme">Tema según elemento</span>
         </button>
-        <div class="theme-drop-content" id="theme-opts">
-            <div class="theme-opt" data-theme="dark" data-i18n="themes.dark">Oscuro</div>
-            <div class="theme-opt" data-theme="light" data-i18n="themes.light">Claro</div>
-            <div class="theme-opt" data-theme="pastel" data-i18n="themes.pastel">Pastel</div>
-            <!-- <div class="theme-opt" data-theme="ocean" data-i18n="themes.ocean">Oceano</div>
-            <div class="theme-opt" data-theme="forest" data-i18n="themes.forest">Bosque</div> -->
-            <div class="theme-opt" data-theme="pyro" data-i18n="themes.pyro">Pyro</div>
-            <div class="theme-opt" data-theme="hydro" data-i18n="themes.hydro">Hydro</div>
-            <div class="theme-opt" data-theme="electro" data-i18n="themes.electro">Electro</div>
-            <div class="theme-opt" data-theme="dendro" data-i18n="themes.dendro">Dendro</div>
-            <div class="theme-opt" data-theme="cryo" data-i18n="themes.cryo">Cryo</div>
-            <div class="theme-opt" data-theme="anemo" data-i18n="themes.anemo">Anemo</div>
-            <div class="theme-opt" data-theme="geo" data-i18n="themes.geo">Geo</div>
-        </div>
+        <label class="settings-background">
+            <span data-i18n="controls.background">Fondo</span>
+            <select id="background-selector">
+                <option value="particles" data-i18n="backgrounds.particles" selected>Partículas</option>
+                <option value="teyvat" data-i18n="backgrounds.teyvat">Cielo de Teyvat</option>
+            </select>
+        </label>
     </div>
 
     <main class="main-pillar">

@@ -9,7 +9,9 @@ const translations = {
             tagline: 'Revisa tus artefactos y descubre cuánto puedes mejorar tu build.',
         },
         controls: {
+            settings: 'Ajustes',
             theme: 'Tema',
+            background: 'Fondo',
             languageToggle: 'Idioma: ES',
             search: 'BUSCAR',
             searching: 'BUSCANDO',
@@ -22,6 +24,10 @@ const translations = {
             unknownUpdate: 'Fecha de actualización no disponible',
             refreshIn: 'Actualizar ({seconds}s)',
             updating: 'ACTUALIZANDO',
+        },
+        backgrounds: {
+            particles: 'Partículas',
+            teyvat: 'Cielo de Teyvat',
         },
         themes: {
             dark: 'Oscuro',
@@ -204,7 +210,9 @@ const translations = {
             tagline: 'Review your artifacts and see how much you can improve your build.',
         },
         controls: {
+            settings: 'Settings',
             theme: 'Theme',
+            background: 'Background',
             languageToggle: 'Lang: EN',
             search: 'SEARCH',
             searching: 'SEARCHING',
@@ -217,6 +225,10 @@ const translations = {
             unknownUpdate: 'Update date unavailable',
             refreshIn: 'Refresh ({seconds}s)',
             updating: 'UPDATING',
+        },
+        backgrounds: {
+            particles: 'Particles',
+            teyvat: 'Teyvat Sky',
         },
         themes: {
             dark: 'Dark',
@@ -455,13 +467,6 @@ function applyLanguageToDocument() {
     const languageButton = document.getElementById('language-toggle-btn');
     if (languageButton) {
         languageButton.innerText = t('controls.languageToggle');
-    }
-
-    const themeButton = document.getElementById('theme-selector-btn');
-    if (themeButton) {
-        const theme = document.body.getAttribute('data-theme') || 'dark';
-        themeButton.innerText = `${t('controls.theme')}: ${t(`themes.${theme}`)} ▾`;
-        themeButton.dataset.shortLabel = t('controls.theme');
     }
 
     document.querySelectorAll('[data-i18n]').forEach(element => {

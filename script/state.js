@@ -1,7 +1,7 @@
 // variables que mantienen el estado de la app
 
-// determina si el equipo se ve como elementos fijos o desplazables. 'scrollable'
-export let eqViewMode = 'fixed';
+// Vista de artefactos: 'grid' o 'list'.
+export let eqViewMode = 'grid';
 export function setEqViewMode(val) { eqViewMode = val; }
 // representa al personaje actualmente seleccionado
 export let currentSelectedChar = null;

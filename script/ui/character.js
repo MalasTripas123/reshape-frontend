@@ -47,9 +47,8 @@ function getArtifactImageStyle(image) {
 
 export function initCharacterEvents() {
     document.addEventListener('click', (event) => {
-        if (event.target.closest('#eq-section .view-toggle-btn')) {
-            toggleView();
-        }
+        const button = event.target.closest('#eq-section .view-toggle-btn');
+        if (button) toggleView(button);
     });
 }
 
@@ -156,7 +155,7 @@ export function showCharacter(id, shouldScroll = true) {
                     <div><h3 class="section-title" id="artifacts-section-title" style="margin-bottom:0">${t('sections.artifacts')}</h3>
                     <p class="equipped-sets">${equippedSets(getArtifacts()).map(set => `×${set.pieces} ${escapeHtml(set.name)}`).join(' · ') || t('character.noSetBonus')}</p></div>
                 </div>
-                <button class="view-toggle-btn">${t('character.toggleView')}</button>
+                <button type="button" class="view-toggle-btn" aria-controls="equipment-row-container" aria-pressed="${eqViewMode === 'list'}">${t('character.toggleView')}</button>
             </div>
             <div class="equipment-row ${eqViewMode}" id="equipment-row-container">
                 ${renderGears()}
@@ -312,8 +311,10 @@ function renderGears() {
             <div class="substats-list">
                 ${artifact.subStats.map(sub => renderSub(sub.subStatName, sub.upgrades, sub.subStatName)).join('')}
             </div>
-            <div class="eq-footer"><span id="rv-${i}">RV: - %</span></div>
-            <div class="eq-footer"><span id="cv-${artifact.type}">CV: ${calculateCritValue(artifact).toFixed(1)}</span></div>
+            <div class="eq-metrics">
+                <div class="eq-footer"><span id="rv-${i}">RV: - %</span></div>
+                <div class="eq-footer"><span id="cv-${artifact.type}">CV: ${calculateCritValue(artifact).toFixed(1)}</span></div>
+            </div>
         </div>`}).join('');
 }
 
@@ -355,16 +356,11 @@ export function applyRVValues(){
 }
 
 // alterna la vista de los artefactos
-function toggleView() {
+function toggleView(button) {
     const row = document.getElementById('equipment-row-container');
-    if (eqViewMode === 'scrollable') {
-        setEqViewMode('fixed');
-        row.classList.remove('scrollable');
-        row.classList.add('fixed');
-    } else {
-        setEqViewMode('scrollable');
-        row.classList.remove('fixed');
-        row.classList.add('scrollable');
-    }
-    //document.querySelector('.view-toggle-btn').innerText = eqViewMode === 'scrollable' ? 'Alternar Vista' : 'Vista Fija';
+    const showList = eqViewMode !== 'list';
+    const nextView = showList ? 'list' : 'grid';
+    row.classList.replace(eqViewMode, nextView);
+    setEqViewMode(nextView);
+    button.setAttribute('aria-pressed', String(showList));
 }
