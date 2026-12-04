@@ -2,7 +2,6 @@ import { syncCharacterTheme } from './theme.js';
 import {
     setCurrentPlayer,
     setCurrentPlayerId,
-    favorites,
     characters,
     currentSelectedChar,
     currentPlayerId,
@@ -18,6 +17,7 @@ import { showCharacter } from './character.js';
 import { onLanguageChange, t } from './language.js';
 import { renderPlayerCard, renderPlayerStats, renderLastUpdated } from './player-card.js';
 import { initCharacterGrids, renderCharacterGrids, syncCharacterGridSelection } from './character-grid.js';
+import { initPlayerDirectory, rememberPlayerProfile, resetPlayerDirectory } from './player-directory.js';
 
 const PROFILE_UID_PARAM = 'uid';
 const PROFILE_CHARACTER_PARAM = 'char';
@@ -30,7 +30,7 @@ let isRefreshBusy = false;
 // inicia los eventos relevantes de search
 export function initSearchEvents() {
     initCharacterGrids(selectCharacterFromGrid);
-    document.getElementById('btn-search').addEventListener('click', () => searchPlayer());
+    initPlayerDirectory(uid => openPlayerProfile({ uid }));
     document.getElementById('refresh-profile-btn').addEventListener('click', refreshCurrentProfile);
     window.addEventListener('popstate', () => loadProfileFromUrl({ resetEmpty: true }));
     onLanguageChange(refreshVisibleProfileLanguage);
@@ -44,30 +44,20 @@ function setSearchError(message = '') {
 
 function setSearchBusy(isBusy) {
     isSearchBusy = isBusy;
-    const input = document.getElementById('player-id');
-    const button = document.getElementById('btn-search');
-
-    input.disabled = isBusy;
-    button.disabled = isBusy;
-    button.innerText = isBusy ? t('controls.searching') : t('controls.search');
+    document.getElementById('player-id').disabled = isBusy;
 }
 
-// busca a un jugador y crea en el HTML los elementos necesarios
-export async function searchPlayer(options = {}) {
-    if (typeof Event !== 'undefined' && options instanceof Event) options = {};
+function focusPlayerSearch() {
+    document.getElementById('player-id').focus({ preventScroll: true });
+}
 
-    const {
-        uid: requestedUid = null,
-        characterReference = '',
-        updateUrl = true,
-        replaceUrl = false,
-        loadingTitle = t('search.loadingSearch'),
-    } = options;
-
-    const input = document.getElementById('player-id');
-    const uid = normalizeUid(requestedUid ?? input.value);
-    input.value = uid;
-    setSearchError('');
+async function openPlayerProfile({
+    uid,
+    characterReference = '',
+    updateUrl = true,
+    loadingTitle = t('search.loadingProfile'),
+}) {
+    resetPlayerDirectory(uid);
 
     const validationError = validateUid(uid);
     if (validationError) {
@@ -94,8 +84,12 @@ export async function searchPlayer(options = {}) {
 
     if (revision !== searchRevision) return;
     const characterId = applyProfile(profile, { characterReference });
-    if (updateUrl) setProfileUrl(profile.uid, { replace: replaceUrl, characterId });
-    else if (characterReference && !characterId) clearCharacterUrl();
+    if (updateUrl) {
+        setProfileUrl(profile.uid, { characterId });
+        window.scrollTo({ top: 0, behavior: 'instant' });
+    } else if (characterReference && !characterId) {
+        clearCharacterUrl();
+    }
 }
 
 async function refreshCurrentProfile() {
@@ -144,12 +138,10 @@ function applyProfile(profile, { characterReference = '', keepSelectedCharacter 
     document.getElementById('player-info-bar').style.display = 'flex';
     renderPlayerCard(profile.player, profile.cache);
 
-    const isFav = favorites.find(f => f.id === profile.uid);
-    document.getElementById('fav-toggle').classList.toggle('active', !!isFav);
-
     document.getElementById('results-area').style.display = 'block';
     renderCharacterGrids(profile.characters);
     displayProfileCharacter(characterId, !keepSelectedCharacter);
+    rememberPlayerProfile(profile.uid, profile.player, !keepSelectedCharacter);
     if (keepSelectedCharacter && reference && !characterId) clearCharacterUrl();
     return characterId;
 }
@@ -179,7 +171,6 @@ function selectCharacterFromGrid(id, shouldScroll) {
 function refreshVisibleProfileLanguage() {
     renderPlayerStats();
     renderLastUpdated();
-    setSearchBusy(isSearchBusy);
     renderRefreshButton();
 
     const resultsArea = document.getElementById('results-area');
@@ -244,8 +235,7 @@ export function resetSearch({ updateUrl = true } = {}) {
     document.getElementById('header-section').classList.remove('minimized');
     document.getElementById('results-area').style.display = 'none';
     document.getElementById('character-detail').style.display = 'none';
-    document.getElementById('player-id').value = '';
-    setSearchError('');
+    resetPlayerDirectory();
     setCurrentPlayerId(null);
     setCurrentPlayer({});
     setCurrentSelectedChar(null);
@@ -255,6 +245,8 @@ export function resetSearch({ updateUrl = true } = {}) {
     setRefreshCooldown(0);
     if (updateUrl) clearProfileUrl();
     requestSectionNavigationSync();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    focusPlayerSearch();
 }
 
 function loadProfileFromUrl({ resetEmpty = false } = {}) {
@@ -263,6 +255,7 @@ function loadProfileFromUrl({ resetEmpty = false } = {}) {
     const characterReference = params.get(PROFILE_CHARACTER_PARAM) ?? '';
     if (!uid) {
         if (resetEmpty) resetSearch({ updateUrl: false });
+        else focusPlayerSearch();
         return;
     }
     if (uid === currentPlayerId) {
@@ -271,19 +264,17 @@ function loadProfileFromUrl({ resetEmpty = false } = {}) {
             hideLoading();
             setSearchBusy(false);
         }
-        document.getElementById('player-id').value = uid;
-        setSearchError('');
+        resetPlayerDirectory(uid);
         const characterId = linkedCharacterId(catalog, characters, characterReference);
         displayProfileCharacter(characterId);
         if (params.has(PROFILE_CHARACTER_PARAM) && !characterId) clearCharacterUrl();
         return;
     }
 
-    searchPlayer({
+    openPlayerProfile({
         uid,
         characterReference,
         updateUrl: false,
-        loadingTitle: t('search.loadingProfile'),
     });
 }
 

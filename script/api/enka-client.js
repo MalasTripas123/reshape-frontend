@@ -2,6 +2,7 @@ import { catalog, getCharacter } from '../catalog/store.js';
 import { characterWeapon } from '../domain/character-weapon.js';
 import { getCurrentLanguage, t } from '../ui/language.js';
 import { characterConstellation, characterTalents } from '../domain/character-talents.js';
+import { isPlayerUid, playerSummary } from '../domain/player-directory.js';
 
 const REMOTE_API_BASE_URL = 'https://reshape-backend-api.onrender.com';
 const LOCAL_API_BASE_URL = 'http://127.0.0.1:3000';
@@ -20,7 +21,7 @@ export function normalizeUid(uid) {
 
 export function validateUid(uid) {
     if (!uid) return t('search.uidRequired');
-    if (!/^\d+$/.test(uid)) return t('search.uidNumeric');
+    if (!isPlayerUid(uid)) return t('search.uidInvalid');
     return '';
 }
 
@@ -38,6 +39,31 @@ export async function refreshPlayerProfile(uid) {
     });
 }
 
+export async function fetchPlayerSummary(uid, signal) {
+    const cleanUid = normalizeUid(uid);
+    const validationError = validateUid(cleanUid);
+    if (validationError) throw new EnkaApiError(validationError, 400);
+    const profilePath = `/user/${encodeURIComponent(cleanUid)}`;
+    const data = await requestApi(`${profilePath}/summary`, { signal }, { fallbackPath: profilePath });
+    if (!data.player?.nickname) throw new EnkaApiError(t('search.notFound'), 404);
+    return playerSummary(cleanUid, data.player);
+}
+
+export async function findPlayersByName(name, signal, { region, operator, rank } = {}) {
+    const params = new URLSearchParams({ name });
+    if (region) params.set('region', region);
+    if (rank) {
+        params.set('rank', rank);
+        params.set('operator', operator);
+    }
+    const data = await requestApi(`/players/search?${params}`, { signal });
+    if (!Array.isArray(data.players)) throw new EnkaApiError(t('search.nameUnavailable'), 503);
+    const players = data.players
+        .filter(profile => typeof profile.uid === 'string' && isPlayerUid(profile.uid) && profile.player?.nickname)
+        .map(profile => playerSummary(profile.uid, profile.player));
+    return { players, hasMore: data.hasMore === true };
+}
+
 async function requestPlayerProfile(uid, { path, method }) {
     const cleanUid = normalizeUid(uid);
     const validationError = validateUid(cleanUid);
@@ -46,37 +72,51 @@ async function requestPlayerProfile(uid, { path, method }) {
         throw new EnkaApiError(validationError, 400);
     }
 
-    let lastConnectionError = null;
+    const data = await requestApi(path, { method }, { uid: cleanUid });
+    const profile = normalizeEnkaProfile(cleanUid, data);
+    if (!profile.player.nickname) throw new EnkaApiError(t('search.unavailable'), 404);
+    return profile;
+}
 
+async function requestApi(path, options, { uid, fallbackPath } = {}) {
     for (const baseUrl of getApiBaseUrls()) {
         let response;
         let data;
 
         try {
-            response = await fetch(`${baseUrl}${path}`, { method });
-            data = await response.json().catch(() => ({}));
+            ({ response, data } = await fetchApiJson(baseUrl, path, options));
+            // Older Express deployments return their default 404 page for this route.
+            if (fallbackPath && response.status === 404 && !data?.error) {
+                ({ response, data } = await fetchApiJson(baseUrl, fallbackPath, options));
+            }
         } catch (error) {
-            lastConnectionError = error;
+            if (options.signal?.aborted) throw error;
             continue;
         }
 
-        if (!response.ok || data.error) {
-            const apiError = new EnkaApiError(data.error || t('search.notFound'), response.status);
-            apiError.retryAfterSeconds = Number(data.retryAfterSeconds) || Number(data.profile?.cache?.cooldownSecondsRemaining) || 0;
-            apiError.profile = data.profile ? normalizeEnkaProfile(cleanUid, data.profile) : null;
+        if (response.status === 404 && !data?.error) {
+            throw new EnkaApiError(t('search.routeUnavailable'), 503);
+        }
+
+        if (!response.ok || data?.error) {
+            const apiError = new EnkaApiError(data?.error || t('search.genericError'), response.status);
+            apiError.retryAfterSeconds = Number(data?.retryAfterSeconds) || Number(data?.profile?.cache?.cooldownSecondsRemaining) || 0;
+            apiError.profile = uid && data?.profile ? normalizeEnkaProfile(uid, data.profile) : null;
             throw apiError;
         }
 
-        const profile = normalizeEnkaProfile(cleanUid, data);
-
-        if (!profile.player.nickname) {
-            throw new EnkaApiError(t('search.unavailable'), 404);
-        }
-
-        return profile;
+        if (!data) throw new EnkaApiError(t('search.genericError'), 502);
+        return data;
     }
 
-    throw new EnkaApiError(t('search.connectionError'), lastConnectionError ? 0 : 502);
+    throw new EnkaApiError(t('search.connectionError'));
+}
+
+async function fetchApiJson(baseUrl, path, options) {
+    const response = await fetch(`${baseUrl}${path}`, options);
+    const data = await response.json().catch(() => null);
+    options.signal?.throwIfAborted();
+    return { response, data };
 }
 
 function getApiBaseUrls() {

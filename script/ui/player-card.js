@@ -6,6 +6,15 @@ let assetsPromise;
 let renderId = 0;
 const placeholder = './assets/character-placeholder.svg';
 
+export function loadProfileAssets() {
+    assetsPromise ??= fetch(new URL('../../data/profile-assets.json', import.meta.url))
+        .then(response => {
+            if (!response.ok) throw new Error('Profile assets unavailable');
+            return response.json();
+        }).catch(() => { assetsPromise = null; return {}; });
+    return assetsPromise;
+}
+
 export async function renderPlayerCard(player = currentPlayer, cache = {}) {
     const id = ++renderId;
     lastUpdated = cache.lastEnkaRefreshAt || cache.updatedAt || null;
@@ -31,12 +40,7 @@ export async function renderPlayerCard(player = currentPlayer, cache = {}) {
             background.src = background.src.replace(/\.png$/, '.jpg');
         } else background.hidden = true;
     };
-    assetsPromise ??= fetch(new URL('../../data/profile-assets.json', import.meta.url))
-        .then(response => {
-            if (!response.ok) throw new Error('Profile assets unavailable');
-            return response.json();
-        }).catch(() => { assetsPromise = null; return {}; });
-    const assets = await assetsPromise;
+    const assets = await loadProfileAssets();
     if (id !== renderId) return;
     const images = playerImages(player, assets);
     portrait.src = images.portrait || placeholder;

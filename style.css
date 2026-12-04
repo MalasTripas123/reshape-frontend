@@ -192,7 +192,6 @@
             background-color: var(--pillar-bg);
             min-height: 100vh;
             padding: var(--pillar-padding);
-            box-shadow: 0 0 50px rgba(0,0,0,0.6);
             border-left: 1px solid rgba(123, 44, 191, 0.1);
             border-right: 1px solid rgba(123, 44, 191, 0.1);
             position: relative;
@@ -218,7 +217,8 @@
             min-height: calc(100dvh - 2 * var(--pillar-padding));
         }
 
-        #header-section.minimized { padding: 10px 0 10px 0; }
+        .main-pillar:has(> #header-section.minimized) { padding-block-start: var(--settings-top); }
+        #header-section.minimized { padding: 0 0 10px; }
         #header-section h1 {
             display: flex;
             align-items: center;
@@ -228,7 +228,6 @@
             font-size: var(--welcome-title-size);
             line-height: 1.1;
             letter-spacing: 1px;
-            transition: font-size 0.5s cubic-bezier(0.4, 0, 0.2, 1);
         }
         #header-section h1 > span {
             text-transform: uppercase;
@@ -270,15 +269,12 @@
         }
         .brand-icon {
             flex: none;
-            width: 1.15em;
-            height: 1.15em;
-            object-fit: contain;
-        }
-        #header-section:not(.minimized) .brand-icon {
             width: var(--welcome-feather-size);
             height: auto;
+            object-fit: contain;
         }
-        #header-section.minimized h1 { font-size: 1.1rem; letter-spacing: 0.5px; }
+        #header-section.minimized h1,
+        #header-section:not(.minimized) .compact-home-btn { display: none; }
         #header-section p {
             color: var(--text-muted);
             margin: 8px auto 0;
@@ -300,63 +296,55 @@
         }
 
         .search-area-wrapper {
-            margin-top: 10px; /* Reducido */
+            width: min(100%, 480px);
+            margin: 10px auto 0;
             display: flex;
             flex-direction: column;
-            align-items: center;
-            gap: 8px; /* Reducido */
+            gap: 8px;
             transition: margin-top 0.5s ease;
         }
-        #header-section.minimized .search-area-wrapper { margin-top: 5px; }
+        #header-section.minimized .search-area-wrapper {
+            width: min(100%, 440px, calc(100vw - 2 * (var(--settings-right) + var(--settings-button-size) + 8px)));
+            margin-top: 0;
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr) auto;
+            align-items: center;
+        }
+        #header-section.minimized .search-container { grid-area: 1 / 2; }
+        #header-section.minimized .player-saved-actions { display: contents; }
+        #header-section.minimized .player-saved-action { position: relative; z-index: 950; }
+        #header-section.minimized .player-favorites-action { grid-area: 1 / 1; }
+        #header-section.minimized .player-history-action { grid-area: 1 / 3; }
+        #header-section.minimized :is(#player-uid-preview, #search-error, #player-name-results) { grid-column: 1 / -1; }
 
         .search-container {
             display: flex;
-            gap: 6px; /* Reducido */
-            width: 100%;
-            max-width: 480px; 
+            align-items: center;
+            min-width: 0;
             background: var(--card-bg);
-            padding: 4px; /* Reducido */
+            padding: 4px;
             border-radius: 8px;
             border: 1px solid var(--border-color);
-            transition: max-width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        #header-section.minimized .search-container { max-width: 400px; }
-
-        .search-error {
-            min-height: 1em;
-            color: var(--danger-red);
-            font-size: 0.75rem;
-            font-weight: 700;
-        }
-
+        .search-container:focus-within { border-color: var(--accent-lavender); }
         .search-container input {
             flex: 1;
-            padding: 8px 12px; /* Reducido */
+            min-width: 0;
+            padding: 8px 12px;
             background: transparent;
             border: none;
             color: var(--text-main);
-            font-size: 0.85rem; /* Reducido */
+            font-size: 0.85rem;
             outline: none;
-            min-width: 0; /* Permite comprimirse bien en móvil */
         }
-
-        .search-container button {
-            padding: 0 15px; /* Reducido */
-            background: var(--primary-purple);
-            border: none;
-            border-radius: 6px;
-            color: white;
-            font-weight: 700;
-            font-size: 0.8rem;
-            cursor: pointer;
-            transition: 0.2s;
+        .search-container input:disabled { opacity: 0.65; cursor: wait; }
+        @media (max-width: 400px) {
+            #header-section.minimized .search-area-wrapper { gap: 4px; }
+            #header-section.minimized .search-container input { padding-inline: 4px; }
+            #header-section.minimized .search-container input::placeholder { font-size: .625rem; }
         }
-        .search-container button:hover { background: var(--accent-lavender); color: var(--pillar-bg); }
-        .search-container button:disabled,
-        .search-container input:disabled {
-            opacity: 0.65;
-            cursor: wait;
-        }
+        .search-error { color: var(--text-muted); font-size: 0.75rem; }
+        .search-error:empty { display: none; }
 
         .loading-overlay {
             position: fixed;
@@ -404,6 +392,16 @@
             border-top-color: var(--accent-lavender);
             animation: loading-spin 0.9s linear infinite;
         }
+        .loading-spinner.player-search-spinner {
+            flex: none;
+            width: 16px;
+            height: 16px;
+            margin-inline: 2px 8px;
+            border-width: 2px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .loading-spinner.player-search-spinner { animation: none; }
+        }
 
         .loading-copy h2 {
             font-size: 1rem;
@@ -444,13 +442,18 @@
             100% { transform: translateX(230%); }
         }
 
-        /* Favoritos Dropdown */
-        .favorites-dropdown { position: relative; width: fit-content; z-index: 1400; }
+        .player-saved-actions {
+            position: relative;
+            display: flex;
+            align-self: center;
+            gap: 8px;
+            z-index: 950;
+        }
         .fav-menu-btn {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
             color: var(--accent-lavender);
-            padding: 5px 12px; 
+            padding: 5px 12px;
             border-radius: 6px;
             cursor: pointer;
             font-size: 0.75rem;
@@ -458,52 +461,133 @@
             align-items: center;
             gap: 6px;
         }
-
-        .fav-content {
-            display: none;
+        .player-saved-actions .fav-menu-btn { min-height: 34px; }
+        .player-saved-actions .fav-menu-btn:hover,
+        .player-saved-actions .fav-menu-btn[aria-expanded="true"] { border-color: var(--accent-lavender); }
+        .player-history-icon { width: 18px; height: 18px; }
+        #header-section.minimized .player-saved-label { display: none; }
+        #header-section.minimized .player-saved-actions .fav-menu-btn {
+            width: 36px;
+            height: 36px;
+            justify-content: center;
+            padding: 0;
+            font-size: 1rem;
+        }
+        #header-section.minimized .player-history-icon { width: 22px; height: 22px; }
+        .player-saved-list {
             position: absolute;
-            top: 100%;
-            left: 50%;
+            top: calc(100% + 6px);
+            inset-inline-start: 50%;
             transform: translateX(-50%);
+            display: grid;
+            gap: 6px;
+            padding: 6px;
             background: var(--card-bg);
-            border: 1px solid var(--primary-purple);
+            border: 1px solid var(--border-color);
             border-radius: 8px;
-            width: 220px; /* Reducido */
+            width: min(300px, calc(100vw - 32px));
+            max-height: min(320px, 48dvh);
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            z-index: 1500;
-            overflow: hidden;
-            margin-top: 6px;
+            overflow: auto;
+            overscroll-behavior: contain;
         }
-        .fav-content.show { display: block; animation: slideUpFav 0.2s ease-out; }
-
-        @keyframes slideUpFav {
-            from { opacity: 0; transform: translate(-50%, 10px); }
-            to { opacity: 1; transform: translate(-50%, 0); }
+        #header-section.minimized .player-saved-list {
+            inset-inline-start: 0;
+            transform: none;
         }
+        #header-section.minimized #player-history { inset-inline: auto 0; }
+        #player-uid-preview {
+            width: min(100%, 300px);
+            align-self: center;
+            justify-self: center;
+        }
+        .player-name-results {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--card-bg);
+            padding: 8px;
+            text-align: start;
+        }
+        .player-filters {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px 12px;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+        }
+        .player-filters > * { display: flex; align-items: center; gap: 5px; }
+        .player-filters :is(select, input) {
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            background: var(--pillar-bg);
+            color: var(--text-main);
+            padding: 4px;
+            font: inherit;
+        }
+        #player-rank { width: 4em; }
+        .player-match-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+            gap: 6px;
+            max-height: min(340px, 48dvh);
+            overflow: auto;
+            overscroll-behavior: contain;
+        }
+        .player-match-grid:not(:empty) { margin-top: 8px; }
+        .player-list-empty { padding: 8px; color: var(--text-muted); font-size: 0.75rem; }
 
-        .fav-item {
-            padding: 6px 10px; /* Reducido */
+        .player-lookup-card {
+            min-width: 0;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: center;
+            background: var(--pillar-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 7px;
+            text-align: start;
+        }
+        .player-lookup-card:hover,
+        .player-lookup-card:focus-within { border-color: var(--accent-lavender); }
+        .player-lookup-card a {
+            min-width: 0;
             display: flex;
             align-items: center;
             gap: 8px;
-            cursor: pointer;
-            font-size: 0.8rem;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-            transition: 0.2s;
+            padding: 5px 8px;
+            color: var(--text-main);
+            text-decoration: none;
         }
-        .fav-item:hover { background: var(--dot-color); }
-
-        .del-fav-btn {
-            width: 20px; height: 20px; /* Reducido */
-            background: rgba(255, 0, 0, 0.1);
-            border: 1px solid rgba(255, 0, 0, 0.2);
-            border-radius: 4px;
+        .player-lookup-card a:focus-visible,
+        .player-saved-actions button:focus-visible {
+            outline: 2px solid var(--accent-lavender);
+            outline-offset: -2px;
+        }
+        .player-lookup-portrait {
+            flex: 0 0 34px;
+            width: 34px;
+            height: 34px;
+            object-fit: contain;
+            border-radius: 5px;
+            background: var(--card-bg);
+        }
+        .player-lookup-info { display: grid; gap: 2px; min-width: 0; font-size: 0.8rem; }
+        .player-lookup-info > * { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+        .player-lookup-info small { color: var(--text-muted); font-size: 0.68rem; }
+        .player-favorite-mark { margin-inline-start: auto; color: var(--accent-lavender); }
+        .player-remove-btn {
+            width: 30px;
+            height: 30px;
+            margin-inline-end: 5px;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 5px;
             color: var(--danger-red);
-            display: flex; align-items: center; justify-content: center;
-            font-size: 0.75rem;
-            cursor: pointer; transition: all 0.2s; margin-left: auto;
+            font-size: 1rem;
+            cursor: pointer;
         }
-        .del-fav-btn:hover { background: var(--danger-red); color: white; }
+        .player-remove-btn:hover { border-color: var(--danger-red); }
+        .search-area-wrapper [hidden] { display: none; }
 
         .section-nav[hidden] { display: none; }
 
@@ -1208,7 +1292,8 @@
         .substat-upgrades:hover .upgrade-tooltip { visibility: visible; opacity: 1; transform: translateY(-4px); }
 
         .settings-trigger,
-        .mobile-section-nav-toggle {
+        .mobile-section-nav-toggle,
+        .compact-home-btn {
             position: fixed;
             top: var(--settings-top);
             right: var(--settings-right);
@@ -1222,6 +1307,8 @@
             line-height: 1;
         }
 
+        .compact-home-btn { right: auto; left: var(--settings-right); }
+        .compact-home-btn img { width: 26px; height: 26px; object-fit: contain; }
         .mobile-section-nav-toggle { display: none; }
 
         .settings-panel {
@@ -1248,10 +1335,12 @@
         }
         .settings-trigger:hover,
         .settings-trigger:has(+ .settings-panel:popover-open),
+        .compact-home-btn:hover,
         .mobile-section-nav-toggle:is(:hover, [aria-expanded="true"]),
         .settings-panel .fav-menu-btn:hover { border-color: var(--accent-lavender); }
         .settings-trigger:focus-visible,
         .mobile-section-nav-toggle:focus-visible,
+        .compact-home-btn:focus-visible,
         .settings-panel :is(.fav-menu-btn, .theme-opt, select):focus-visible {
             outline: 2px solid var(--accent-lavender);
             outline-offset: 1px;

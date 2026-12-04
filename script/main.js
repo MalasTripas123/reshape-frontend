@@ -1,6 +1,5 @@
 import { initThemeEvents } from './ui/theme.js';
 import { initLanguageEvents } from './ui/language.js';
-import { initFavoritesEvents, updateFavorites } from './ui/favorites.js';
 import { initSearchEvents } from './ui/search.js';
 import { initPlayerEvents } from './ui/player.js';
 import { initCharacterEvents } from './ui/character.js';
@@ -14,10 +13,7 @@ initLanguageEvents();
 initThemeEvents();
 initPageAtmosphere();
 initSectionNavigation();
-initFavoritesEvents();
 initSearchEvents();
 initPlayerEvents();
 initCharacterEvents();
 initMaximizerEvents();
-
-updateFavorites();

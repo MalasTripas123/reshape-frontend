@@ -71,7 +71,7 @@ function groupPositions(group, time) {
     });
 }
 
-function drawConnections(context, points, { line, glow }, opacity) {
+function drawConnections(context, points, { core, glow }, opacity) {
     context.beginPath();
     context.moveTo(points[0].x, points[0].y);
     for (const { x, y } of points.slice(1)) context.lineTo(x, y);
@@ -81,13 +81,13 @@ function drawConnections(context, points, { line, glow }, opacity) {
     context.lineWidth = 4;
     context.globalAlpha = opacity * .21;
     context.stroke();
-    context.strokeStyle = line;
+    context.strokeStyle = core;
     context.lineWidth = 1.2;
     context.globalAlpha = opacity * .78;
     context.stroke();
 }
 
-function drawNode(context, point, { core, glow, line }, opacity) {
+function drawNode(context, point, { core, glow }, opacity) {
     const { x, y, radius, sparkle, brightness } = point;
     const reach = radius * 4.8;
     const halo = context.createRadialGradient(x, y, 0, x, y, reach);
@@ -104,11 +104,6 @@ function drawNode(context, point, { core, glow, line }, opacity) {
         context.font = `${radius * 5.1}px "Segoe UI Symbol", system-ui, sans-serif`;
         context.textAlign = 'center';
         context.textBaseline = 'middle';
-        if (line !== core) {
-            context.strokeStyle = line;
-            context.lineWidth = .85;
-            context.strokeText('✦', x, y);
-        }
         context.fillText('✦', x, y);
         return;
     }
@@ -116,11 +111,6 @@ function drawNode(context, point, { core, glow, line }, opacity) {
     context.beginPath();
     context.arc(x, y, radius, 0, TAU);
     context.fill();
-    if (line !== core) {
-        context.strokeStyle = line;
-        context.lineWidth = .85;
-        context.stroke();
-    }
 }
 
 export function drawConstellations(context, groups, colors, time, moving) {

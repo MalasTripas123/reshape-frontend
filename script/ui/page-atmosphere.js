@@ -447,18 +447,19 @@ export function initPageAtmosphere() {
             paintFrame();
             return;
         }
-        const base = rgb(readColor('--bg-color'));
-        const brightness = .2126 * base[0] + .7152 * base[1] + .0722 * base[2];
-        const pale = brightness > 190;
         if (background === 'constellations') {
-            constellationColors = pale
-                ? { core: readColor('--pillar-bg'), glow: readColor('--bg-color'), line: palette[0] }
-                : { core: palette[1], glow: palette[0], line: palette[1] };
+            const whiteConstellations = ['light', 'pastel'].includes(document.body.dataset.theme);
+            constellationColors = whiteConstellations
+                ? { core: '#ffffff', glow: '#ffffff' }
+                : { core: palette[1], glow: palette[0] };
             paintSimpleBand();
             paintConstellationSky();
             return;
         }
 
+        const base = rgb(readColor('--bg-color'));
+        const brightness = .2126 * base[0] + .7152 * base[1] + .0722 * base[2];
+        const pale = brightness > 190;
         const accent = rgb(palette[0]);
         const primary = rgb(palette[2]);
         const text = rgb(palette[1]);
