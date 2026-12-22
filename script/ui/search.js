@@ -170,9 +170,13 @@ function displayProfileCharacter(id, shouldScroll = true) {
 
 function selectCharacterFromGrid(id, shouldScroll) {
     if (!currentPlayerId || !characters.some(character => character.avatarId === id)) return;
-    if (id !== currentSelectedChar?.avatarId) setProfileUrl(currentPlayerId, { characterId: id });
-    else if (!shouldScroll) return;
+    if (id === currentSelectedChar?.avatarId) {
+        clearCharacterUrl({ replace: false });
+        displayProfileCharacter(null);
+        return;
+    }
 
+    setProfileUrl(currentPlayerId, { characterId: id });
     const top = window.scrollY;
     showCharacter(id, shouldScroll);
     if (!shouldScroll) window.scrollTo({ top, behavior: 'instant' });
@@ -300,10 +304,10 @@ function setProfileUrl(uid, { replace = false, characterId = null } = {}) {
     updateHistoryUrl(url, { replace });
 }
 
-function clearCharacterUrl() {
+function clearCharacterUrl({ replace = true } = {}) {
     const url = new URL(window.location.href);
     url.searchParams.delete(PROFILE_CHARACTER_PARAM);
-    updateHistoryUrl(url, { replace: true });
+    updateHistoryUrl(url, { replace });
 }
 
 function clearProfileUrl({ replace = false } = {}) {
