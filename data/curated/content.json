@@ -997,10 +997,21 @@
       "carryERNoEle.ATK",
       "carryEMERNoEle.ATK"
     ],
+    "10000147": [
+      "supp.ATK",
+      "monoStat.ATK",
+      "suppFav.ATK"
+    ],
     "10000148": [
       "supp.ATK",
       "suppFav.ATK",
       "suppEMFav.ATK"
+    ],
+    "10000149": [
+      "carryEMNoEle.ATK",
+      "carryNoEle.ATK",
+      "carryERNoEle.ATK",
+      "carryEMERNoEle.ATK"
     ],
     "10000150": [
       "carryNoEle.ATK",

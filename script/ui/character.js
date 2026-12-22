@@ -130,6 +130,7 @@ export function showCharacter(id, shouldScroll = true) {
         </div>
 
         <div class="detail-stats">
+            <div class="panel-frame" aria-hidden="true"><span></span><span></span><span></span></div>
             <h3 class="section-title">${t('sections.attributes')}</h3>
             <div class="stats-list">
                 ${stats.map(s => {
@@ -151,7 +152,10 @@ export function showCharacter(id, shouldScroll = true) {
             </div>
         </div>
 
+        <div class="section-divider" aria-hidden="true"></div>
+
         <div class="detail-equipment" id="eq-section">
+            <div class="panel-frame" aria-hidden="true"><span></span><span></span><span></span></div>
             <div class="eq-controls">
                 <div style="display: flex; flex-direction: row;">
                     <div class="artif-header-icon" style="background-image: ${`url('./assets/artifacts/artifacts.webp')`}"></div>
@@ -165,9 +169,11 @@ export function showCharacter(id, shouldScroll = true) {
             </div>
         </div>
 
-        ${''}
+        <div class="section-divider" aria-hidden="true"></div>
+
+        ${renderMaximizerSection(activeMaximizerTab)}
+        <div class="section-divider" aria-hidden="true"></div>
     `;
-    detail.innerHTML += renderMaximizerSection(activeMaximizerTab);
     const banner = detail.querySelector('.character-banner');
     const localBanner = localCharacterBanner(char.assets.banner);
     banner.addEventListener('error', () => {

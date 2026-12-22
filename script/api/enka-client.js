@@ -6,6 +6,9 @@ import { isPlayerUid, playerSummary } from '../domain/player-directory.js';
 
 const REMOTE_API_BASE_URL = 'https://reshape-backend-api.onrender.com';
 const LOCAL_API_BASE_URL = 'http://127.0.0.1:3000';
+const LOCAL_LOOKUP_TIMEOUT_MS = 3000;
+const LOCAL_RETRY_DELAY_MS = 30000;
+let retryLocalLookupAt = 0;
 
 export class EnkaApiError extends Error {
     constructor(message, status = 0) {
@@ -79,18 +82,30 @@ async function requestPlayerProfile(uid, { path, method }) {
 }
 
 async function requestApi(path, options, { uid, fallbackPath } = {}) {
-    for (const baseUrl of getApiBaseUrls()) {
+    const baseUrls = getApiBaseUrls();
+    for (const baseUrl of baseUrls) {
+        // Only public reads get a local deadline and a retry on gateway errors.
+        const localLookup = baseUrl === LOCAL_API_BASE_URL && baseUrls.length > 1
+            && (options.method ?? 'GET') === 'GET';
+        if (localLookup && Date.now() < retryLocalLookupAt) continue;
+        const requestOptions = localLookup ? withLocalTimeout(options) : options;
         let response;
         let data;
 
         try {
-            ({ response, data } = await fetchApiJson(baseUrl, path, options));
+            ({ response, data } = await fetchApiJson(baseUrl, path, requestOptions));
             // Older Express deployments return their default 404 page for this route.
             if (fallbackPath && response.status === 404 && !data?.error) {
-                ({ response, data } = await fetchApiJson(baseUrl, fallbackPath, options));
+                ({ response, data } = await fetchApiJson(baseUrl, fallbackPath, requestOptions));
             }
         } catch (error) {
             if (options.signal?.aborted) throw error;
+            if (localLookup) deferLocalLookups(error.name);
+            continue;
+        }
+
+        if (localLookup && [502, 503, 504].includes(response.status)) {
+            deferLocalLookups(response.status);
             continue;
         }
 
@@ -110,6 +125,16 @@ async function requestApi(path, options, { uid, fallbackPath } = {}) {
     }
 
     throw new EnkaApiError(t('search.connectionError'));
+}
+
+function withLocalTimeout(options) {
+    const timeout = AbortSignal.timeout(LOCAL_LOOKUP_TIMEOUT_MS);
+    return { ...options, signal: options.signal ? AbortSignal.any([options.signal, timeout]) : timeout };
+}
+
+function deferLocalLookups(reason) {
+    retryLocalLookupAt = Date.now() + LOCAL_RETRY_DELAY_MS;
+    console.warn(`API local no disponible (${reason}). Consultando perfiles en Render durante ${LOCAL_RETRY_DELAY_MS / 1000} s.`);
 }
 
 async function fetchApiJson(baseUrl, path, options) {

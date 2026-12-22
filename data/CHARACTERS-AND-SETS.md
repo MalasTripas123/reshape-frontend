@@ -158,8 +158,10 @@ npm test
 de publicar, conserva las builds y usa el mecanismo de copias de seguridad del
 proyecto. Las exportaciones generadas no son archivos de edición independiente.
 
-Las fuentes están fijadas por `tools/character-set-source-lock.json`, con revisión
-y SHA-256 por archivo. La descarga se guarda en `.cache/game-source/<revision>`.
+La importación completa detecta la versión estable y guarda la revisión y los
+SHA-256 en `characterStatsSource` y `artifactSetsSource`. Las rutas y la versión
+base están en `tools/character-set-source-lock.json`. La descarga se guarda en
+`.cache/game-source/<revision>`.
 Se usan AvatarExcelConfigData, AvatarCurveExcelConfigData,
 AvatarPromoteExcelConfigData, AvatarSkillDepotExcelConfigData,
 AvatarExtraLevelExcelConfigData, ReliquarySetExcelConfigData,

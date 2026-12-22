@@ -6,7 +6,7 @@
     <title>Reshape</title>
     <meta name="description" content="Optimiza los artefactos de tus personajes de Genshin Impact y planifica tus metas de atributos con Reshape.">
     <link rel="icon" type="image/png" sizes="256x256" href="./assets/dust_of_enlightenment_icon.png">
-    <link rel="stylesheet" href="style.css?v=remember-me">
+    <link rel="stylesheet" href="style.css?v=feather-dividers">
     <!-- Update the form and its shared translations together, including imports from cached modules. -->
     <script type="importmap">
         {
@@ -15,7 +15,8 @@
                 "./script/ui/account-copy.js": "./script/ui/account-copy.js?v=remember-me",
                 "./script/api/account-client.js": "./script/api/account-client.js?v=remember-me",
                 "./script/ui/language.js": "./script/ui/language.js?v=account-form-3",
-                "./script/ui/character.js": "./script/ui/character.js?v=character-stats-frame",
+                "./script/ui/navigation.js": "./script/ui/navigation.js?v=panel-frames",
+                "./script/ui/character.js": "./script/ui/character.js?v=section-dividers",
                 "./script/ui/maximizer.js": "./script/ui/maximizer.js?v=panel-frame-grid"
             }
         }
@@ -114,7 +115,7 @@
     <button type="button" id="mobile-section-nav-toggle" class="fav-menu-btn mobile-section-nav-toggle"
         aria-controls="section-nav" aria-expanded="false" aria-label="Navegación" title="Navegación"
         data-i18n-aria-label="nav.menu" data-i18n-title="nav.menu" hidden>
-        <span aria-hidden="true">☰</span>
+        <span aria-hidden="true">✦</span>
     </button>
 
     <main class="main-pillar">
@@ -126,8 +127,10 @@
                 <img src="./assets/dust_of_enlightenment_icon.png" width="256" height="256" alt="">
             </button>
             <h1>
-                <img class="brand-icon" src="./assets/dust_of_enlightenment_icon.png" width="256" height="256" alt="">
-                <span>Reshape</span>
+                <span class="brand-emblem" aria-hidden="true">
+                    <img class="brand-icon" src="./assets/dust_of_enlightenment_icon.png" width="256" height="256" alt="">
+                </span>
+                <span class="brand-wordmark">Reshape</span>
             </h1>
             <p data-i18n="app.tagline">Revisa tus artefactos y descubre cuánto puedes mejorar tu build.</p>
             
@@ -141,6 +144,7 @@
                 </div>
                 <div id="player-uid-preview" hidden></div>
                 <div id="search-error" class="search-error" role="status"></div>
+                <div class="section-divider section-divider--split search-divider" aria-hidden="true"><span></span></div>
                 <div class="player-saved-actions">
                     <div class="player-saved-action player-favorites-action">
                         <button type="button" id="fav-menu-btn" class="fav-menu-btn" data-player-menu
@@ -211,6 +215,7 @@
         </nav>
         <div id="results-area" style="display: none;">
             <div id="player-info-bar">
+                <div class="panel-frame" aria-hidden="true"><span></span><span></span><span></span></div>
                 <img id="player-namecard" class="player-namecard" alt="" hidden>
                 <div class="player-meta">
                     <div class="player-pfp-box"><img id="player-portrait" src="./assets/character-placeholder.svg" alt=""></div>
@@ -232,6 +237,7 @@
 
             <h2 class="section-title" id="characters-section-title" data-i18n="sections.characters">Personajes en Cuenta</h2>
             <div class="character-grid" id="char-grid"></div>
+            <div class="section-divider section-divider--split" aria-hidden="true"><span></span></div>
             <aside id="quick-character-picker" class="quick-character-picker" aria-label="Cambiar de personaje" data-i18n-aria-label="nav.quickCharacters" hidden>
                 <div id="quick-char-grid" class="quick-character-grid"></div>
             </aside>

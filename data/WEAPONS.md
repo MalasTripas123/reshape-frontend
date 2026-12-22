@@ -126,15 +126,15 @@ npm run catalog:check
 npm test
 ```
 
-La sincronización descarga únicamente archivos fijados por
-`tools/weapon-source-lock.json`, verifica sus SHA-256, valida el candidato y usa
-el mecanismo existente de publicación con copia de seguridad. La caché local
-`.cache/weapon-source/<revision>` no se versiona. `catalog:sync` también incorpora
-los datos de estadísticas; las actualizaciones de iconos preservan esta información.
+La importación completa detecta la versión estable y verifica los SHA-256.
+`weaponStatsSource` conserva la revisión y los hashes usados para regenerar
+estadísticas e iconos. Las rutas y la versión base están en
+`tools/weapon-source-lock.json`. La caché compartida está en
+`.cache/game-source/<revision>` y no se versiona.
 
-Para actualizar de versión, revisar una nueva revisión de la fuente, actualizar
-el bloqueo y revisar `tools/weapon-passive-rules.mjs` frente a las nuevas
-descripciones/habilidades. Si aparece un ID de Enka ausente de la fuente fijada,
+Para actualizar de versión usa **Importar desde Enka** o `npm run catalog:sync`.
+Las habilidades nuevas pueden requerir reglas en `tools/weapon-passive-rules.mjs`.
+Si aparece un ID de Enka ausente de la fuente detectada,
 la importación falla antes de publicar. Un nuevo formato de valores también
 provoca un error en lugar de producir estadísticas silenciosamente incorrectas.
 

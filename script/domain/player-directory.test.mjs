@@ -73,3 +73,65 @@ test('name lookups send filters and report when the server limits the result set
     assert.equal(result.players[0].name, 'Silver');
     assert.equal(result.hasMore, true);
 });
+
+function useLocalFrontend(t) {
+    const previous = globalThis.location;
+    globalThis.location = new URL('http://127.0.0.1:5500/');
+    t.after(() => {
+        if (previous === undefined) delete globalThis.location;
+        else globalThis.location = previous;
+    });
+    t.mock.method(console, 'warn', () => {});
+}
+
+test('a local gateway error sends lookups and profile reads to Render temporarily', async t => {
+    useLocalFrontend(t);
+    const api = await import('../api/enka-client.js?gateway');
+    let now = Date.now();
+    t.mock.method(Date, 'now', () => now);
+    const profile = { uid: '613448890', player: { nickname: 'Traveler' } };
+    const origins = [];
+    t.mock.method(globalThis, 'fetch', async url => {
+        const { origin, pathname } = new URL(url);
+        origins.push(origin);
+        if (origins.length === 1) return Response.json({ error: 'Unavailable' }, { status: 502 });
+        return Response.json(pathname === '/players/search' ? { players: [profile] } : profile);
+    });
+    assert.equal((await api.findPlayersByName('Tra')).players[0].name, 'Traveler');
+    assert.equal((await api.fetchPlayerProfile(profile.uid)).player.nickname, 'Traveler');
+    now += 31000;
+    assert.equal((await api.fetchPlayerSummary(profile.uid)).name, 'Traveler');
+    const [local, remote] = api.getApiBaseUrls();
+    assert.deepEqual(origins, [local, remote, remote, local]);
+});
+
+test('local timeout retries a UID on Render but cancelling a search does not', async t => {
+    useLocalFrontend(t);
+    const api = await import('../api/enka-client.js?timeout');
+    const controller = new AbortController();
+    const timeout = new AbortController();
+    t.mock.method(AbortSignal, 'timeout', () => timeout.signal);
+    const fetch = t.mock.method(globalThis, 'fetch', async (url, { signal }) => {
+        if (url.startsWith('http://127.0.0.1:3000/')) {
+            if (!controller.signal.aborted) controller.abort();
+            else timeout.abort(new DOMException('Timeout', 'TimeoutError'));
+            signal.throwIfAborted();
+        }
+        return Response.json({ player: { nickname: 'Traveler' } });
+    });
+    await assert.rejects(api.fetchPlayerSummary('613448890', controller.signal), { name: 'AbortError' });
+    assert.equal(fetch.mock.callCount(), 1);
+    assert.equal((await api.fetchPlayerSummary('613448890')).name, 'Traveler');
+    assert.equal(fetch.mock.callCount(), 3);
+});
+
+test('local 404s, rate limits and failed refresh responses never trigger a remote retry', async t => {
+    useLocalFrontend(t);
+    const api = await import('../api/enka-client.js?nonretry');
+    const errors = [404, 429, 502];
+    const fetch = t.mock.method(globalThis, 'fetch', async () => Response.json({ error: 'Failed' }, { status: errors.shift() }));
+    await assert.rejects(api.fetchPlayerSummary('613448890'), { status: 404 });
+    await assert.rejects(api.findPlayersByName('Tra'), { status: 429 });
+    await assert.rejects(api.refreshPlayerProfile('613448890'), { status: 502 });
+    assert.equal(fetch.mock.callCount(), 3);
+});

@@ -18104,6 +18104,152 @@
         "scope": "base-growth-and-ascension-only"
       }
     },
+    "10000147": {
+      "nombre": "Dánica",
+      "names": {
+        "es": "Dánica",
+        "en": "Danica"
+      },
+      "elemento": "Electro",
+      "sourceId": "10000147",
+      "nameHash": "2044438002",
+      "talents": [
+        {
+          "id": 11471,
+          "kind": "normal",
+          "proudId": 14731,
+          "icon": "./assets/talents/Skill_A_04.png"
+        },
+        {
+          "id": 11472,
+          "kind": "skill",
+          "proudId": 14732,
+          "icon": "./assets/talents/Skill_S_Danica_01.png"
+        },
+        {
+          "id": 11475,
+          "kind": "burst",
+          "proudId": 14739,
+          "icon": "./assets/talents/Skill_E_Danica_01.png"
+        }
+      ],
+      "assets": {
+        "profileIcon": "https://enka.network/ui/UI_AvatarIcon_Danica.png",
+        "banner": "https://enka.network/ui/UI_Gacha_AvatarImg_Danica.png",
+        "sideIcon": "https://enka.network/ui/UI_AvatarIcon_Side_Danica.png"
+      },
+      "rarity": 5,
+      "weaponType": "WEAPON_CLAYMORE",
+      "statsBaseId": "10000147",
+      "statsSkillDepotId": 14701,
+      "progression": {
+        "promoteId": 147,
+        "baseStats": [
+          {
+            "prop": "FIGHT_PROP_BASE_HP",
+            "initial": 1015.2858,
+            "curve": "GROW_CURVE_HP_S5"
+          },
+          {
+            "prop": "FIGHT_PROP_BASE_ATTACK",
+            "initial": 26.2542,
+            "curve": "GROW_CURVE_ATTACK_S5"
+          },
+          {
+            "prop": "FIGHT_PROP_BASE_DEFENSE",
+            "initial": 60.4283,
+            "curve": "GROW_CURVE_HP_S5"
+          }
+        ],
+        "innateStats": {
+          "FIGHT_PROP_CRITICAL": 0.05,
+          "FIGHT_PROP_CRITICAL_HURT": 0.5,
+          "FIGHT_PROP_CHARGE_EFFICIENCY": 1,
+          "FIGHT_PROP_ELEMENT_MASTERY": 0
+        },
+        "ascensions": {
+          "0": {
+            "minLevel": 1,
+            "maxLevel": 20,
+            "addStats": {}
+          },
+          "1": {
+            "minLevel": 20,
+            "maxLevel": 40,
+            "addStats": {
+              "FIGHT_PROP_BASE_HP": 870.51575,
+              "FIGHT_PROP_BASE_DEFENSE": 51.813,
+              "FIGHT_PROP_BASE_ATTACK": 22.508959
+            }
+          },
+          "2": {
+            "minLevel": 40,
+            "maxLevel": 50,
+            "addStats": {
+              "FIGHT_PROP_BASE_HP": 1489.0402,
+              "FIGHT_PROP_BASE_DEFENSE": 88.6275,
+              "FIGHT_PROP_BASE_ATTACK": 38.502167,
+              "FIGHT_PROP_ATTACK_PERCENT": 0.072
+            }
+          },
+          "3": {
+            "minLevel": 50,
+            "maxLevel": 60,
+            "addStats": {
+              "FIGHT_PROP_BASE_HP": 2313.7393,
+              "FIGHT_PROP_BASE_DEFENSE": 137.7135,
+              "FIGHT_PROP_BASE_ATTACK": 59.826443,
+              "FIGHT_PROP_ATTACK_PERCENT": 0.144
+            }
+          },
+          "4": {
+            "minLevel": 60,
+            "maxLevel": 70,
+            "addStats": {
+              "FIGHT_PROP_BASE_HP": 2932.2637,
+              "FIGHT_PROP_BASE_DEFENSE": 174.528,
+              "FIGHT_PROP_BASE_ATTACK": 75.81965,
+              "FIGHT_PROP_ATTACK_PERCENT": 0.144
+            }
+          },
+          "5": {
+            "minLevel": 70,
+            "maxLevel": 80,
+            "addStats": {
+              "FIGHT_PROP_BASE_HP": 3550.788,
+              "FIGHT_PROP_BASE_DEFENSE": 211.3425,
+              "FIGHT_PROP_BASE_ATTACK": 91.81286,
+              "FIGHT_PROP_ATTACK_PERCENT": 0.216
+            }
+          },
+          "6": {
+            "minLevel": 80,
+            "maxLevel": 90,
+            "addStats": {
+              "FIGHT_PROP_BASE_HP": 4169.3125,
+              "FIGHT_PROP_BASE_DEFENSE": 248.157,
+              "FIGHT_PROP_BASE_ATTACK": 107.80606,
+              "FIGHT_PROP_ATTACK_PERCENT": 0.288
+            }
+          }
+        },
+        "normalMaxLevel": 90,
+        "maxLevel": 100,
+        "extraLevels": [
+          {
+            "fromLevel": 90,
+            "level": 95,
+            "ascension": 6
+          },
+          {
+            "fromLevel": 95,
+            "level": 100,
+            "ascension": 6
+          }
+        ],
+        "scope": "base-growth-and-ascension-only"
+      }
+    },
     "10000148": {
       "nombre": "Aliosha",
       "names": {
@@ -18230,6 +18376,152 @@
               "FIGHT_PROP_BASE_DEFENSE": 210.8925,
               "FIGHT_PROP_BASE_ATTACK": 79.64775,
               "FIGHT_PROP_CHARGE_EFFICIENCY": 0.2667
+            }
+          }
+        },
+        "normalMaxLevel": 90,
+        "maxLevel": 100,
+        "extraLevels": [
+          {
+            "fromLevel": 90,
+            "level": 95,
+            "ascension": 6
+          },
+          {
+            "fromLevel": 95,
+            "level": 100,
+            "ascension": 6
+          }
+        ],
+        "scope": "base-growth-and-ascension-only"
+      }
+    },
+    "10000149": {
+      "nombre": "Anastasia",
+      "names": {
+        "es": "Anastasia",
+        "en": "Anastasya"
+      },
+      "elemento": "Cryo",
+      "sourceId": "10000149",
+      "nameHash": "618784050",
+      "talents": [
+        {
+          "id": 11491,
+          "kind": "normal",
+          "proudId": 14931,
+          "icon": "./assets/talents/Skill_A_02.png"
+        },
+        {
+          "id": 11492,
+          "kind": "skill",
+          "proudId": 14932,
+          "icon": "./assets/talents/Skill_S_Anastasya_01.png"
+        },
+        {
+          "id": 11495,
+          "kind": "burst",
+          "proudId": 14939,
+          "icon": "./assets/talents/Skill_E_Anastasya_01.png"
+        }
+      ],
+      "assets": {
+        "profileIcon": "https://enka.network/ui/UI_AvatarIcon_Anastasya.png",
+        "banner": "https://enka.network/ui/UI_Gacha_AvatarImg_Anastasya.png",
+        "sideIcon": "https://enka.network/ui/UI_AvatarIcon_Side_Anastasya.png"
+      },
+      "rarity": 5,
+      "weaponType": "WEAPON_BOW",
+      "statsBaseId": "10000149",
+      "statsSkillDepotId": 14901,
+      "progression": {
+        "promoteId": 149,
+        "baseStats": [
+          {
+            "prop": "FIGHT_PROP_BASE_HP",
+            "initial": 991.4528,
+            "curve": "GROW_CURVE_HP_S5"
+          },
+          {
+            "prop": "FIGHT_PROP_BASE_ATTACK",
+            "initial": 27.7438,
+            "curve": "GROW_CURVE_ATTACK_S5"
+          },
+          {
+            "prop": "FIGHT_PROP_BASE_DEFENSE",
+            "initial": 60.60779,
+            "curve": "GROW_CURVE_HP_S5"
+          }
+        ],
+        "innateStats": {
+          "FIGHT_PROP_CRITICAL": 0.05,
+          "FIGHT_PROP_CRITICAL_HURT": 0.5,
+          "FIGHT_PROP_CHARGE_EFFICIENCY": 1,
+          "FIGHT_PROP_ELEMENT_MASTERY": 0
+        },
+        "ascensions": {
+          "0": {
+            "minLevel": 1,
+            "maxLevel": 20,
+            "addStats": {}
+          },
+          "1": {
+            "minLevel": 20,
+            "maxLevel": 40,
+            "addStats": {
+              "FIGHT_PROP_BASE_HP": 850.0811,
+              "FIGHT_PROP_BASE_DEFENSE": 51.9669,
+              "FIGHT_PROP_BASE_ATTACK": 23.786062
+            }
+          },
+          "2": {
+            "minLevel": 40,
+            "maxLevel": 50,
+            "addStats": {
+              "FIGHT_PROP_BASE_HP": 1454.0862,
+              "FIGHT_PROP_BASE_DEFENSE": 88.89075,
+              "FIGHT_PROP_BASE_ATTACK": 40.686684,
+              "FIGHT_PROP_CRITICAL_HURT": 0.096
+            }
+          },
+          "3": {
+            "minLevel": 50,
+            "maxLevel": 60,
+            "addStats": {
+              "FIGHT_PROP_BASE_HP": 2259.4263,
+              "FIGHT_PROP_BASE_DEFENSE": 138.12254,
+              "FIGHT_PROP_BASE_ATTACK": 63.220848,
+              "FIGHT_PROP_CRITICAL_HURT": 0.192
+            }
+          },
+          "4": {
+            "minLevel": 60,
+            "maxLevel": 70,
+            "addStats": {
+              "FIGHT_PROP_BASE_HP": 2863.4312,
+              "FIGHT_PROP_BASE_DEFENSE": 175.0464,
+              "FIGHT_PROP_BASE_ATTACK": 80.121475,
+              "FIGHT_PROP_CRITICAL_HURT": 0.192
+            }
+          },
+          "5": {
+            "minLevel": 70,
+            "maxLevel": 80,
+            "addStats": {
+              "FIGHT_PROP_BASE_HP": 3467.4363,
+              "FIGHT_PROP_BASE_DEFENSE": 211.97025,
+              "FIGHT_PROP_BASE_ATTACK": 97.022095,
+              "FIGHT_PROP_CRITICAL_HURT": 0.288
+            }
+          },
+          "6": {
+            "minLevel": 80,
+            "maxLevel": 90,
+            "addStats": {
+              "FIGHT_PROP_BASE_HP": 4071.4412,
+              "FIGHT_PROP_BASE_DEFENSE": 248.8941,
+              "FIGHT_PROP_BASE_ATTACK": 113.922714,
+              "FIGHT_PROP_CRITICAL_HURT": 0.384
             }
           }
         },
@@ -23135,7 +23427,9 @@
       "15045": "Dádiva Celestial",
       "15046": "Desilusión Congelada en las Sombras",
       "15047": "Testimonio Escarlata",
-      "15048": "Corazón Forjado"
+      "15048": "Corazón Forjado",
+      "15049": "Advenimiento de una Época",
+      "15050": "Travesía Empírea"
     },
     "en": {
       "10001": "Resolution of Sojourner",
@@ -23202,7 +23496,9 @@
       "15045": "Celestial Gift",
       "15046": "Disenchantment in Deep Shadow",
       "15047": "Scarlet Proof",
-      "15048": "Heart of the Furnace"
+      "15048": "Heart of the Furnace",
+      "15049": "Epochal Advent",
+      "15050": "Empyrean Sojourn"
     }
   },
   "localizations": {
@@ -23221,6 +23517,7 @@
       "63399523": "Empuñadura de Túpac",
       "83115355": "Doncella Amada",
       "85795635": "Concentración",
+      "86159539": "Marea de la Primavera",
       "88505754": "Kaedehara Kazuha",
       "91795051": "Oda atemporal",
       "102656474": "Illuga",
@@ -23286,6 +23583,7 @@
       "370151050": "Wriothesley",
       "388272194": "Dori",
       "391273955": "Colmillo quebrantador",
+      "405838867": "Alba Argéntea",
       "411685275": "Arco Compuesto",
       "415520051": "Estela Iridiscente",
       "422144187": "Cuerno Veteazulado",
@@ -23332,6 +23630,7 @@
       "607067963": "Claridad de la técnica Isshin",
       "608159787": "Reminiscencia de la Purificación",
       "613846163": "Descenso",
+      "618784050": "Anastasia",
       "618786059": "Alabarda",
       "618786571": "Alabarda",
       "623494555": "Diezmar",
@@ -23385,6 +23684,7 @@
       "877751435": "Gran Espada Real",
       "882305379": "Taladradora de Prospección",
       "882305891": "Taladradora de Prospección",
+      "888412587": "Advenimiento de una Época",
       "902184067": "Espada Real del Bosque",
       "902184579": "Espada Real del Bosque",
       "902264035": "Aquila Favonia",
@@ -23408,6 +23708,7 @@
       "968893378": "Bennett",
       "977648923": "Espada de Jade Inicial",
       "980370707": "Báculo Rutilante de la Sacerdotisa",
+      "986027107": "Colmillo Leoardiente",
       "991968139": "Sueño atemporal: Horno eterno",
       "994089035": "Murmullo del Bosque Reverberante",
       "1006042610": "Kamisato Ayaka",
@@ -23643,6 +23944,7 @@
       "2025598051": "Avanza con el viento",
       "2029582603": "Fábula del youkai pluvioterrenal",
       "2040573235": "Petra Arcaica",
+      "2044438002": "Dánica",
       "2060048587": "Ritual de la Iluminación",
       "2060049099": "Ritual de la Iluminación",
       "2077869251": "Sombra de la Marea",
@@ -24004,6 +24306,7 @@
       "3796702635": "Versatilidad",
       "3796905099": "Espada Negra",
       "3796905611": "Espada Negra",
+      "3803297027": "Travesía Empírea",
       "3812523339": "Sentenciadora",
       "3816664530": "Viajera",
       "3827788923": "Grimorio Real",
@@ -24188,6 +24491,7 @@
       "63399523": "Tupac's Grip",
       "83115355": "Maiden Beloved",
       "85795635": "Focus",
+      "86159539": "Torrents of Spring",
       "88505754": "Kaedehara Kazuha",
       "91795051": "Ode Beyond Time",
       "102656474": "Illuga",
@@ -24253,6 +24557,7 @@
       "370151050": "Wriothesley",
       "388272194": "Dori",
       "391273955": "Black Wing",
+      "405838867": "Silverdawn",
       "411685275": "Compound Bow",
       "415520051": "Footprint of the Rainbow",
       "422144187": "Ash-Graven Drinking Horn",
@@ -24299,6 +24604,7 @@
       "607067963": "Isshin Art Clarity",
       "608159787": "Shimenawa's Reminiscence",
       "613846163": "Descension",
+      "618784050": "Anastasya",
       "618786059": "Halberd",
       "618786571": "Halberd",
       "623494555": "Decimate",
@@ -24352,6 +24658,7 @@
       "877751435": "Royal Greatsword",
       "882305379": "Prospector's Drill",
       "882305891": "Prospector's Drill",
+      "888412587": "Epochal Advent",
       "902184067": "Forest Regalia",
       "902184579": "Forest Regalia",
       "902264035": "Aquila Favonia",
@@ -24375,6 +24682,7 @@
       "968893378": "Bennett",
       "977648923": "Primordial Jade Greatsword",
       "980370707": "Sacrificer's Staff",
+      "986027107": "Blazing Lionfang",
       "991968139": "Timeless Dream: Eternal Stove",
       "994089035": "Nighttime Whispers in the Echoing Woods",
       "1006042610": "Kamisato Ayaka",
@@ -24610,6 +24918,7 @@
       "2025598051": "Windfall",
       "2029582603": "Kaidan: Rainfall Earthbinder",
       "2040573235": "Archaic Petra",
+      "2044438002": "Danica",
       "2060048587": "Prayers for Illumination",
       "2060049099": "Prayers for Illumination",
       "2077869251": "Tidal Shadow",
@@ -24971,6 +25280,7 @@
       "3796702635": "Ever-Changing",
       "3796905099": "The Black Sword",
       "3796905611": "The Black Sword",
+      "3803297027": "Empyrean Sojourn",
       "3812523339": "Verdict",
       "3816664530": "Traveler",
       "3827788923": "Royal Grimoire",
@@ -25555,13 +25865,13 @@
     "schemaVersion": 1,
     "repository": "Dimbreath/AnimeGameData2",
     "baseUrl": "https://gitlab.com/Dimbreath/AnimeGameData2/-/raw",
-    "revision": "a311cd77d7dafbd2bedc7d3cac4e986c6125b586",
-    "gameVersion": "CNRELWin7.2.0_R49411577_S49291486_D49419538",
-    "reviewedAt": "2026-11-26",
+    "revision": "6e217d1791464f5ed4b1d821aa4ab61018dbb3ce",
+    "gameVersion": "CNRELWin7.3.0_R50108615_S50111167_D50111167",
+    "reviewedAt": "2026-12-21",
     "files": {
       "avatars": {
         "path": "ExcelBinOutput/AvatarExcelConfigData.json",
-        "sha256": "dbed6b4f540fe24f8d96dc46b545ac2f8c0d0197f38e4b9a4cac0762a569a897"
+        "sha256": "f4dc5e642ebc12e67521d37545c2269cda847b2c3db81c1609f2a9129f603b02"
       },
       "curves": {
         "path": "ExcelBinOutput/AvatarCurveExcelConfigData.json",
@@ -25569,31 +25879,31 @@
       },
       "promotes": {
         "path": "ExcelBinOutput/AvatarPromoteExcelConfigData.json",
-        "sha256": "689fd5beade86158015222892aa860f45c377028c6b5d31566d5e22dd76c2a7b"
+        "sha256": "6d6dc3a1e72f0b741944bf9211d4f9f05de5d1dfd1b68d507fe07e964513afb9"
       },
       "depots": {
         "path": "ExcelBinOutput/AvatarSkillDepotExcelConfigData.json",
-        "sha256": "c149f12cce4df46aa9af15701a107b42a45feb7716c7f13448ccb6d7b90258b8"
+        "sha256": "d8a26dfac9aaf44a059a65cf0bb608b8c7a146a6ca3a7bc4e849ded435b7fa1a"
       },
       "extraLevels": {
         "path": "ExcelBinOutput/AvatarExtraLevelExcelConfigData.json",
-        "sha256": "46a8580fbfffc1dc8f03539fa19c9c4870b4a9458a030e4afc264686c4c75b44"
+        "sha256": "1f980e7de3e4bb156e030b7b156935120b84a9c7d110884598de8c9ad01f0d1b"
       },
       "sets": {
         "path": "ExcelBinOutput/ReliquarySetExcelConfigData.json",
-        "sha256": "941370d9382ed0ab0acf08877b0ce336f2810440b4cfeaf1bede73200284f7a0"
+        "sha256": "580c561bb9bc5d408db486ad1f93a9641696b210de1175aca29e13bd38c9991d"
       },
       "affixes": {
         "path": "ExcelBinOutput/EquipAffixExcelConfigData.json",
-        "sha256": "969e342b012607a40bcbe54131c36b850ede0cae3ec9b42db55fbec32d599965"
+        "sha256": "3a4341bc5432f2a947fcc3e1ea2c2e0619c193a077b46f9aca9aadb004db87a3"
       },
       "en": {
         "path": "TextMap/TextMap_MediumEN.json",
-        "sha256": "df5d3e3b077a2e9e931a4eb4f774835c15e135f2b68eacf15cd10d6af99fd404"
+        "sha256": "4da4ef5ed2b449768765783d386db72407da618000331aaf4ff021f89243e510"
       },
       "es": {
         "path": "TextMap/TextMap_MediumES.json",
-        "sha256": "69dd256e8d1cafb949371bfb13a8fb5a1724bf66eb84041e1fc4baaa5e1f7657"
+        "sha256": "13179485d4ab2a87097d7e68ec560cfa1cea8e330ffce6ff9c1fc9edea7eb43a"
       }
     }
   },
@@ -25765,7 +26075,7 @@
           "sourceAffixId": 2100031,
           "descriptionHash": "1585682761",
           "descriptions": {
-            "es": "Por cada miembro de tu equipo con un tipo elemental distinto, La RES Elemental del personaje que lleve este conjunto aumenta en un 30% contra dicho elemento.",
+            "es": "Por cada miembro de tu equipo con un tipo elemental distinto, la RES Elemental del personaje que lleve este conjunto aumenta en un 30% contra dicho elemento.",
             "en": "For each different element present in your own party, the wearer's Elemental RES to that corresponding element is increased by 30%."
           },
           "ability": "Relic_AbsorbTeamElemResist",
@@ -29580,19 +29890,143 @@
           "effectCoverage": "description-only"
         }
       ]
+    },
+    "15049": {
+      "names": {
+        "es": "Advenimiento de una Época",
+        "en": "Epochal Advent"
+      },
+      "equipAffixId": 215049,
+      "iconName": "UI_RelicIcon_15049_4",
+      "bonuses": [
+        {
+          "pieces": 2,
+          "sourceAffixId": 2150490,
+          "descriptionHash": "2260889993",
+          "descriptions": {
+            "es": "ATQ +18%.",
+            "en": "ATK +18%."
+          },
+          "ability": null,
+          "parameters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "effects": [
+            {
+              "kind": "stat",
+              "prop": "FIGHT_PROP_ATTACK_PERCENT",
+              "value": 0.18,
+              "activation": "always",
+              "source": "EquipAffixExcelConfigData.addProps"
+            }
+          ],
+          "effectCoverage": "complete"
+        },
+        {
+          "pieces": 4,
+          "sourceAffixId": 2150491,
+          "descriptionHash": "1093242001",
+          "descriptions": {
+            "es": "#Cuando el portador de este conjunto use una Habilidad Elemental, una Habilidad Definitiva o realice un Ataque Normal, obtendrá una “chispa astral”, acumulable hasta un máximo de dos. Al tener al menos una chispa astral, el portador obtendrá el efecto de “luz inextinguible”, el cual aumenta en un 20% la Prob. CRIT del Daño Cryo infligido. Si dicho daño es daño de Destello Estelar, la Prob. CRIT aumentará en un 20% adicional. Mientras el portador esté en uso, cada 3{NON_BREAK_SPACE}s se eliminará una chispa astral, y cuando todas ellas se hayan apagado, el efecto de luz inextinguible se anulará.",
+            "en": "The equipping character gains 1 Starspark when they use an Elemental Skill, Elemental Burst, or perform a Normal Attack. Up to 2 Starsparks can be held at once. The equipping character gains Undying Radiance while holding at least 1 Starspark. This effect increases the CRIT Rate of their Cryo DMG by 20%, with an additional 20% CRIT Rate if that DMG is Stellar Glimmer reaction DMG. The equipping character loses 1 Starspark every 3s while on the field. Undying Radiance ends when all Starsparks are extinguished."
+          },
+          "ability": "Relic_7.3_Queen",
+          "parameters": [
+            0.2,
+            0.2,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "effects": [],
+          "effectCoverage": "description-only"
+        }
+      ]
+    },
+    "15050": {
+      "names": {
+        "es": "Travesía Empírea",
+        "en": "Empyrean Sojourn"
+      },
+      "equipAffixId": 215050,
+      "iconName": "UI_RelicIcon_15050_4",
+      "bonuses": [
+        {
+          "pieces": 2,
+          "sourceAffixId": 2150500,
+          "descriptionHash": "3594950697",
+          "descriptions": {
+            "es": "Recarga de Energía +20%.",
+            "en": "Energy Recharge +20%."
+          },
+          "ability": null,
+          "parameters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "effects": [
+            {
+              "kind": "stat",
+              "prop": "FIGHT_PROP_CHARGE_EFFICIENCY",
+              "value": 0.2,
+              "activation": "always",
+              "source": "EquipAffixExcelConfigData.addProps"
+            }
+          ],
+          "effectCoverage": "complete"
+        },
+        {
+          "pieces": 4,
+          "sourceAffixId": 2150501,
+          "descriptionHash": "1513874681",
+          "descriptions": {
+            "es": "Aumenta en un 25% el daño de la Habilidad Elemental y Definitiva del portador de este conjunto.\nTal vez otorgue una nueva bendición cuando las linternas celestes vuelvan a elevarse en el cielo...",
+            "en": "Increases the equipping character's Elemental Skill and Elemental Burst DMG by 25%.\nThis may gain completely new blessings once the Xiao Lanterns rise high in the sky once more..."
+          },
+          "ability": "Relic_7.3_Liyue",
+          "parameters": [
+            0.25,
+            0.3,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "effects": [],
+          "effectCoverage": "description-only"
+        }
+      ]
     }
   },
   "artifactSetsSource": {
     "schemaVersion": 1,
     "repository": "Dimbreath/AnimeGameData2",
     "baseUrl": "https://gitlab.com/Dimbreath/AnimeGameData2/-/raw",
-    "revision": "a311cd77d7dafbd2bedc7d3cac4e986c6125b586",
-    "gameVersion": "CNRELWin7.2.0_R49411577_S49291486_D49419538",
-    "reviewedAt": "2026-11-26",
+    "revision": "6e217d1791464f5ed4b1d821aa4ab61018dbb3ce",
+    "gameVersion": "CNRELWin7.3.0_R50108615_S50111167_D50111167",
+    "reviewedAt": "2026-12-21",
     "files": {
       "avatars": {
         "path": "ExcelBinOutput/AvatarExcelConfigData.json",
-        "sha256": "dbed6b4f540fe24f8d96dc46b545ac2f8c0d0197f38e4b9a4cac0762a569a897"
+        "sha256": "f4dc5e642ebc12e67521d37545c2269cda847b2c3db81c1609f2a9129f603b02"
       },
       "curves": {
         "path": "ExcelBinOutput/AvatarCurveExcelConfigData.json",
@@ -29600,31 +30034,31 @@
       },
       "promotes": {
         "path": "ExcelBinOutput/AvatarPromoteExcelConfigData.json",
-        "sha256": "689fd5beade86158015222892aa860f45c377028c6b5d31566d5e22dd76c2a7b"
+        "sha256": "6d6dc3a1e72f0b741944bf9211d4f9f05de5d1dfd1b68d507fe07e964513afb9"
       },
       "depots": {
         "path": "ExcelBinOutput/AvatarSkillDepotExcelConfigData.json",
-        "sha256": "c149f12cce4df46aa9af15701a107b42a45feb7716c7f13448ccb6d7b90258b8"
+        "sha256": "d8a26dfac9aaf44a059a65cf0bb608b8c7a146a6ca3a7bc4e849ded435b7fa1a"
       },
       "extraLevels": {
         "path": "ExcelBinOutput/AvatarExtraLevelExcelConfigData.json",
-        "sha256": "46a8580fbfffc1dc8f03539fa19c9c4870b4a9458a030e4afc264686c4c75b44"
+        "sha256": "1f980e7de3e4bb156e030b7b156935120b84a9c7d110884598de8c9ad01f0d1b"
       },
       "sets": {
         "path": "ExcelBinOutput/ReliquarySetExcelConfigData.json",
-        "sha256": "941370d9382ed0ab0acf08877b0ce336f2810440b4cfeaf1bede73200284f7a0"
+        "sha256": "580c561bb9bc5d408db486ad1f93a9641696b210de1175aca29e13bd38c9991d"
       },
       "affixes": {
         "path": "ExcelBinOutput/EquipAffixExcelConfigData.json",
-        "sha256": "969e342b012607a40bcbe54131c36b850ede0cae3ec9b42db55fbec32d599965"
+        "sha256": "3a4341bc5432f2a947fcc3e1ea2c2e0619c193a077b46f9aca9aadb004db87a3"
       },
       "en": {
         "path": "TextMap/TextMap_MediumEN.json",
-        "sha256": "df5d3e3b077a2e9e931a4eb4f774835c15e135f2b68eacf15cd10d6af99fd404"
+        "sha256": "4da4ef5ed2b449768765783d386db72407da618000331aaf4ff021f89243e510"
       },
       "es": {
         "path": "TextMap/TextMap_MediumES.json",
-        "sha256": "69dd256e8d1cafb949371bfb13a8fb5a1724bf66eb84041e1fc4baaa5e1f7657"
+        "sha256": "13179485d4ab2a87097d7e68ec560cfa1cea8e330ffce6ff9c1fc9edea7eb43a"
       }
     },
     "excludedSets": [
@@ -46928,6 +47362,187 @@
         }
       ]
     },
+    "12438": {
+      "names": {
+        "es": "Colmillo Leoardiente",
+        "en": "Blazing Lionfang"
+      },
+      "icon": "./assets/weapons/UI_EquipIcon_Claymore_NatlanEventVennessa.png",
+      "awakenedIcon": "./assets/weapons/UI_EquipIcon_Claymore_NatlanEventVennessa_Awaken.png",
+      "rarity": 4,
+      "weaponType": "WEAPON_CLAYMORE",
+      "availability": "catalogued",
+      "maxLevel": 90,
+      "maxRefinement": 5,
+      "progression": {
+        "promoteId": 12438,
+        "baseStats": [
+          {
+            "prop": "FIGHT_PROP_BASE_ATTACK",
+            "initial": 42.401,
+            "curve": "GROW_CURVE_ATTACK_201"
+          },
+          {
+            "prop": "FIGHT_PROP_CHARGE_EFFICIENCY",
+            "initial": 0.1,
+            "curve": "GROW_CURVE_CRITICAL_201"
+          }
+        ],
+        "ascensions": {
+          "0": {
+            "minLevel": 1,
+            "maxLevel": 20,
+            "addStats": {}
+          },
+          "1": {
+            "minLevel": 20,
+            "maxLevel": 40,
+            "addStats": {
+              "FIGHT_PROP_BASE_ATTACK": 25.9
+            }
+          },
+          "2": {
+            "minLevel": 40,
+            "maxLevel": 50,
+            "addStats": {
+              "FIGHT_PROP_BASE_ATTACK": 51.9
+            }
+          },
+          "3": {
+            "minLevel": 50,
+            "maxLevel": 60,
+            "addStats": {
+              "FIGHT_PROP_BASE_ATTACK": 77.8
+            }
+          },
+          "4": {
+            "minLevel": 60,
+            "maxLevel": 70,
+            "addStats": {
+              "FIGHT_PROP_BASE_ATTACK": 103.7
+            }
+          },
+          "5": {
+            "minLevel": 70,
+            "maxLevel": 80,
+            "addStats": {
+              "FIGHT_PROP_BASE_ATTACK": 129.7
+            }
+          },
+          "6": {
+            "minLevel": 80,
+            "maxLevel": 90,
+            "addStats": {
+              "FIGHT_PROP_BASE_ATTACK": 155.6
+            }
+          }
+        }
+      },
+      "passives": [
+        {
+          "id": 112438,
+          "ability": "Weapon_Claymore_NatlanEventVennessa",
+          "refinements": {
+            "1": {
+              "sourceAffixId": 1124380,
+              "descriptionHash": "101201017",
+              "descriptions": {
+                "es": "#Tras permanecer en tu equipo pero no en uso durante al menos 5{NON_BREAK_SPACE}s, el portador de esta arma obtiene el efecto de “chispa revitalizante”, el cual aumenta su ATQ en un 20%. Al cambiar al portador estando en combate, infligirá a los enemigos cercanos Daño en el AdE equivalente al 280% de su ATQ. Este efecto solo puede activarse una vez cada 14{NON_BREAK_SPACE}s. Si el portador permanece en uso durante más de 10{NON_BREAK_SPACE}s, el efecto de chispa revitalizante se anulará.",
+                "en": "After the equipping character has been off-field for at least 5s, they gain the Revitalizing Spark effect: ATK is increased by 20%. Switching them on-field while in combat will deal AoE DMG to nearby opponents equal to 280% of the equipping character's ATK, and this can be triggered once every 14s. The Revitalizing Spark effect will be canceled after the character has been on-field for more than 10s."
+              },
+              "parameters": [
+                5,
+                0.2,
+                2.8,
+                14,
+                10,
+                0,
+                0,
+                0
+              ],
+              "effects": []
+            },
+            "2": {
+              "sourceAffixId": 1124381,
+              "descriptionHash": "388738465",
+              "descriptions": {
+                "es": "#Tras permanecer en tu equipo pero no en uso durante al menos 5{NON_BREAK_SPACE}s, el portador de esta arma obtiene el efecto de “chispa revitalizante”, el cual aumenta su ATQ en un 25%. Al cambiar al portador estando en combate, infligirá a los enemigos cercanos Daño en el AdE equivalente al 350% de su ATQ. Este efecto solo puede activarse una vez cada 14{NON_BREAK_SPACE}s. Si el portador permanece en uso durante más de 10{NON_BREAK_SPACE}s, el efecto de chispa revitalizante se anulará.",
+                "en": "After the equipping character has been off-field for at least 5s, they gain the Revitalizing Spark effect: ATK is increased by 25%. Switching them on-field while in combat will deal AoE DMG to nearby opponents equal to 350% of the equipping character's ATK, and this can be triggered once every 14s. The Revitalizing Spark effect will be canceled after the character has been on-field for more than 10s."
+              },
+              "parameters": [
+                5,
+                0.25,
+                3.5,
+                14,
+                10,
+                0,
+                0,
+                0
+              ],
+              "effects": []
+            },
+            "3": {
+              "sourceAffixId": 1124382,
+              "descriptionHash": "1220707817",
+              "descriptions": {
+                "es": "#Tras permanecer en tu equipo pero no en uso durante al menos 5{NON_BREAK_SPACE}s, el portador de esta arma obtiene el efecto de “chispa revitalizante”, el cual aumenta su ATQ en un 30%. Al cambiar al portador estando en combate, infligirá a los enemigos cercanos Daño en el AdE equivalente al 420% de su ATQ. Este efecto solo puede activarse una vez cada 14{NON_BREAK_SPACE}s. Si el portador permanece en uso durante más de 10{NON_BREAK_SPACE}s, el efecto de chispa revitalizante se anulará.",
+                "en": "After the equipping character has been off-field for at least 5s, they gain the Revitalizing Spark effect: ATK is increased by 30%. Switching them on-field while in combat will deal AoE DMG to nearby opponents equal to 420% of the equipping character's ATK, and this can be triggered once every 14s. The Revitalizing Spark effect will be canceled after the character has been on-field for more than 10s."
+              },
+              "parameters": [
+                5,
+                0.3,
+                4.2,
+                14,
+                10,
+                0,
+                0,
+                0
+              ],
+              "effects": []
+            },
+            "4": {
+              "sourceAffixId": 1124383,
+              "descriptionHash": "424805537",
+              "descriptions": {
+                "es": "#Tras permanecer en tu equipo pero no en uso durante al menos 5{NON_BREAK_SPACE}s, el portador de esta arma obtiene el efecto de “chispa revitalizante”, el cual aumenta su ATQ en un 35%. Al cambiar al portador estando en combate, infligirá a los enemigos cercanos Daño en el AdE equivalente al 490% de su ATQ. Este efecto solo puede activarse una vez cada 14{NON_BREAK_SPACE}s. Si el portador permanece en uso durante más de 10{NON_BREAK_SPACE}s, el efecto de chispa revitalizante se anulará.",
+                "en": "After the equipping character has been off-field for at least 5s, they gain the Revitalizing Spark effect: ATK is increased by 35%. Switching them on-field while in combat will deal AoE DMG to nearby opponents equal to 490% of the equipping character's ATK, and this can be triggered once every 14s. The Revitalizing Spark effect will be canceled after the character has been on-field for more than 10s."
+              },
+              "parameters": [
+                5,
+                0.35,
+                4.9,
+                14,
+                10,
+                0,
+                0,
+                0
+              ],
+              "effects": []
+            },
+            "5": {
+              "sourceAffixId": 1124384,
+              "descriptionHash": "3738348673",
+              "descriptions": {
+                "es": "#Tras permanecer en tu equipo pero no en uso durante al menos 5{NON_BREAK_SPACE}s, el portador de esta arma obtiene el efecto de “chispa revitalizante”, el cual aumenta su ATQ en un 40%. Al cambiar al portador estando en combate, infligirá a los enemigos cercanos Daño en el AdE equivalente al 560% de su ATQ. Este efecto solo puede activarse una vez cada 14{NON_BREAK_SPACE}s. Si el portador permanece en uso durante más de 10{NON_BREAK_SPACE}s, el efecto de chispa revitalizante se anulará.",
+                "en": "After the equipping character has been off-field for at least 5s, they gain the Revitalizing Spark effect: ATK is increased by 40%. Switching them on-field while in combat will deal AoE DMG to nearby opponents equal to 560% of the equipping character's ATK, and this can be triggered once every 14s. The Revitalizing Spark effect will be canceled after the character has been on-field for more than 10s."
+              },
+              "parameters": [
+                5,
+                0.4,
+                5.6,
+                14,
+                10,
+                0,
+                0,
+                0
+              ],
+              "effects": []
+            }
+          },
+          "otherEffects": "See descriptions; combat, party, platform and scoped damage effects are not included in unconditional totals."
+        }
+      ]
+    },
     "12501": {
       "names": {
         "es": "Orgullo Celestial",
@@ -49250,6 +49865,227 @@
                   "value": 0.56,
                   "activation": "always",
                   "source": "reviewed-ability-rule"
+                }
+              ]
+            }
+          },
+          "otherEffects": "See descriptions; combat, party, platform and scoped damage effects are not included in unconditional totals."
+        }
+      ]
+    },
+    "12517": {
+      "names": {
+        "es": "Marea de la Primavera",
+        "en": "Torrents of Spring"
+      },
+      "icon": "./assets/weapons/UI_EquipIcon_Claymore_Anchor.png",
+      "awakenedIcon": "./assets/weapons/UI_EquipIcon_Claymore_Anchor_Awaken.png",
+      "rarity": 5,
+      "weaponType": "WEAPON_CLAYMORE",
+      "availability": "catalogued",
+      "maxLevel": 90,
+      "maxRefinement": 5,
+      "progression": {
+        "promoteId": 12517,
+        "baseStats": [
+          {
+            "prop": "FIGHT_PROP_BASE_ATTACK",
+            "initial": 49.1377,
+            "curve": "GROW_CURVE_ATTACK_303"
+          },
+          {
+            "prop": "FIGHT_PROP_ATTACK_PERCENT",
+            "initial": 0.036,
+            "curve": "GROW_CURVE_CRITICAL_301"
+          }
+        ],
+        "ascensions": {
+          "0": {
+            "minLevel": 1,
+            "maxLevel": 20,
+            "addStats": {}
+          },
+          "1": {
+            "minLevel": 20,
+            "maxLevel": 40,
+            "addStats": {
+              "FIGHT_PROP_BASE_ATTACK": 31.1
+            }
+          },
+          "2": {
+            "minLevel": 40,
+            "maxLevel": 50,
+            "addStats": {
+              "FIGHT_PROP_BASE_ATTACK": 62.2
+            }
+          },
+          "3": {
+            "minLevel": 50,
+            "maxLevel": 60,
+            "addStats": {
+              "FIGHT_PROP_BASE_ATTACK": 93.4
+            }
+          },
+          "4": {
+            "minLevel": 60,
+            "maxLevel": 70,
+            "addStats": {
+              "FIGHT_PROP_BASE_ATTACK": 124.5
+            }
+          },
+          "5": {
+            "minLevel": 70,
+            "maxLevel": 80,
+            "addStats": {
+              "FIGHT_PROP_BASE_ATTACK": 155.6
+            }
+          },
+          "6": {
+            "minLevel": 80,
+            "maxLevel": 90,
+            "addStats": {
+              "FIGHT_PROP_BASE_ATTACK": 186.7
+            }
+          }
+        }
+      },
+      "passives": [
+        {
+          "id": 112517,
+          "ability": "Weapon_Claymore_Anchor",
+          "refinements": {
+            "1": {
+              "sourceAffixId": 1125170,
+              "descriptionHash": "2920990185",
+              "descriptions": {
+                "es": "#Aumenta en un 16% el ATQ del portador de esta arma. Cuando el portador golpee a un enemigo con un ataque Electro, obtendrá durante 15{NON_BREAK_SPACE}s el efecto de “compás de la sirvienta”, el cual aumenta en un 20% el daño de Superconductor Estelar infligido por el personaje en uso del equipo. Mientras este efecto esté activo, cuando el portador cause una reacción de Superconductor Estelar o golpee a un enemigo con un ataque que inflija daño considerado como daño de Superconductor Estelar, los anteriores efectos se fortalecerán, de manera que el ATQ del portador aumentará en un 16% adicional, y el daño de Superconductor Estelar infligido por el personaje en uso del equipo aumentará en un 20% adicional. Estos efectos se pueden activar incluso cuando el portador de esta arma está en tu equipo pero no en uso.",
+                "en": "The equipping character's ATK is increased by 16%. When their Electro attacks hit opponents, they gain \"Attendant's Measure\" for 15s: The Stellar-Conduct reaction DMG dealt by the active party member is increased by 20%. While this effect is active, hits from the equipping character's attacks that trigger Stellar-Conduct or are considered to deal Stellar-Conduct reaction DMG enhance the effect, granting the equipping character an additional 16% ATK and the active party member an additional 20% Stellar-Conduct reaction DMG bonus. These effects can be triggered even when the equipping character is off-field."
+              },
+              "parameters": [
+                15,
+                0.2,
+                0.16,
+                0.2,
+                0,
+                0,
+                0,
+                0
+              ],
+              "effects": [
+                {
+                  "kind": "flat",
+                  "prop": "FIGHT_PROP_ATTACK_PERCENT",
+                  "value": 0.16,
+                  "activation": "always",
+                  "source": "EquipAffixExcelConfigData.addProps"
+                }
+              ]
+            },
+            "2": {
+              "sourceAffixId": 1125171,
+              "descriptionHash": "1661071793",
+              "descriptions": {
+                "es": "#Aumenta en un 20% el ATQ del portador de esta arma. Cuando el portador golpee a un enemigo con un ataque Electro, obtendrá durante 15{NON_BREAK_SPACE}s el efecto de “compás de la sirvienta”, el cual aumenta en un 25% el daño de Superconductor Estelar infligido por el personaje en uso del equipo. Mientras este efecto esté activo, cuando el portador cause una reacción de Superconductor Estelar o golpee a un enemigo con un ataque que inflija daño considerado como daño de Superconductor Estelar, los anteriores efectos se fortalecerán, de manera que el ATQ del portador aumentará en un 20% adicional, y el daño de Superconductor Estelar infligido por el personaje en uso del equipo aumentará en un 25% adicional. Estos efectos se pueden activar incluso cuando el portador de esta arma está en tu equipo pero no en uso.",
+                "en": "The equipping character's ATK is increased by 20%. When their Electro attacks hit opponents, they gain \"Attendant's Measure\" for 15s: The Stellar-Conduct reaction DMG dealt by the active party member is increased by 25%. While this effect is active, hits from the equipping character's attacks that trigger Stellar-Conduct or are considered to deal Stellar-Conduct reaction DMG enhance the effect, granting the equipping character an additional 20% ATK and the active party member an additional 25% Stellar-Conduct reaction DMG bonus. These effects can be triggered even when the equipping character is off-field."
+              },
+              "parameters": [
+                15,
+                0.25,
+                0.2,
+                0.25,
+                0,
+                0,
+                0,
+                0
+              ],
+              "effects": [
+                {
+                  "kind": "flat",
+                  "prop": "FIGHT_PROP_ATTACK_PERCENT",
+                  "value": 0.2,
+                  "activation": "always",
+                  "source": "EquipAffixExcelConfigData.addProps"
+                }
+              ]
+            },
+            "3": {
+              "sourceAffixId": 1125172,
+              "descriptionHash": "817894505",
+              "descriptions": {
+                "es": "#Aumenta en un 24% el ATQ del portador de esta arma. Cuando el portador golpee a un enemigo con un ataque Electro, obtendrá durante 15{NON_BREAK_SPACE}s el efecto de “compás de la sirvienta”, el cual aumenta en un 30% el daño de Superconductor Estelar infligido por el personaje en uso del equipo. Mientras este efecto esté activo, cuando el portador cause una reacción de Superconductor Estelar o golpee a un enemigo con un ataque que inflija daño considerado como daño de Superconductor Estelar, los anteriores efectos se fortalecerán, de manera que el ATQ del portador aumentará en un 24% adicional, y el daño de Superconductor Estelar infligido por el personaje en uso del equipo aumentará en un 30% adicional. Estos efectos se pueden activar incluso cuando el portador de esta arma está en tu equipo pero no en uso.",
+                "en": "The equipping character's ATK is increased by 24%. When their Electro attacks hit opponents, they gain \"Attendant's Measure\" for 15s: The Stellar-Conduct reaction DMG dealt by the active party member is increased by 30%. While this effect is active, hits from the equipping character's attacks that trigger Stellar-Conduct or are considered to deal Stellar-Conduct reaction DMG enhance the effect, granting the equipping character an additional 24% ATK and the active party member an additional 30% Stellar-Conduct reaction DMG bonus. These effects can be triggered even when the equipping character is off-field."
+              },
+              "parameters": [
+                15,
+                0.3,
+                0.24,
+                0.3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "effects": [
+                {
+                  "kind": "flat",
+                  "prop": "FIGHT_PROP_ATTACK_PERCENT",
+                  "value": 0.24,
+                  "activation": "always",
+                  "source": "EquipAffixExcelConfigData.addProps"
+                }
+              ]
+            },
+            "4": {
+              "sourceAffixId": 1125173,
+              "descriptionHash": "272665049",
+              "descriptions": {
+                "es": "#Aumenta en un 28% el ATQ del portador de esta arma. Cuando el portador golpee a un enemigo con un ataque Electro, obtendrá durante 15{NON_BREAK_SPACE}s el efecto de “compás de la sirvienta”, el cual aumenta en un 35% el daño de Superconductor Estelar infligido por el personaje en uso del equipo. Mientras este efecto esté activo, cuando el portador cause una reacción de Superconductor Estelar o golpee a un enemigo con un ataque que inflija daño considerado como daño de Superconductor Estelar, los anteriores efectos se fortalecerán, de manera que el ATQ del portador aumentará en un 28% adicional, y el daño de Superconductor Estelar infligido por el personaje en uso del equipo aumentará en un 35% adicional. Estos efectos se pueden activar incluso cuando el portador de esta arma está en tu equipo pero no en uso.",
+                "en": "The equipping character's ATK is increased by 28%. When their Electro attacks hit opponents, they gain \"Attendant's Measure\" for 15s: The Stellar-Conduct reaction DMG dealt by the active party member is increased by 35%. While this effect is active, hits from the equipping character's attacks that trigger Stellar-Conduct or are considered to deal Stellar-Conduct reaction DMG enhance the effect, granting the equipping character an additional 28% ATK and the active party member an additional 35% Stellar-Conduct reaction DMG bonus. These effects can be triggered even when the equipping character is off-field."
+              },
+              "parameters": [
+                15,
+                0.35,
+                0.28,
+                0.35,
+                0,
+                0,
+                0,
+                0
+              ],
+              "effects": [
+                {
+                  "kind": "flat",
+                  "prop": "FIGHT_PROP_ATTACK_PERCENT",
+                  "value": 0.28,
+                  "activation": "always",
+                  "source": "EquipAffixExcelConfigData.addProps"
+                }
+              ]
+            },
+            "5": {
+              "sourceAffixId": 1125174,
+              "descriptionHash": "3625838961",
+              "descriptions": {
+                "es": "#Aumenta en un 32% el ATQ del portador de esta arma. Cuando el portador golpee a un enemigo con un ataque Electro, obtendrá durante 15{NON_BREAK_SPACE}s el efecto de “compás de la sirvienta”, el cual aumenta en un 40% el daño de Superconductor Estelar infligido por el personaje en uso del equipo. Mientras este efecto esté activo, cuando el portador cause una reacción de Superconductor Estelar o golpee a un enemigo con un ataque que inflija daño considerado como daño de Superconductor Estelar, los anteriores efectos se fortalecerán, de manera que el ATQ del portador aumentará en un 32% adicional, y el daño de Superconductor Estelar infligido por el personaje en uso del equipo aumentará en un 40% adicional. Estos efectos se pueden activar incluso cuando el portador de esta arma está en tu equipo pero no en uso.",
+                "en": "The equipping character's ATK is increased by 32%. When their Electro attacks hit opponents, they gain \"Attendant's Measure\" for 15s: The Stellar-Conduct reaction DMG dealt by the active party member is increased by 40%. While this effect is active, hits from the equipping character's attacks that trigger Stellar-Conduct or are considered to deal Stellar-Conduct reaction DMG enhance the effect, granting the equipping character an additional 32% ATK and the active party member an additional 40% Stellar-Conduct reaction DMG bonus. These effects can be triggered even when the equipping character is off-field."
+              },
+              "parameters": [
+                15,
+                0.4,
+                0.32,
+                0.4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "effects": [
+                {
+                  "kind": "flat",
+                  "prop": "FIGHT_PROP_ATTACK_PERCENT",
+                  "value": 0.32,
+                  "activation": "always",
+                  "source": "EquipAffixExcelConfigData.addProps"
                 }
               ]
             }
@@ -77411,6 +78247,187 @@
           "otherEffects": "See descriptions; combat, party, platform and scoped damage effects are not included in unconditional totals."
         }
       ]
+    },
+    "15517": {
+      "names": {
+        "es": "Alba Argéntea",
+        "en": "Silverdawn"
+      },
+      "icon": "./assets/weapons/UI_EquipIcon_Bow_Ullr.png",
+      "awakenedIcon": "./assets/weapons/UI_EquipIcon_Bow_Ullr_Awaken.png",
+      "rarity": 5,
+      "weaponType": "WEAPON_BOW",
+      "availability": "catalogued",
+      "maxLevel": 90,
+      "maxRefinement": 5,
+      "progression": {
+        "promoteId": 15517,
+        "baseStats": [
+          {
+            "prop": "FIGHT_PROP_BASE_ATTACK",
+            "initial": 47.537,
+            "curve": "GROW_CURVE_ATTACK_302"
+          },
+          {
+            "prop": "FIGHT_PROP_CRITICAL_HURT",
+            "initial": 0.096,
+            "curve": "GROW_CURVE_CRITICAL_301"
+          }
+        ],
+        "ascensions": {
+          "0": {
+            "minLevel": 1,
+            "maxLevel": 20,
+            "addStats": {}
+          },
+          "1": {
+            "minLevel": 20,
+            "maxLevel": 40,
+            "addStats": {
+              "FIGHT_PROP_BASE_ATTACK": 31.1
+            }
+          },
+          "2": {
+            "minLevel": 40,
+            "maxLevel": 50,
+            "addStats": {
+              "FIGHT_PROP_BASE_ATTACK": 62.2
+            }
+          },
+          "3": {
+            "minLevel": 50,
+            "maxLevel": 60,
+            "addStats": {
+              "FIGHT_PROP_BASE_ATTACK": 93.4
+            }
+          },
+          "4": {
+            "minLevel": 60,
+            "maxLevel": 70,
+            "addStats": {
+              "FIGHT_PROP_BASE_ATTACK": 124.5
+            }
+          },
+          "5": {
+            "minLevel": 70,
+            "maxLevel": 80,
+            "addStats": {
+              "FIGHT_PROP_BASE_ATTACK": 155.6
+            }
+          },
+          "6": {
+            "minLevel": 80,
+            "maxLevel": 90,
+            "addStats": {
+              "FIGHT_PROP_BASE_ATTACK": 186.7
+            }
+          }
+        }
+      },
+      "passives": [
+        {
+          "id": 115517,
+          "ability": "Weapon_Bow_Ullr",
+          "refinements": {
+            "1": {
+              "sourceAffixId": 1155170,
+              "descriptionHash": "2672805369",
+              "descriptions": {
+                "es": "#Cuando el portador de esta arma use su Habilidad Elemental o Definitiva, obtendrá el efecto de “legado de la corona blanca”, el cual aumenta en un 40% su ATQ y el Daño CRIT de las reacciones de Destello Estelar durante 6{NON_BREAK_SPACE}s. Mientras este efecto esté activo, cada vez que el portador cause una reacción de Destello Estelar o inflija daño de Destello Estelar, la duración de dicho efecto se prolongará en 3{NON_BREAK_SPACE}s. Esto solo puede ocurrir una vez cada 0.1{NON_BREAK_SPACE}s y hasta un máximo de 8 veces por activación del efecto de legado de la corona blanca. Además, cuando el portador cause una reacción de Destello Estelar o inflija daño de Destello Estelar, también recuperará 10{NON_BREAK_SPACE}pts. de Energía Elemental. Esto solo puede ocurrir una vez cada 18{NON_BREAK_SPACE}s. Estos efectos se pueden activar incluso cuando el portador de esta arma está en tu equipo pero no en uso.",
+                "en": "The equipping character gains White Crown's Bequest for 6s after using an Elemental Skill or Elemental Burst, increasing their ATK by 40% and Stellar Glimmer reaction CRIT DMG by 40%. Its duration is extended by 3s when the equipping character triggers a Stellar Glimmer reaction or deals Stellar Glimmer reaction DMG while White Crown's Bequest is active. This extension can occur once every 0.1s, up to 8 times per instance of White Crown's Bequest. Additionally, the equipping character regenerates 10 Elemental Energy when they trigger a Stellar Glimmer reaction or deal Stellar Glimmer reaction DMG, up to once every 18s. These effects can be triggered even when the equipping character is off-field."
+              },
+              "parameters": [
+                0.4,
+                0.4,
+                6,
+                3,
+                8,
+                10,
+                0.1,
+                18
+              ],
+              "effects": []
+            },
+            "2": {
+              "sourceAffixId": 1155171,
+              "descriptionHash": "2860195993",
+              "descriptions": {
+                "es": "#Cuando el portador de esta arma use su Habilidad Elemental o Definitiva, obtendrá el efecto de “legado de la corona blanca”, el cual aumenta en un 52% su ATQ y el Daño CRIT de las reacciones de Destello Estelar durante 6{NON_BREAK_SPACE}s. Mientras este efecto esté activo, cada vez que el portador cause una reacción de Destello Estelar o inflija daño de Destello Estelar, la duración de dicho efecto se prolongará en 3{NON_BREAK_SPACE}s. Esto solo puede ocurrir una vez cada 0.1{NON_BREAK_SPACE}s y hasta un máximo de 8 veces por activación del efecto de legado de la corona blanca. Además, cuando el portador cause una reacción de Destello Estelar o inflija daño de Destello Estelar, también recuperará 10.5{NON_BREAK_SPACE}pts. de Energía Elemental. Esto solo puede ocurrir una vez cada 18{NON_BREAK_SPACE}s. Estos efectos se pueden activar incluso cuando el portador de esta arma está en tu equipo pero no en uso.",
+                "en": "The equipping character gains White Crown's Bequest for 6s after using an Elemental Skill or Elemental Burst, increasing their ATK by 52% and Stellar Glimmer reaction CRIT DMG by 52%. Its duration is extended by 3s when the equipping character triggers a Stellar Glimmer reaction or deals Stellar Glimmer reaction DMG while White Crown's Bequest is active. This extension can occur once every 0.1s, up to 8 times per instance of White Crown's Bequest. Additionally, the equipping character regenerates 10.5 Elemental Energy when they trigger a Stellar Glimmer reaction or deal Stellar Glimmer reaction DMG, up to once every 18s. These effects can be triggered even when the equipping character is off-field."
+              },
+              "parameters": [
+                0.52,
+                0.52,
+                6,
+                3,
+                8,
+                10.5,
+                0.1,
+                18
+              ],
+              "effects": []
+            },
+            "3": {
+              "sourceAffixId": 1155172,
+              "descriptionHash": "3624486265",
+              "descriptions": {
+                "es": "#Cuando el portador de esta arma use su Habilidad Elemental o Definitiva, obtendrá el efecto de “legado de la corona blanca”, el cual aumenta en un 64% su ATQ y el Daño CRIT de las reacciones de Destello Estelar durante 6{NON_BREAK_SPACE}s. Mientras este efecto esté activo, cada vez que el portador cause una reacción de Destello Estelar o inflija daño de Destello Estelar, la duración de dicho efecto se prolongará en 3{NON_BREAK_SPACE}s. Esto solo puede ocurrir una vez cada 0.1{NON_BREAK_SPACE}s y hasta un máximo de 8 veces por activación del efecto de legado de la corona blanca. Además, cuando el portador cause una reacción de Destello Estelar o inflija daño de Destello Estelar, también recuperará 11{NON_BREAK_SPACE}pts. de Energía Elemental. Esto solo puede ocurrir una vez cada 18{NON_BREAK_SPACE}s. Estos efectos se pueden activar incluso cuando el portador de esta arma está en tu equipo pero no en uso.",
+                "en": "The equipping character gains White Crown's Bequest for 6s after using an Elemental Skill or Elemental Burst, increasing their ATK by 64% and Stellar Glimmer reaction CRIT DMG by 64%. Its duration is extended by 3s when the equipping character triggers a Stellar Glimmer reaction or deals Stellar Glimmer reaction DMG while White Crown's Bequest is active. This extension can occur once every 0.1s, up to 8 times per instance of White Crown's Bequest. Additionally, the equipping character regenerates 11 Elemental Energy when they trigger a Stellar Glimmer reaction or deal Stellar Glimmer reaction DMG, up to once every 18s. These effects can be triggered even when the equipping character is off-field."
+              },
+              "parameters": [
+                0.64,
+                0.64,
+                6,
+                3,
+                8,
+                11,
+                0.1,
+                18
+              ],
+              "effects": []
+            },
+            "4": {
+              "sourceAffixId": 1155173,
+              "descriptionHash": "1532367161",
+              "descriptions": {
+                "es": "#Cuando el portador de esta arma use su Habilidad Elemental o Definitiva, obtendrá el efecto de “legado de la corona blanca”, el cual aumenta en un 76% su ATQ y el Daño CRIT de las reacciones de Destello Estelar durante 6{NON_BREAK_SPACE}s. Mientras este efecto esté activo, cada vez que el portador cause una reacción de Destello Estelar o inflija daño de Destello Estelar, la duración de dicho efecto se prolongará en 3{NON_BREAK_SPACE}s. Esto solo puede ocurrir una vez cada 0.1{NON_BREAK_SPACE}s y hasta un máximo de 8 veces por activación del efecto de legado de la corona blanca. Además, cuando el portador cause una reacción de Destello Estelar o inflija daño de Destello Estelar, también recuperará 11.5{NON_BREAK_SPACE}pts. de Energía Elemental. Esto solo puede ocurrir una vez cada 18{NON_BREAK_SPACE}s. Estos efectos se pueden activar incluso cuando el portador de esta arma está en tu equipo pero no en uso.",
+                "en": "The equipping character gains White Crown's Bequest for 6s after using an Elemental Skill or Elemental Burst, increasing their ATK by 76% and Stellar Glimmer reaction CRIT DMG by 76%. Its duration is extended by 3s when the equipping character triggers a Stellar Glimmer reaction or deals Stellar Glimmer reaction DMG while White Crown's Bequest is active. This extension can occur once every 0.1s, up to 8 times per instance of White Crown's Bequest. Additionally, the equipping character regenerates 11.5 Elemental Energy when they trigger a Stellar Glimmer reaction or deal Stellar Glimmer reaction DMG, up to once every 18s. These effects can be triggered even when the equipping character is off-field."
+              },
+              "parameters": [
+                0.76,
+                0.76,
+                6,
+                3,
+                8,
+                11.5,
+                0.1,
+                18
+              ],
+              "effects": []
+            },
+            "5": {
+              "sourceAffixId": 1155174,
+              "descriptionHash": "10488177",
+              "descriptions": {
+                "es": "#Cuando el portador de esta arma use su Habilidad Elemental o Definitiva, obtendrá el efecto de “legado de la corona blanca”, el cual aumenta en un 88% su ATQ y el Daño CRIT de las reacciones de Destello Estelar durante 6{NON_BREAK_SPACE}s. Mientras este efecto esté activo, cada vez que el portador cause una reacción de Destello Estelar o inflija daño de Destello Estelar, la duración de dicho efecto se prolongará en 3{NON_BREAK_SPACE}s. Esto solo puede ocurrir una vez cada 0.1{NON_BREAK_SPACE}s y hasta un máximo de 8 veces por activación del efecto de legado de la corona blanca. Además, cuando el portador cause una reacción de Destello Estelar o inflija daño de Destello Estelar, también recuperará 12{NON_BREAK_SPACE}pts. de Energía Elemental. Esto solo puede ocurrir una vez cada 18{NON_BREAK_SPACE}s. Estos efectos se pueden activar incluso cuando el portador de esta arma está en tu equipo pero no en uso.",
+                "en": "The equipping character gains White Crown's Bequest for 6s after using an Elemental Skill or Elemental Burst, increasing their ATK by 88% and Stellar Glimmer reaction CRIT DMG by 88%. Its duration is extended by 3s when the equipping character triggers a Stellar Glimmer reaction or deals Stellar Glimmer reaction DMG while White Crown's Bequest is active. This extension can occur once every 0.1s, up to 8 times per instance of White Crown's Bequest. Additionally, the equipping character regenerates 12 Elemental Energy when they trigger a Stellar Glimmer reaction or deal Stellar Glimmer reaction DMG, up to once every 18s. These effects can be triggered even when the equipping character is off-field."
+              },
+              "parameters": [
+                0.88,
+                0.88,
+                6,
+                3,
+                8,
+                12,
+                0.1,
+                18
+              ],
+              "effects": []
+            }
+          },
+          "otherEffects": "See descriptions; combat, party, platform and scoped damage effects are not included in unconditional totals."
+        }
+      ]
     }
   },
   "weaponCurves": {
@@ -79255,13 +80272,13 @@
     "schemaVersion": 1,
     "repository": "Dimbreath/AnimeGameData2",
     "baseUrl": "https://gitlab.com/Dimbreath/AnimeGameData2/-/raw",
-    "revision": "a311cd77d7dafbd2bedc7d3cac4e986c6125b586",
-    "gameVersion": "CNRELWin7.2.0_R49411577_S49291486_D49419538",
-    "reviewedAt": "2026-11-26",
+    "revision": "6e217d1791464f5ed4b1d821aa4ab61018dbb3ce",
+    "gameVersion": "CNRELWin7.3.0_R50108615_S50111167_D50111167",
+    "reviewedAt": "2026-12-21",
     "files": {
       "weapons": {
         "path": "ExcelBinOutput/WeaponExcelConfigData.json",
-        "sha256": "a6e2fec1b1f6ba842c016fcde9a3f54b28a3c9b098d5e6271574720687f92f4e"
+        "sha256": "c7f7b7fb24a4b17da6c085486e43f8021b12df53d93e97fcbeba55165bd8f397"
       },
       "curves": {
         "path": "ExcelBinOutput/WeaponCurveExcelConfigData.json",
@@ -79269,19 +80286,19 @@
       },
       "promotes": {
         "path": "ExcelBinOutput/WeaponPromoteExcelConfigData.json",
-        "sha256": "df0b58bebfdc3607f737b05a6cec9a2755062cfc049f6843ea8a7d4964a733f1"
+        "sha256": "f54ae4bb7c7e4a4da7b8a2cb5612b3d22fba50d040d075acccef33349e44d049"
       },
       "affixes": {
         "path": "ExcelBinOutput/EquipAffixExcelConfigData.json",
-        "sha256": "969e342b012607a40bcbe54131c36b850ede0cae3ec9b42db55fbec32d599965"
+        "sha256": "3a4341bc5432f2a947fcc3e1ea2c2e0619c193a077b46f9aca9aadb004db87a3"
       },
       "en": {
         "path": "TextMap/TextMap_MediumEN.json",
-        "sha256": "df5d3e3b077a2e9e931a4eb4f774835c15e135f2b68eacf15cd10d6af99fd404"
+        "sha256": "4da4ef5ed2b449768765783d386db72407da618000331aaf4ff021f89243e510"
       },
       "es": {
         "path": "TextMap/TextMap_MediumES.json",
-        "sha256": "69dd256e8d1cafb949371bfb13a8fb5a1724bf66eb84041e1fc4baaa5e1f7657"
+        "sha256": "13179485d4ab2a87097d7e68ec560cfa1cea8e330ffce6ff9c1fc9edea7eb43a"
       }
     }
   }

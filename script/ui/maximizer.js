@@ -164,12 +164,13 @@ export function renderMaximizerSection(activeTab = 'analysis') {
     ];
     return `
         <div class="maximizer-section">
+            <div class="panel-frame" aria-hidden="true"><span></span><span></span><span></span></div>
             <div style="display: flex; flex-direction: row;">
                 <div class="artif-header-icon" style="background-image: url('./assets/artifacts/artifacts.webp')"></div>
                 <h3 class="section-title" id="maximizer-section-title">${t('sections.maximizer')}</h3>
             </div>
-            
             <div id="planner-account-actions" class="planner-account-actions" hidden></div>
+
             <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:15px">${t('maximizer.description')}</p>
             <div class="build-selector-container">
                 <label for="build-presets">${t('maximizer.presets')}</label>
@@ -204,18 +205,19 @@ export function renderMaximizerSection(activeTab = 'analysis') {
                 </div>
                 ${renderMaximizerSummary()}
             </div>
+        </div>
 
-            <div class="maximizer-workspace">
-                <div class="maximizer-tabs" role="tablist" aria-label="${t('sections.maximizer')}">
-                    ${tabs.map(([id, title]) => `<button type="button" role="tab" id="maximizer-tab-${id}" data-maximizer-tab="${id}" aria-controls="maximizer-panel-${id}" aria-selected="${activeTab === id}" tabindex="${activeTab === id ? 0 : -1}">${title}</button>`).join('')}
-                </div>
-                <div id="maximizer-panel-analysis" class="breakdown-column" role="tabpanel" aria-labelledby="maximizer-tab-analysis" ${activeTab === 'analysis' ? '' : 'hidden'}>
-                    <div id="vertical-breakdown-container">${renderVerticalBreakdown()}</div>
-                </div>
-                <div id="maximizer-panel-planner" role="tabpanel" aria-labelledby="maximizer-tab-planner" ${activeTab === 'planner' ? '' : 'hidden'}>${renderPlanner()}</div>
-                <div id="maximizer-panel-reshape" role="tabpanel" aria-labelledby="maximizer-tab-reshape" tabindex="0" ${activeTab === 'reshape' ? '' : 'hidden'}>
-                    ${renderReshape(artifacts)}
-                </div>
+        <div class="maximizer-tabs" role="tablist" aria-label="${t('sections.maximizer')}">
+            ${tabs.map(([id, title]) => `<button type="button" role="tab" id="maximizer-tab-${id}" data-maximizer-tab="${id}" aria-controls="maximizer-panel-${id}" aria-selected="${activeTab === id}" tabindex="${activeTab === id ? 0 : -1}">${title}</button>`).join('')}
+        </div>
+        <div class="maximizer-workspace">
+            <div class="panel-frame" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div id="maximizer-panel-analysis" class="breakdown-column" role="tabpanel" aria-labelledby="maximizer-tab-analysis" ${activeTab === 'analysis' ? '' : 'hidden'}>
+                <div id="vertical-breakdown-container">${renderVerticalBreakdown()}</div>
+            </div>
+            <div id="maximizer-panel-planner" role="tabpanel" aria-labelledby="maximizer-tab-planner" ${activeTab === 'planner' ? '' : 'hidden'}>${renderPlanner()}</div>
+            <div id="maximizer-panel-reshape" role="tabpanel" aria-labelledby="maximizer-tab-reshape" tabindex="0" ${activeTab === 'reshape' ? '' : 'hidden'}>
+                ${renderReshape(artifacts)}
             </div>
         </div>
     `;
@@ -384,8 +386,8 @@ function fillBuilds(savedSelection) {
         .join('');
 
     return `
-        <option class="build-presets-opt" value="custom"${selectedBuild ? '' : ' selected'}>${t(builds.length ? 'maximizer.custom' : 'maximizer.noPresets')}</option>
         ${options}
+        <option class="build-presets-opt" value="custom"${selectedBuild ? '' : ' selected'}>${t(builds.length ? 'maximizer.custom' : 'maximizer.noPresets')}</option>
     `;
 }
 

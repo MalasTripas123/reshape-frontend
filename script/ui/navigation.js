@@ -4,6 +4,13 @@ const NAV_BREAKPOINT_QUERY = '(min-width: 1320px)';
 const MOBILE_NAV_QUERY = '(max-width: 767px)';
 const SECTION_NAV_HEIGHT_VAR = '--section-nav-height';
 const SECTION_NAV_TOP_VAR = '--section-nav-top';
+const SECTION_TARGETS = {
+    home: '#header-section',
+    characters: '#characters-section-title',
+    character: '#character-detail',
+    artifacts: '#eq-section',
+    maximizer: '.maximizer-section',
+};
 
 let sectionNav;
 let mobileNavToggle;
@@ -118,7 +125,7 @@ export function scrollToNavTarget(target) {
         return;
     }
 
-    const targetElement = getNavTargetElement(target);
+    const targetElement = document.querySelector(SECTION_TARGETS[target]);
     if (!targetElement) return;
 
     const top = getDocumentTop(targetElement) - getScrollOffset(target) - 8;
@@ -146,26 +153,9 @@ function updateActiveNavItem() {
 }
 
 function getVisibleSections() {
-    const sections = [
-        { id: 'home', element: document.getElementById('header-section') },
-        { id: 'characters', element: document.getElementById('characters-section-title') },
-        { id: 'character', element: document.getElementById('character-detail') },
-        { id: 'artifacts', element: document.getElementById('artifacts-section-title') },
-        { id: 'maximizer', element: document.getElementById('maximizer-section-title') },
-    ];
-
-    return sections.filter(section => section.element && isNavButtonVisible(section.id));
-}
-
-function getNavTargetElement(target) {
-    const targets = {
-        characters: 'characters-section-title',
-        character: 'character-detail',
-        artifacts: 'artifacts-section-title',
-        maximizer: 'maximizer-section-title',
-    };
-
-    return document.getElementById(targets[target]);
+    return Object.entries(SECTION_TARGETS)
+        .map(([id, selector]) => ({ id, element: document.querySelector(selector) }))
+        .filter(section => section.element && isNavButtonVisible(section.id));
 }
 
 function isNavButtonVisible(target) {
@@ -186,8 +176,8 @@ function getCurrentStickyOffset() {
     const charHeader = document.getElementById('char-header');
     if (!charHeader) return stickyNavHeight;
 
-    const charHeaderTop = getDocumentTop(charHeader);
-    const isCharHeaderSticky = window.scrollY + stickyNavHeight >= charHeaderTop;
+    const isCharHeaderSticky = charHeader.getBoundingClientRect().top <= stickyNavHeight + 0.5;
+    charHeader.classList.toggle('is-stuck', isCharHeaderSticky);
 
     return stickyNavHeight + (isCharHeaderSticky ? getCharacterHeaderHeight() : 0);
 }

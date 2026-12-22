@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { playerStats, playerImages, playerServer, formatDuration, stygianIcon } from './player-profile.js';
 
 test('Stygian VI special badge includes the 180-second boundary', () => {
@@ -54,4 +55,10 @@ test('current Enka assets preserve extensions and reject external paths', () => 
         namecard: 'https://enka.network/ui/UI_NameCardPic_Columbina_P.jpg',
     });
     assert.equal(playerImages({ nameCardId: 1 }, { namecards: { 1: { icon: 'https://other.test/image' } } }).namecard, '');
+});
+
+test('the bundled profile index resolves the Mitya portrait used by Enka', async () => {
+    const assets = JSON.parse(await readFile(new URL('../../data/profile-assets.json', import.meta.url), 'utf8'));
+    assert.equal(playerImages({ profilePicture: { id: 12200 } }, assets).portrait,
+        'https://enka.network/ui/UI_AvatarIcon_Mitya_Circle.png');
 });
