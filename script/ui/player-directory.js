@@ -5,9 +5,10 @@ import { currentPlayer, currentPlayerId, favorites, setFavorites } from '../stat
 import { escapeHtml } from './html.js';
 import { onLanguageChange, t } from './language.js';
 import { loadProfileAssets } from './player-card.js';
+import { accountData, accountScope, activeAccount, onAccountEvent, updateDirectory } from '../domain/account-store.js';
 
-const FAVORITES_KEY = 'artifactMinmaxingFavorites';
-const HISTORY_KEY = 'reshapePlayerHistory';
+export const FAVORITES_KEY = 'artifactMinmaxingFavorites';
+export const HISTORY_KEY = 'reshapePlayerHistory';
 const FILTERS_KEY = 'reshapePlayerSearchFilters';
 const PORTRAIT_PLACEHOLDER = './assets/character-placeholder.svg';
 const byId = id => document.getElementById(id);
@@ -51,6 +52,10 @@ function readPlayers(key) {
         : [];
 }
 
+export function guestDirectory() {
+    return { favorites: readPlayers(FAVORITES_KEY), history: readVisits() };
+}
+
 function readFilters() {
     const saved = readStorage(FILTERS_KEY, {});
     return {
@@ -61,8 +66,19 @@ function readFilters() {
 }
 
 export function initPlayerDirectory(openProfile) {
-    setFavorites(readPlayers(FAVORITES_KEY));
-    visits = readVisits();
+    function syncDirectory() {
+        const directory = accountScope() ? accountData() : guestDirectory();
+        setFavorites(directory.favorites);
+        visits = directory.history;
+        updateFavoriteToggle();
+        renderOpenMenu();
+        renderLookup();
+    }
+    const directory = accountScope() ? accountData() : guestDirectory();
+    setFavorites(directory.favorites);
+    visits = directory.history;
+    onAccountEvent('scope', syncDirectory);
+    onAccountEvent('directory', syncDirectory);
     filters = readFilters();
     const input = byId('player-id');
     const savedActions = input.closest('.search-area-wrapper').querySelector('.player-saved-actions');
@@ -121,6 +137,7 @@ export function initPlayerDirectory(openProfile) {
         if (!event.composedPath().includes(savedActions)) closeMenu();
     });
     window.addEventListener('storage', ({ key }) => {
+        if (accountScope()) return;
         if (key === FAVORITES_KEY || key === null) {
             setFavorites(readPlayers(FAVORITES_KEY));
             updateFavoriteToggle();
@@ -168,14 +185,24 @@ export function rememberPlayerProfile(uid, player, visited) {
 }
 
 function saveFavorites(players) {
-    setFavorites(players);
-    writeStorage(FAVORITES_KEY, players);
+    if (accountScope()) {
+        updateDirectory('favorites', players);
+        setFavorites(accountData().favorites);
+    } else {
+        setFavorites(players);
+        writeStorage(FAVORITES_KEY, players);
+    }
     updateFavoriteToggle();
 }
 
 function saveVisits(players) {
-    visits = players;
-    writeStorage(HISTORY_KEY, players);
+    if (accountScope()) {
+        updateDirectory('history', players);
+        visits = accountData().history;
+    } else {
+        visits = players;
+        writeStorage(HISTORY_KEY, players);
+    }
 }
 
 function readVisits() {
@@ -189,6 +216,7 @@ function isFavorite(uid) {
 function updateFavoriteToggle() {
     const active = isFavorite(currentPlayerId);
     const toggle = byId('fav-toggle');
+    toggle.disabled = accountScope() && !activeAccount()?.ready;
     toggle.classList.toggle('active', active);
     toggle.setAttribute('aria-pressed', String(active));
 }

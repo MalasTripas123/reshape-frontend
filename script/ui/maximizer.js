@@ -169,6 +169,7 @@ export function renderMaximizerSection(activeTab = 'analysis') {
                 <h3 class="section-title" id="maximizer-section-title">${t('sections.maximizer')}</h3>
             </div>
             
+            <div id="planner-account-actions" class="planner-account-actions" hidden></div>
             <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:15px">${t('maximizer.description')}</p>
             <div class="build-selector-container">
                 <label for="build-presets">${t('maximizer.presets')}</label>

@@ -119,7 +119,7 @@ async function fetchApiJson(baseUrl, path, options) {
     return { response, data };
 }
 
-function getApiBaseUrls() {
+export function getApiBaseUrls() {
     const configuredBaseUrl = normalizeApiBaseUrl(globalThis.APP_CONFIG?.apiBaseUrl);
     if (configuredBaseUrl) return [configuredBaseUrl];
 

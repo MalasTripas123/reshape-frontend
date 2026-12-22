@@ -1,7 +1,12 @@
 import { createConstellations, drawConstellations } from './constellations.js';
+import { accountPreference, accountScope, onAccountEvent, updatePreference } from '../domain/account-store.js';
 
 const FRAME_INTERVAL = 1000 / 30;
 const BACKGROUND_STORAGE_KEY = 'artifactMinmaxingBackground';
+
+export function getGuestBackground() {
+    try { return localStorage.getItem(BACKGROUND_STORAGE_KEY); } catch { return null; }
+}
 const PARTICLE_EDGE_PADDING = 5;
 const BAND_RISE = .72;
 const SIMPLE_BAND_RISE = .64;
@@ -17,12 +22,12 @@ const mix = (from, to, weight) => from + (to - from) * weight;
 const falloff = value => Math.exp(-(value ** 2));
 const randomBetween = (from, to) => mix(from, to, Math.random());
 
-function createParticles(gutter, width, height) {
-    const perSide = Math.min(110, Math.round(gutter * height / 4200));
-    return [0, width - gutter].flatMap(left => Array.from({ length: perSide }, () => {
+function createParticles(width, height, left = 0, maxCount = 110) {
+    const count = Math.min(maxCount, Math.round(width * height / 4200));
+    return Array.from({ length: count }, () => {
         const depth = Math.random() ** 2;
         return {
-            x: left + Math.random() * gutter,
+            x: left + Math.random() * width,
             y: Math.random() * (height + 2 * PARTICLE_EDGE_PADDING),
             radius: .55 + 1.95 * depth,
             speed: 5 + 19 * depth + 7 * Math.random(),
@@ -32,7 +37,7 @@ function createParticles(gutter, width, height) {
             opacity: .2 + .34 * depth + .2 * Math.random(),
             color: Math.floor(Math.random() * PALETTE.length),
         };
-    }));
+    });
 }
 
 function drawParticles(context, particles, palette, width, height, elapsed) {
@@ -329,9 +334,15 @@ export function initPageAtmosphere() {
     if (!context || !skyContext) return;
 
     const texture = document.createElement('canvas');
+    const accountCanvas = document.getElementById('account-particles');
+    const accountContext = accountCanvas?.getContext('2d');
     const motion = matchMedia('(prefers-reduced-motion: no-preference) and (forced-colors: none)');
     let background = 'particles';
     let particles = [];
+    let accountParticles = [];
+    let accountWidth = 0;
+    let accountHeight = 0;
+    let accountPalette;
     let simpleStars = [];
     let constellations = [];
     let constellationColors;
@@ -405,10 +416,17 @@ export function initPageAtmosphere() {
         drawConstellations(context, constellations, constellationColors, elapsed, motion.matches);
     }
 
+    function paintAccountParticles() {
+        if (accountParticles.length) {
+            drawParticles(accountContext, accountParticles, accountPalette, accountWidth, accountHeight, elapsed);
+        }
+    }
+
     function paintFrame() {
         if (background === 'teyvat') paintStars();
         else if (background === 'constellations') paintConstellationSky();
         else drawParticles(context, particles, palette, width, height, elapsed);
+        paintAccountParticles();
     }
 
     function animate(now) {
@@ -433,7 +451,7 @@ export function initPageAtmosphere() {
         if (frame !== null) cancelAnimationFrame(frame);
         frame = null;
         lastFrame = null;
-        if (motion.matches && !document.hidden && (twinkling.length || particles.length || simpleStars.length || constellations.length)) {
+        if (motion.matches && !document.hidden && (twinkling.length || particles.length || simpleStars.length || constellations.length || accountParticles.length)) {
             frame = requestAnimationFrame(animate);
         }
         if (!motion.matches) paintFrame();
@@ -443,10 +461,12 @@ export function initPageAtmosphere() {
         const style = getComputedStyle(canvas);
         const readColor = property => style.getPropertyValue(property).trim();
         palette = PALETTE.map(readColor);
+        accountPalette = palette.slice();
         if (background === 'particles') {
             paintFrame();
             return;
         }
+        paintAccountParticles();
         if (background === 'constellations') {
             const whiteConstellations = ['light', 'pastel'].includes(document.body.dataset.theme);
             constellationColors = whiteConstellations
@@ -481,7 +501,9 @@ export function initPageAtmosphere() {
     }
 
     function rebuildScene() {
-        particles = background === 'particles' ? createParticles(gutter, width, height) : [];
+        particles = background === 'particles'
+            ? createParticles(gutter, height).concat(createParticles(gutter, height, width - gutter))
+            : [];
         const stars = background === 'teyvat' ? createStars(gutter, width, height) : [];
         simpleStars = background === 'constellations' ? createSimpleStars(gutter, width, height) : [];
         constellations = background === 'constellations' ? createConstellations(gutter, width, height, elapsed) : [];
@@ -513,6 +535,21 @@ export function initPageAtmosphere() {
         rebuildScene();
     }
 
+    function resizeAccountParticles() {
+        const nextWidth = accountCanvas.clientWidth;
+        const nextHeight = accountCanvas.clientHeight;
+        if (nextWidth === accountWidth && nextHeight === accountHeight) return;
+        accountWidth = nextWidth;
+        accountHeight = nextHeight;
+        accountParticles = createParticles(accountWidth, accountHeight, 0, 64);
+        const scale = Math.min(devicePixelRatio || 1, 1.5);
+        accountCanvas.width = accountParticles.length ? Math.round(accountWidth * scale) : 1;
+        accountCanvas.height = accountParticles.length ? Math.round(accountHeight * scale) : 1;
+        accountContext.setTransform(scale, 0, 0, scale, 0, 0);
+        paintAccountParticles();
+        syncMotion();
+    }
+
     function loadClouds() {
         if (cloudRequested) return;
         cloudRequested = true;
@@ -535,17 +572,19 @@ export function initPageAtmosphere() {
         resize(true);
     }
 
-    let savedBackground;
-    try {
-        savedBackground = localStorage.getItem(BACKGROUND_STORAGE_KEY);
-    } catch {
-        // The selector still works when the browser blocks storage.
+    function syncBackground() {
+        selector.value = accountPreference('background', getGuestBackground(), 'particles') ?? 'particles';
+        if (!selector.value) selector.value = 'particles';
+        applyBackground();
     }
-    selector.value = savedBackground ?? 'particles';
-    if (!selector.value) selector.value = 'particles';
-    applyBackground();
+    syncBackground();
+    onAccountEvent('scope', syncBackground);
     selector.addEventListener('change', () => {
         applyBackground();
+        if (accountScope()) {
+            void updatePreference('background', selector.value);
+            return;
+        }
         try {
             localStorage.setItem(BACKGROUND_STORAGE_KEY, selector.value);
         } catch {
@@ -553,6 +592,7 @@ export function initPageAtmosphere() {
         }
     });
     new ResizeObserver(() => resize()).observe(canvas);
+    if (accountContext) new ResizeObserver(resizeAccountParticles).observe(accountCanvas);
     new MutationObserver(updatePalette).observe(document.body, { attributeFilter: ['data-theme'] });
     motion.addEventListener('change', syncMotion);
     document.addEventListener('visibilitychange', syncMotion);

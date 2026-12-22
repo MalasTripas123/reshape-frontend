@@ -31,6 +31,7 @@ import { refreshPlanner, getPlannerRollGoals } from './attribute-planner.js';
 import { applyRollGoals } from '../domain/roll-goals.js';
 import { syncCharacterGridSelection } from './character-grid.js';
 import { localCharacterBanner } from '../domain/character-banner.js';
+import { showPlanSharing } from './plan-sharing.js';
 
 function escapeHtml(value) {
     return String(value)
@@ -185,6 +186,7 @@ export function showCharacter(id, shouldScroll = true) {
 
     refreshPlanner();
     applyRVValues();
+    showPlanSharing();
 
     const elementIcon = document.getElementById('element-icon');
     if (char.assets.elementIcon) {

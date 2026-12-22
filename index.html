@@ -6,7 +6,20 @@
     <title>Reshape</title>
     <meta name="description" content="Optimiza los artefactos de tus personajes de Genshin Impact y planifica tus metas de atributos con Reshape.">
     <link rel="icon" type="image/png" sizes="256x256" href="./assets/dust_of_enlightenment_icon.png">
-    <link rel="stylesheet" href="style.css?v=reshape-search-header">
+    <link rel="stylesheet" href="style.css?v=remember-me">
+    <!-- Update the form and its shared translations together, including imports from cached modules. -->
+    <script type="importmap">
+        {
+            "imports": {
+                "./script/ui/account.js": "./script/ui/account.js?v=remember-me",
+                "./script/ui/account-copy.js": "./script/ui/account-copy.js?v=remember-me",
+                "./script/api/account-client.js": "./script/api/account-client.js?v=remember-me",
+                "./script/ui/language.js": "./script/ui/language.js?v=account-form-3",
+                "./script/ui/character.js": "./script/ui/character.js?v=character-stats-frame",
+                "./script/ui/maximizer.js": "./script/ui/maximizer.js?v=panel-frame-grid"
+            }
+        }
+    </script>
 </head>
 <body data-theme="dark">
     <script>
@@ -36,42 +49,67 @@
     
     
     <button type="button" class="fav-menu-btn settings-trigger" popovertarget="settings-panel"
-        aria-label="Ajustes" title="Ajustes" data-i18n-aria-label="controls.settings" data-i18n-title="controls.settings">
-        <span aria-hidden="true">⚙&#xFE0E;</span>
+        aria-label="Menú" title="Menú" data-i18n-aria-label="controls.menu" data-i18n-title="controls.menu">
+        <span aria-hidden="true">☰</span>
     </button>
     <div class="settings-panel" id="settings-panel" popover>
-        <button type="button" id="language-toggle-btn" class="fav-menu-btn">Idioma: ES</button>
-        <details id="theme-picker">
+        <button type="button" class="fav-menu-btn" id="reshape-account-trigger" aria-haspopup="dialog" aria-controls="reshape-account">Iniciar sesión</button>
+        <details id="settings-options">
             <summary class="fav-menu-btn">
-                <span id="theme-selector-label">Tema: Oscuro</span>
-                <span class="theme-picker-caret" aria-hidden="true">▾</span>
+                <span aria-hidden="true">⚙&#xFE0E;</span>
+                <span data-i18n="controls.settings">Ajustes</span>
+                <span class="settings-disclosure-caret" aria-hidden="true">▾</span>
             </summary>
-            <div class="theme-options">
-                <button type="button" class="theme-opt" data-theme="dark" data-i18n="themes.dark">Oscuro</button>
-                <button type="button" class="theme-opt" data-theme="light" data-i18n="themes.light">Claro</button>
-                <button type="button" class="theme-opt" data-theme="pastel" data-i18n="themes.pastel">Pastel</button>
-                <button type="button" class="theme-opt" data-theme="pyro" data-i18n="themes.pyro">Pyro</button>
-                <button type="button" class="theme-opt" data-theme="hydro" data-i18n="themes.hydro">Hydro</button>
-                <button type="button" class="theme-opt" data-theme="electro" data-i18n="themes.electro">Electro</button>
-                <button type="button" class="theme-opt" data-theme="dendro" data-i18n="themes.dendro">Dendro</button>
-                <button type="button" class="theme-opt" data-theme="cryo" data-i18n="themes.cryo">Cryo</button>
-                <button type="button" class="theme-opt" data-theme="anemo" data-i18n="themes.anemo">Anemo</button>
-                <button type="button" class="theme-opt" data-theme="geo" data-i18n="themes.geo">Geo</button>
+            <div class="settings-controls">
+                <button type="button" id="language-toggle-btn" class="fav-menu-btn">Idioma: ES</button>
+                <details id="theme-picker">
+                    <summary class="fav-menu-btn">
+                        <span id="theme-selector-label">Tema: Oscuro</span>
+                        <span class="settings-disclosure-caret" aria-hidden="true">▾</span>
+                    </summary>
+                    <div class="theme-options">
+                        <button type="button" class="theme-opt" data-theme="dark" data-i18n="themes.dark">Oscuro</button>
+                        <button type="button" class="theme-opt" data-theme="light" data-i18n="themes.light">Claro</button>
+                        <button type="button" class="theme-opt" data-theme="pastel" data-i18n="themes.pastel">Pastel</button>
+                        <button type="button" class="theme-opt" data-theme="pyro" data-i18n="themes.pyro">Pyro</button>
+                        <button type="button" class="theme-opt" data-theme="hydro" data-i18n="themes.hydro">Hydro</button>
+                        <button type="button" class="theme-opt" data-theme="electro" data-i18n="themes.electro">Electro</button>
+                        <button type="button" class="theme-opt" data-theme="dendro" data-i18n="themes.dendro">Dendro</button>
+                        <button type="button" class="theme-opt" data-theme="cryo" data-i18n="themes.cryo">Cryo</button>
+                        <button type="button" class="theme-opt" data-theme="anemo" data-i18n="themes.anemo">Anemo</button>
+                        <button type="button" class="theme-opt" data-theme="geo" data-i18n="themes.geo">Geo</button>
+                    </div>
+                </details>
+                <button type="button" id="auto-element-theme" class="auto-theme-toggle" aria-pressed="true">
+                    <span class="auto-theme-track" aria-hidden="true"></span>
+                    <span data-i18n="controls.autoTheme">Tema según elemento</span>
+                </button>
+                <label class="settings-background">
+                    <span data-i18n="controls.background">Fondo</span>
+                    <select id="background-selector">
+                        <option value="particles" data-i18n="backgrounds.particles" selected>Partículas</option>
+                        <option value="teyvat" data-i18n="backgrounds.teyvat">Cielo de Teyvat</option>
+                        <option value="constellations" data-i18n="backgrounds.constellations">Constelaciones</option>
+                    </select>
+                </label>
             </div>
         </details>
-        <button type="button" id="auto-element-theme" class="auto-theme-toggle" aria-pressed="true">
-            <span class="auto-theme-track" aria-hidden="true"></span>
-            <span data-i18n="controls.autoTheme">Tema según elemento</span>
-        </button>
-        <label class="settings-background">
-            <span data-i18n="controls.background">Fondo</span>
-            <select id="background-selector">
-                <option value="particles" data-i18n="backgrounds.particles" selected>Partículas</option>
-                <option value="teyvat" data-i18n="backgrounds.teyvat">Cielo de Teyvat</option>
-                <option value="constellations" data-i18n="backgrounds.constellations">Constelaciones</option>
-            </select>
-        </label>
     </div>
+
+    <span id="reshape-account-notice" class="account-notice" role="status" hidden></span>
+    <dialog id="reshape-account" class="account-dialog" aria-labelledby="reshape-account-title">
+        <canvas id="account-particles" class="account-particles" width="1" height="1" aria-hidden="true"></canvas>
+        <header class="account-header">
+            <div>
+                <img class="account-brand" src="./assets/dust_of_enlightenment_icon.png" width="256" height="256" alt="">
+                <h2 id="reshape-account-title">Iniciar sesión</h2>
+                <p id="reshape-account-email" hidden></p>
+            </div>
+            <button type="button" class="account-close" id="reshape-account-close" data-account-action="close" aria-label="Cerrar">×</button>
+        </header>
+        <p id="reshape-account-status" role="status" aria-live="polite"></p>
+        <div id="reshape-account-content"></div>
+    </dialog>
 
     <button type="button" id="mobile-section-nav-toggle" class="fav-menu-btn mobile-section-nav-toggle"
         aria-controls="section-nav" aria-expanded="false" aria-label="Navegación" title="Navegación"

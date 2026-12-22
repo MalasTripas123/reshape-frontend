@@ -1,5 +1,6 @@
 import { currentSelectedChar } from '../state.js';
 import { onLanguageChange, t } from './language.js';
+import { accountPreference, accountScope, onAccountEvent, updatePreference } from '../domain/account-store.js';
 
 const THEME_STORAGE_KEY = 'artifactMinmaxingTheme';
 const THEME_COOKIE_NAME = 'artifactMinmaxingTheme';
@@ -21,7 +22,7 @@ function getThemeText(theme) {
     return t(`themes.${theme}`);
 }
 
-function getStoredTheme() {
+export function getStoredTheme() {
     const storedTheme = getPersistentStorageTheme() || getSessionStorageTheme();
     if (storedTheme) return storedTheme;
 
@@ -155,23 +156,33 @@ function applyTheme(theme) {
 }
 
 function loadStoredTheme() {
-    const storedTheme = getStoredTheme();
-    const theme = getThemeOption(storedTheme) ? storedTheme : getAppliedTheme();
+    const storedTheme = accountPreference('theme', getStoredTheme(), 'dark');
+    const theme = getThemeOption(storedTheme) ? storedTheme : 'dark';
 
     applyTheme(theme);
-    if (storedTheme) saveTheme(theme);
 }
 
 // inicia los elementos relacionados a los temas
 export function initThemeEvents() {
     loadStoredTheme();
-    if (['dark', 'light', 'pastel'].includes(getAppliedTheme())) savePreference('NeutralTheme', getAppliedTheme());
+    if (!accountScope() && !readGuestThemePreference('NeutralTheme') && ['dark', 'light', 'pastel'].includes(getStoredTheme())) {
+        savePreference('NeutralTheme', getAppliedTheme());
+    }
     const toggle = document.getElementById('auto-element-theme');
-    toggle.setAttribute('aria-pressed', String(readPreference('AutoTheme') !== 'false'));
+    function syncAutoTheme() {
+        toggle.setAttribute('aria-pressed', String(accountPreference('autoTheme', readGuestThemePreference('AutoTheme') !== 'false', true)));
+    }
+    syncAutoTheme();
+    onAccountEvent('scope', () => {
+        loadStoredTheme();
+        syncAutoTheme();
+        syncCharacterTheme();
+    });
     toggle.addEventListener('click', () => {
         const enabled = toggle.getAttribute('aria-pressed') !== 'true';
         toggle.setAttribute('aria-pressed', String(enabled));
-        savePreference('AutoTheme', String(enabled));
+        if (accountScope()) void updatePreference('autoTheme', enabled);
+        else savePreference('AutoTheme', String(enabled));
         syncCharacterTheme();
     });
     syncCharacterTheme();
@@ -191,7 +202,10 @@ export function initThemeEvents() {
     });
 
     document.getElementById('settings-panel').addEventListener('toggle', (event) => {
-        if (event.newState === 'closed') themePicker.open = false;
+        if (event.newState === 'closed') {
+            document.getElementById('settings-options').open = false;
+            themePicker.open = false;
+        }
     });
 }
 
@@ -201,11 +215,17 @@ export function setTheme(theme) {
     if (!option) return;
 
     applyTheme(theme);
-    saveTheme(theme);
-    if (['dark', 'light', 'pastel'].includes(theme)) savePreference('NeutralTheme', theme);
+    const neutral = ['dark', 'light', 'pastel'].includes(theme);
+    if (accountScope()) {
+        void updatePreference('theme', theme);
+        if (neutral) void updatePreference('neutralTheme', theme);
+    } else {
+        saveTheme(theme);
+        if (neutral) savePreference('NeutralTheme', theme);
+    }
 }
 
-function readPreference(suffix) {
+export function readGuestThemePreference(suffix) {
     const key = 'artifactMinmaxing' + suffix;
     try { const value = localStorage.getItem(key); if (value !== null) return value; } catch {}
     try { return sessionStorage.getItem(key); } catch { return null; }
@@ -219,10 +239,9 @@ export function syncCharacterTheme() {
     if (document.getElementById('auto-element-theme')?.getAttribute('aria-pressed') !== 'true') return;
     const element = String(currentSelectedChar?.element ?? '').toLowerCase();
     const aliases = { fire: 'pyro', water: 'hydro', electric: 'electro', grass: 'dendro', ice: 'cryo', wind: 'anemo', rock: 'geo' };
-    const neutral = readPreference('NeutralTheme');
+    const neutral = accountPreference('neutralTheme', readGuestThemePreference('NeutralTheme'), 'dark');
     const theme = currentSelectedChar && getThemeOption(aliases[element] || element)
         ? aliases[element] || element
         : ['dark', 'light', 'pastel'].includes(neutral) ? neutral : 'dark';
     applyTheme(theme);
-    saveTheme(theme);
 }

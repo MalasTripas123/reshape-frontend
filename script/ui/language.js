@@ -1,3 +1,5 @@
+import { accountPreference, accountScope, onAccountEvent, updatePreference } from '../domain/account-store.js';
+
 const LANGUAGE_STORAGE_KEY = 'artifactMinmaxingLanguage';
 const LANGUAGE_EVENT = 'reshape-language-change';
 const DEFAULT_LANGUAGE = 'es';
@@ -9,6 +11,7 @@ const translations = {
             tagline: 'Revisa tus artefactos y descubre cuánto puedes mejorar tu build.',
         },
         controls: {
+            menu: 'Menú',
             settings: 'Ajustes',
             theme: 'Tema',
             background: 'Fondo',
@@ -226,6 +229,7 @@ const translations = {
             tagline: 'Review your artifacts and see how much you can improve your build.',
         },
         controls: {
+            menu: 'Menu',
             settings: 'Settings',
             theme: 'Theme',
             background: 'Background',
@@ -446,6 +450,7 @@ export function initLanguageEvents() {
     if (typeof document === 'undefined') return;
 
     applyLanguageToDocument();
+    onAccountEvent('scope', () => setLanguage(accountPreference('language', getInitialLanguage(), browserLanguage()), false));
 
     document.getElementById('language-toggle-btn')?.addEventListener('click', (event) => {
         event.stopPropagation();
@@ -457,12 +462,15 @@ export function getCurrentLanguage() {
     return currentLanguage;
 }
 
-export function setLanguage(language) {
+export function setLanguage(language, persist = true) {
     const normalizedLanguage = normalizeLanguage(language);
     if (!normalizedLanguage || normalizedLanguage === currentLanguage) return;
 
     currentLanguage = normalizedLanguage;
-    saveLanguage(currentLanguage);
+    if (persist) {
+        if (accountScope()) void updatePreference('language', currentLanguage);
+        else saveLanguage(currentLanguage);
+    }
     applyLanguageToDocument();
     if (typeof document !== 'undefined') {
         document.dispatchEvent(new CustomEvent(LANGUAGE_EVENT, {
@@ -519,9 +527,11 @@ function applyLanguageToDocument() {
 }
 
 function getInitialLanguage() {
-    return normalizeLanguage(getStoredLanguage())
-        || normalizeLanguage(typeof navigator === 'undefined' ? '' : navigator.language)
-        || DEFAULT_LANGUAGE;
+    return normalizeLanguage(getStoredLanguage()) || browserLanguage();
+}
+
+function browserLanguage() {
+    return normalizeLanguage(typeof navigator === 'undefined' ? '' : navigator.language) || DEFAULT_LANGUAGE;
 }
 
 function normalizeLanguage(language) {
@@ -529,12 +539,12 @@ function normalizeLanguage(language) {
     return SUPPORTED_LANGUAGES.includes(code) ? code : null;
 }
 
-function getStoredLanguage() {
+export function getStoredLanguage() {
     try {
         if (typeof window === 'undefined') return null;
-        return window.localStorage?.getItem(LANGUAGE_STORAGE_KEY) ?? null;
+        return window.localStorage?.getItem(LANGUAGE_STORAGE_KEY) ?? window.sessionStorage?.getItem(LANGUAGE_STORAGE_KEY) ?? null;
     } catch (error) {
-        return null;
+        try { return window.sessionStorage?.getItem(LANGUAGE_STORAGE_KEY) ?? null; } catch { return null; }
     }
 }
 

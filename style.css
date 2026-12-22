@@ -1327,6 +1327,287 @@
         }
 
         .settings-panel:popover-open { display: grid; gap: 6px; }
+        .account-dialog {
+            position: fixed;
+            inset: 0;
+            margin: auto;
+            width: min(31rem, calc(100% - 24px));
+            max-height: calc(100dvh - 24px);
+            padding: clamp(16px, 4vw, 28px);
+            overflow: auto;
+            overscroll-behavior: contain;
+            background: var(--pillar-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            box-shadow: 0 24px 80px rgb(0 0 0 / 38%);
+        }
+        .account-dialog::backdrop {
+            background: rgb(10 8 18 / 58%);
+            backdrop-filter: blur(4px);
+        }
+        .account-dialog--auth {
+            width: min(26rem, calc(100% - 24px));
+            padding: clamp(18px, 5vw, 30px);
+            background: linear-gradient(
+                color-mix(in srgb, var(--pillar-bg) 80%, var(--sky-start)),
+                color-mix(in srgb, var(--pillar-bg) 90%, var(--sky-start)) 55%,
+                color-mix(in srgb, var(--pillar-bg) 73%, var(--sky-end))
+            );
+            border-color: color-mix(in srgb, var(--accent-lavender) 24%, var(--border-color));
+        }
+        .account-particles {
+            display: none;
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.62;
+        }
+        @media (forced-colors: none) {
+            .account-dialog--auth[open] > .account-particles { display: block; }
+        }
+        .account-header {
+            position: relative;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .account-header h2 {
+            font-family: 'Reshape Title', 'Segoe UI', system-ui, sans-serif;
+            font-size: clamp(1.4rem, 4vw, 1.8rem);
+            font-weight: 400;
+            line-height: 1.2;
+        }
+        .account-brand { display: none; }
+        .account-dialog--auth .account-header {
+            justify-content: center;
+            padding-inline: 36px;
+            text-align: center;
+        }
+        .account-dialog--auth .account-brand {
+            display: block;
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 9px;
+            object-fit: contain;
+        }
+        .account-close {
+            flex: 0 0 auto;
+            display: grid;
+            place-items: center;
+            width: 36px;
+            height: 36px;
+            border: 1px solid transparent;
+            border-radius: 9px;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            line-height: 1;
+            cursor: pointer;
+        }
+        .account-dialog--auth .account-close { position: absolute; inset: 0 0 auto auto; }
+        .account-close:hover {
+            background: color-mix(in srgb, var(--accent-lavender) 12%, transparent);
+            color: var(--text-main);
+        }
+        .account-dialog :is(button, input):focus-visible {
+            outline: 2px solid var(--accent-lavender);
+            outline-offset: 2px;
+        }
+        .account-header h2, .account-section h3, .account-form h3 { margin: 0; }
+        .account-dialog p { margin: 6px 0; overflow-wrap: anywhere; }
+        #reshape-account-email, .account-profiles small { color: var(--text-muted); }
+        #reshape-account-status:not(:empty) {
+            margin: 14px 0 0;
+            padding: 9px 12px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 9px;
+            font-size: 0.85rem;
+        }
+        #reshape-account-status:empty { display: none; }
+        #reshape-account-content { display: grid; gap: 14px; margin-top: 16px; }
+        .account-dialog--auth #reshape-account-content { margin-top: 22px; }
+        .account-form, .account-section { display: grid; gap: 10px; }
+        .account-section + .account-section, .account-guest-actions { padding-top: 14px; border-top: 1px solid var(--border-color); }
+        .account-form label:has(input:not([type="checkbox"])) { display: grid; gap: 4px; }
+        .account-form input:not([type="checkbox"]) {
+            width: 100%;
+            min-width: 0;
+            box-sizing: border-box;
+            padding: 8px 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-main);
+            background: var(--pillar-bg);
+            font: inherit;
+        }
+        .account-dialog .view-toggle-btn { min-height: 34px; }
+        .account-dialog--auth .account-form { gap: 13px; }
+        .account-dialog--auth .account-form label {
+            gap: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .account-dialog--auth .account-form input:not([type="checkbox"]) {
+            --account-input-bg: color-mix(in srgb, var(--card-bg) 64%, var(--pillar-bg));
+            min-height: 44px;
+            padding: 9px 12px;
+            border-radius: 9px;
+            border-color: color-mix(in srgb, var(--border-color) 76%, var(--text-muted));
+            background: var(--account-input-bg);
+            font-size: 1rem;
+            font-weight: 400;
+        }
+        @media (forced-colors: none) {
+            .account-dialog--auth .account-form input:is(:autofill, :-webkit-autofill) {
+                /* Browsers can enforce their own autofill background and text colors. */
+                box-shadow: inset 0 0 0 100px var(--account-input-bg);
+                -webkit-text-fill-color: var(--text-main);
+                caret-color: var(--text-main);
+                filter: none;
+            }
+        }
+        .account-password-field { display: grid; gap: 10px; min-width: 0; }
+        .account-form .account-remember {
+            display: flex;
+            align-items: center;
+            justify-self: start;
+            min-height: 24px;
+            cursor: pointer;
+        }
+        .account-remember input {
+            width: 16px;
+            height: 16px;
+            margin: 0 2px 0 0;
+            accent-color: var(--primary-purple);
+            cursor: inherit;
+        }
+        .account-password-control {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            align-items: center;
+        }
+        .account-dialog--auth .account-form .account-password-control input {
+            grid-area: 1 / 1;
+            padding-inline-end: 50px;
+        }
+        .account-password-control input::-ms-reveal { display: none; }
+        .account-password-toggle {
+            grid-area: 1 / 1;
+            justify-self: end;
+            appearance: none;
+            width: 44px;
+            height: 44px;
+            display: grid;
+            place-items: center;
+            border: 0;
+            border-radius: 9px;
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+        .account-password-toggle svg { pointer-events: none; }
+        .account-password-toggle:is(:hover, :focus-visible), .account-password-control input[type="text"] + button {
+            color: var(--accent-lavender);
+        }
+        .account-password-toggle:hover { background: color-mix(in srgb, var(--accent-lavender) 9%, transparent); }
+        .account-password-control input[type="password"] + button .account-eye-slash { display: none; }
+        #password-mismatch:empty { display: none; }
+        #password-mismatch { color: color-mix(in srgb, var(--danger-red) 54%, var(--text-main)); }
+        .account-dialog .account-primary {
+            min-height: 44px;
+            border: 1px solid transparent;
+            border-radius: 9px;
+            background: color-mix(in srgb, var(--accent-lavender) 82%, var(--primary-purple));
+            box-shadow: none;
+            color: var(--pillar-bg);
+            font-size: 0.9rem;
+        }
+        .account-dialog .account-primary:hover { transform: none; }
+        .account-dialog .account-primary:hover:not(:disabled) { background: var(--accent-lavender); }
+        .account-google { display: grid; gap: 6px; }
+        .account-google-btn {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            min-height: 44px;
+            padding: 8px 12px;
+            border: 1px solid #747775;
+            border-radius: 9px;
+            background: #fff;
+            color: #1f1f1f;
+            font: 500 14px/20px 'Google Sans', 'Segoe UI', system-ui, sans-serif;
+            cursor: pointer;
+        }
+        .account-google-btn:hover:not(:disabled) { background: #f0f4f9; }
+        .account-google-btn img { flex: none; object-fit: contain; }
+        .account-dialog :is(.account-primary, .account-google-btn):disabled {
+            opacity: 0.78;
+            cursor: default;
+        }
+        .account-google small:empty { display: none; }
+        .account-google small, .account-auth-actions small {
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            line-height: 1.4;
+        }
+        .account-dialog--auth .account-google small { text-align: center; }
+        .account-auth-divider {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+        .account-auth-divider::before, .account-auth-divider::after {
+            content: "";
+            flex: 1;
+            border-top: 1px solid var(--border-color);
+        }
+        .account-auth-actions { display: grid; justify-items: center; gap: 4px; text-align: center; }
+        .account-auth-actions > div { display: flex; flex-wrap: wrap; justify-content: center; }
+        .account-dialog--auth .account-guest-actions { padding-top: 6px; text-align: center; }
+        .account-dialog :is(.account-auth-actions, .account-guest-actions) .view-toggle-btn {
+            background: transparent;
+            border-color: transparent;
+            box-shadow: none;
+            color: var(--accent-lavender);
+            font-size: 0.8rem;
+        }
+        .account-dialog :is(.account-auth-actions, .account-guest-actions) .view-toggle-btn:hover { transform: none; }
+        .account-dialog .account-guest-actions .view-toggle-btn { color: var(--text-muted); }
+        .account-dialog :is(.account-auth-actions, .account-guest-actions) .view-toggle-btn:hover:not(:disabled) {
+            color: var(--text-main);
+            text-decoration: underline;
+        }
+        .account-auth-actions .view-toggle-btn:disabled { color: var(--text-muted); cursor: default; }
+        .account-actions, .planner-account-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+        .planner-account-actions { margin: 10px 0; }
+        .planner-account-actions[hidden], .account-notice[hidden] { display: none; }
+        .account-profiles { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+        .account-profiles li { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+        .account-profiles small { display: block; }
+        .account-challenge, .account-import-plan { display: grid; gap: 6px; padding: 10px; border: 1px solid var(--border-color); border-radius: 8px; }
+        .account-challenge code { overflow-wrap: anywhere; font-size: 1rem; user-select: all; }
+        .account-plan-versions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr)); gap: 10px; margin: 8px 0; }
+        .account-notice {
+            position: fixed;
+            top: calc(var(--settings-top) + var(--settings-button-size) + 6px);
+            right: calc(var(--settings-right) + var(--settings-button-size) + 6px);
+            z-index: 1200;
+            max-width: min(18rem, 65vw);
+            padding: 6px 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-main);
+            background: var(--pillar-bg);
+        }
         .settings-panel :is(.fav-menu-btn, .auto-theme-toggle) {
             width: 100%;
             min-height: 32px;
@@ -1367,9 +1648,11 @@
         }
         .settings-background select:hover { border-color: var(--accent-lavender); }
 
-        #theme-picker summary { justify-content: space-between; list-style: none; }
-        #theme-picker summary::-webkit-details-marker { display: none; }
-        #theme-picker[open] .theme-picker-caret { transform: rotate(180deg); }
+        .settings-controls { display: grid; gap: 6px; padding-top: 6px; }
+        .settings-panel summary { list-style: none; }
+        .settings-panel summary::-webkit-details-marker { display: none; }
+        .settings-disclosure-caret { margin-inline-start: auto; }
+        .settings-panel details[open] > summary .settings-disclosure-caret { transform: rotate(180deg); }
         .theme-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding-top: 6px; }
         .theme-opt {
             padding: 6px;

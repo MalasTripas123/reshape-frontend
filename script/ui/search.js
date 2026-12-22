@@ -18,6 +18,8 @@ import { onLanguageChange, t } from './language.js';
 import { renderPlayerCard, renderPlayerStats, renderLastUpdated } from './player-card.js';
 import { initCharacterGrids, renderCharacterGrids, syncCharacterGridSelection } from './character-grid.js';
 import { initPlayerDirectory, rememberPlayerProfile, resetPlayerDirectory } from './player-directory.js';
+import { activeAccount, accountScope } from '../domain/account-store.js';
+import { clearPlanner } from './attribute-planner.js';
 
 const PROFILE_UID_PARAM = 'uid';
 const PROFILE_CHARACTER_PARAM = 'char';
@@ -51,7 +53,7 @@ function focusPlayerSearch() {
     document.getElementById('player-id').focus({ preventScroll: true });
 }
 
-async function openPlayerProfile({
+export async function openPlayerProfile({
     uid,
     characterReference = '',
     updateUrl = true,
@@ -66,6 +68,8 @@ async function openPlayerProfile({
     }
 
     const revision = ++searchRevision;
+    const account = activeAccount();
+    const scoped = accountScope();
     let profile;
     setSearchBusy(true);
 
@@ -83,7 +87,7 @@ async function openPlayerProfile({
     }
 
     if (revision !== searchRevision) return;
-    const characterId = applyProfile(profile, { characterReference });
+    const characterId = applyProfile(profile, { characterReference, remember: account === activeAccount() && scoped === accountScope() });
     if (updateUrl) {
         setProfileUrl(profile.uid, { characterId });
         window.scrollTo({ top: 0, behavior: 'instant' });
@@ -97,6 +101,9 @@ async function refreshCurrentProfile() {
     if (!uid || isRefreshBusy || refreshCooldownSeconds > 0) return;
 
     const revision = searchRevision;
+    const account = activeAccount();
+    const scoped = accountScope();
+    const remember = () => account === activeAccount() && scoped === accountScope();
     isRefreshBusy = true;
     setSearchError('');
     renderRefreshButton();
@@ -104,11 +111,11 @@ async function refreshCurrentProfile() {
     try {
         showLoading({ title: t('search.loadingRefresh') });
         const profile = await refreshPlayerProfile(uid);
-        if (revision === searchRevision) applyProfile(profile, { keepSelectedCharacter: true });
+        if (revision === searchRevision) applyProfile(profile, { keepSelectedCharacter: true, remember: remember() });
     } catch (error) {
         if (revision !== searchRevision) return;
         if (error.profile) {
-            applyProfile(error.profile, { keepSelectedCharacter: true });
+            applyProfile(error.profile, { keepSelectedCharacter: true, remember: remember() });
         }
 
         if (error.status === 429) {
@@ -126,7 +133,7 @@ async function refreshCurrentProfile() {
     }
 }
 
-function applyProfile(profile, { characterReference = '', keepSelectedCharacter = false } = {}) {
+function applyProfile(profile, { characterReference = '', keepSelectedCharacter = false, remember = true } = {}) {
     const reference = keepSelectedCharacter ? currentSelectedChar?.avatarId : characterReference;
     const characterId = linkedCharacterId(catalog, profile.characters, reference);
     setCurrentPlayerId(profile.uid);
@@ -141,7 +148,7 @@ function applyProfile(profile, { characterReference = '', keepSelectedCharacter 
     document.getElementById('results-area').style.display = 'block';
     renderCharacterGrids(profile.characters);
     displayProfileCharacter(characterId, !keepSelectedCharacter);
-    rememberPlayerProfile(profile.uid, profile.player, !keepSelectedCharacter);
+    if (remember) rememberPlayerProfile(profile.uid, profile.player, !keepSelectedCharacter);
     if (keepSelectedCharacter && reference && !characterId) clearCharacterUrl();
     return characterId;
 }
@@ -151,7 +158,10 @@ function displayProfileCharacter(id, shouldScroll = true) {
         showCharacter(id, shouldScroll);
         return;
     }
-    document.getElementById('character-detail').style.display = 'none';
+    const detail = document.getElementById('character-detail');
+    detail.style.display = 'none';
+    detail.replaceChildren();
+    clearPlanner();
     setCurrentSelectedChar(null);
     syncCharacterGridSelection();
     syncCharacterTheme();
@@ -234,7 +244,10 @@ export function resetSearch({ updateUrl = true } = {}) {
     setSearchBusy(false);
     document.getElementById('header-section').classList.remove('minimized');
     document.getElementById('results-area').style.display = 'none';
-    document.getElementById('character-detail').style.display = 'none';
+    const detail = document.getElementById('character-detail');
+    detail.style.display = 'none';
+    detail.replaceChildren();
+    clearPlanner();
     resetPlayerDirectory();
     setCurrentPlayerId(null);
     setCurrentPlayer({});

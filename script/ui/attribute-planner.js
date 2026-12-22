@@ -4,7 +4,9 @@ import { getCurrentLanguage, t } from './language.js';
 import { escapeHtml } from './html.js';
 import { activeRollGoals, assignRolls, FLAT_STATS, initialPlan, MAIN_VALUES, plannerCharacter, plannerStatTotal, planSetCounts, reconcileRolls, rollBudget, rollLimits, rollValue, simulatePlan, SLOT_OPTIONS } from '../domain/attribute-planner.js';
 import { compareRollGoals } from '../domain/roll-goals.js';
-import { createPlannerPreferences, restorePlan, snapshotPlan } from '../domain/planner-preferences.js';
+import { guestPlannerPreferences, restorePlan, snapshotPlan } from '../domain/planner-preferences.js';
+import { accountPlan, accountScope, planAddress, queuePlan } from '../domain/account-store.js';
+import { protectPreviewControls, publicPlanPreview } from './plan-sharing.js';
 
 const messages = {
     es: {
@@ -48,7 +50,6 @@ const messages = {
 };
 const words = () => messages[getCurrentLanguage()] ?? messages.es;
 const g = catalog.generated;
-const preferences = createPlannerPreferences();
 let plan;
 let hasSimulationEdits = false;
 let equippedArtifacts = [];
@@ -70,16 +71,21 @@ const none = chosen => option('', words().none, chosen);
 export function plannerTitle() { return words().title; }
 
 export function loadPlannerSettings() {
-    return preferences.load(currentPlayerId, currentSelectedChar);
+    const address = planAddress(currentPlayerId, currentSelectedChar);
+    return publicPlanPreview(address) ?? (accountScope()
+        ? accountPlan(address) : guestPlannerPreferences.load(currentPlayerId, currentSelectedChar));
 }
 
 export function savePlannerSettings() {
     const buildSelect = document.getElementById('build-presets');
-    if (!buildSelect) return;
-    preferences.save(currentPlayerId, currentSelectedChar, {
+    const address = planAddress(currentPlayerId, currentSelectedChar);
+    if (!buildSelect || publicPlanPreview(address)) return;
+    const settings = {
         selection: { stats: [...selectedFilterStats], elementalCup: elementalCupEnabled, preset: buildSelect.value },
         simulation: hasSimulationEdits ? snapshotPlan(plan) : null,
-    });
+    };
+    if (accountScope()) queuePlan(address, settings);
+    else guestPlannerPreferences.save(currentPlayerId, currentSelectedChar, settings);
 }
 
 export function initializePlanner(artifacts, savedSimulation) {
@@ -88,6 +94,13 @@ export function initializePlanner(artifacts, savedSimulation) {
     hasSimulationEdits = Boolean(savedSimulation && typeof savedSimulation === 'object');
     if (hasSimulationEdits) restorePlan(plan, savedSimulation, g, currentSelectedChar);
     reconcileRolls(plan, selectedFilterStats);
+}
+
+export function clearPlanner() {
+    plan = undefined;
+    hasSimulationEdits = false;
+    equippedArtifacts = [];
+    selectedFilterStats.clear();
 }
 
 export function getPlannerRollGoals() { return activeRollGoals(plan, selectedFilterStats); }
@@ -220,6 +233,7 @@ export function refreshPlanner(rebuildSliders = true) {
         document.getElementById('planner-stats').innerHTML = `<p class="planner-help" role="status">${words().error}</p>`;
         document.getElementById('planner-effects').textContent = '';
     }
+    protectPreviewControls();
     document.dispatchEvent(new CustomEvent(PLANNER_CHANGE_EVENT));
 }
 

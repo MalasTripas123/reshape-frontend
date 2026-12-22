@@ -30,8 +30,47 @@ export function createPlannerPreferences(getStorage = () => globalThis.localStor
                 fallback.set(key, settings);
             }
         },
+        list() {
+            const entries = new Map();
+            try {
+                const storage = getStorage();
+                for (let index = 0; index < storage.length; index++) {
+                    const key = storage.key(index);
+                    if (key?.startsWith(storagePrefix)) entries.set(key, storage.getItem(key));
+                }
+            } catch {
+                // Plans saved for this page are still available.
+            }
+            for (const [key, value] of fallback) entries.set(key, JSON.stringify(value));
+            return [...entries].flatMap(([key, value]) => {
+                try {
+                    const [uid, avatar, variant] = JSON.parse(key.slice(storagePrefix.length));
+                    const plan = JSON.parse(value);
+                    if (/^[1-9]\d{8,14}$/.test(uid) && /^\d{1,12}$/.test(avatar) && /^(?:\d{1,12})?$/.test(variant) && plan && typeof plan === 'object') {
+                        return [{ uid, key: `${avatar}_${variant || 'base'}`, value: plan }];
+                    }
+                } catch {
+                    // Ignore old or damaged entries.
+                }
+                return [];
+            });
+        },
+        clear() {
+            fallback.clear();
+            try {
+                const storage = getStorage();
+                for (let index = storage.length - 1; index >= 0; index--) {
+                    const key = storage.key(index);
+                    if (key?.startsWith(storagePrefix)) storage.removeItem(key);
+                }
+            } catch {
+                // The browser may be blocking storage.
+            }
+        },
     };
 }
+
+export const guestPlannerPreferences = createPlannerPreferences();
 
 export function snapshotPlan({ weaponId, weaponLevel, weaponAscension, refinement, setMode, set1, set2, mains, quality, rolls, goals }) {
     return { weaponId, weaponLevel, weaponAscension, refinement, setMode, set1, set2, mains: { ...mains }, quality, rolls: { ...rolls }, goals: { ...goals } };
