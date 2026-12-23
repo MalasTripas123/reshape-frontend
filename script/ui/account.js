@@ -451,7 +451,9 @@ async function submitForm(form) {
 async function continueWithGoogle(link) {
     if (!firebase) return;
     const { auth, sdk } = firebase;
-    const { user } = await sdk.signInWithPopup(auth, new sdk.GoogleAuthProvider());
+    const provider = new sdk.GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
+    const { user } = await sdk.signInWithPopup(auth, provider);
     try {
         const token = await user.getIdToken();
         if (link) {
