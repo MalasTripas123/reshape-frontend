@@ -10,6 +10,7 @@ import { reportPlanSaveError } from './plan-sharing.js';
 const version = '13.4.0';
 const tokenKey = 'reshape:auth:token';
 const rememberedKey = 'reshape:auth:remembered';
+const googleRedirectKey = 'reshape:auth:google-redirect';
 const byId = id => document.getElementById(id);
 const label = key => escapeHtml(accountText(key));
 let firebase;
@@ -18,6 +19,7 @@ let configLoading = false;
 let configError;
 let googleLoading = false;
 let googleError;
+let googleNavigating = false;
 let authUser;
 let authRevision = 0;
 let operation = 0;
@@ -63,6 +65,16 @@ function saveToken(value) {
     }
 }
 
+function takeGoogleRedirect() {
+    try {
+        const pending = sessionStorage.getItem(googleRedirectKey);
+        if (!pending) return null;
+        sessionStorage.removeItem(googleRedirectKey);
+        const { owner } = JSON.parse(pending);
+        return owner === null || (typeof owner === 'string' && owner) ? { owner } : null;
+    } catch { return null; }
+}
+
 export function initAccountEvents(selectProfile) {
     openProfile = selectProfile;
     const dialog = byId('reshape-account');
@@ -104,14 +116,23 @@ export function initAccountEvents(selectProfile) {
     });
     render();
     const existingToken = readToken();
+    const googleRedirect = takeGoogleRedirect();
     window.addEventListener('storage', event => {
         if (event.key !== rememberedKey && event.key !== null) return;
         const token = authUser?.token ?? existingToken;
         if (token?.startsWith('rm_') && readToken() !== token) void updateSession(null);
     });
+    let restoration;
     if (existingToken) {
         restoreAccountScope();
-        void restoreSession(existingToken);
+        restoration = restoreSession(existingToken);
+    }
+    window.addEventListener('pageshow', event => {
+        if (event.persisted && googleNavigating) location.reload();
+    });
+    if (googleRedirect) {
+        dialog.showModal();
+        void resumeGoogleRedirect(googleRedirect.owner, restoration);
     }
     function openEmailAction() {
         const link = readEmailLink();
@@ -150,7 +171,7 @@ async function prepareConfiguration() {
         configLoading = false;
         render();
     }
-    if (configuration?.firebase) void prepareGoogle();
+    if (configuration?.firebase) await prepareGoogle();
 }
 
 async function prepareGoogle() {
@@ -451,18 +472,64 @@ async function submitForm(form) {
 async function continueWithGoogle(link) {
     if (!firebase) return;
     const { auth, sdk } = firebase;
+    const owner = link ? authUser.uid : null;
     const provider = new sdk.GoogleAuthProvider();
     provider.setCustomParameters({ prompt: 'select_account' });
-    const { user } = await sdk.signInWithPopup(auth, provider);
+    let result;
+    try {
+        result = await sdk.signInWithPopup(auth, provider);
+    } catch (error) {
+        if (error.code !== 'auth/popup-blocked') throw error;
+        if ((authUser?.uid ?? null) !== owner) throw new Error('sign-in-required');
+        // Redirecting reloads the app. Keep track of the Reshape account being linked.
+        try {
+            sessionStorage.setItem(googleRedirectKey, JSON.stringify({ owner }));
+        } catch {
+            throw new Error('auth-google-redirect-unavailable');
+        }
+        googleNavigating = true;
+        status = accountText('googleRedirecting');
+        render();
+        try {
+            return await sdk.signInWithRedirect(auth, provider);
+        } catch (redirectError) {
+            googleNavigating = false;
+            takeGoogleRedirect();
+            throw redirectError;
+        }
+    }
+    await completeGoogleSignIn(result.user, owner);
+}
+
+async function resumeGoogleRedirect(owner, restoration) {
+    return run(async () => {
+        try {
+            await Promise.all([prepareConfiguration(), restoration]);
+            if (!firebase) throw googleError ?? configError ?? new Error('auth-google-not-configured');
+            const result = await firebase.sdk.getRedirectResult(firebase.auth);
+            if (!result) throw new Error('auth-google-redirect-cancelled');
+            await completeGoogleSignIn(result.user, owner);
+        } catch (error) {
+            status = accountErrorText(error);
+        }
+    });
+}
+
+async function completeGoogleSignIn(user, owner) {
+    const { auth, sdk } = firebase;
+    const previousUser = authUser;
     try {
         const token = await user.getIdToken();
-        if (link) {
+        if (authUser !== previousUser || (previousUser?.uid ?? null) !== owner) throw new Error('sign-in-required');
+        if (owner) {
             const { user: account } = await signedRequest('/account/auth/google', { method: 'PUT', body: { token } });
-            authUser = { ...account, token: authUser.token };
-            status = accountText('linkedProvider');
+            if (authUser === previousUser) {
+                authUser = { ...account, token: previousUser.token };
+                status = accountText('linkedProvider');
+            }
         } else {
             const session = await accountRequest('/account/auth/google', { method: 'POST', body: { token } });
-            await updateSession({ ...session.user, token: session.token });
+            if (authUser === previousUser) await updateSession({ ...session.user, token: session.token });
         }
     } finally {
         await sdk.signOut(auth).catch(() => {});
