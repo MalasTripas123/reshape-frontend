@@ -6,18 +6,25 @@
     <title>Reshape</title>
     <meta name="description" content="Optimiza los artefactos de tus personajes de Genshin Impact y planifica tus metas de atributos con Reshape.">
     <link rel="icon" type="image/png" sizes="256x256" href="./assets/dust_of_enlightenment_icon.png">
-    <link rel="stylesheet" href="style.css?v=feather-dividers">
+    <link rel="stylesheet" href="style.css?v=remove-extra-labels">
     <!-- Update the form and its shared translations together, including imports from cached modules. -->
     <script type="importmap">
         {
             "imports": {
-                "./script/ui/account.js": "./script/ui/account.js?v=google-popup-fallback",
-                "./script/ui/account-copy.js": "./script/ui/account-copy.js?v=google-popup-fallback",
+                "./script/ui/account.js": "./script/ui/account.js?v=profile-link",
+                "./script/ui/account-copy.js": "./script/ui/account-copy.js?v=plan-notice",
+                "./script/ui/search.js": "./script/ui/search.js?v=profile-link",
+                "./script/ui/player-directory.js": "./script/ui/player-directory.js?v=profile-link",
+                "./script/ui/plan-sharing.js": "./script/ui/plan-sharing.js?v=plan-notice",
+                "./script/domain/account-store.js": "./script/domain/account-store.js?v=profile-link",
                 "./script/api/account-client.js": "./script/api/account-client.js?v=remember-me",
-                "./script/ui/language.js": "./script/ui/language.js?v=account-form-3",
+                "./script/ui/language.js": "./script/ui/language.js?v=remove-extra-labels",
                 "./script/ui/navigation.js": "./script/ui/navigation.js?v=panel-frames",
                 "./script/ui/character.js": "./script/ui/character.js?v=section-dividers",
-                "./script/ui/maximizer.js": "./script/ui/maximizer.js?v=panel-frame-grid"
+                "./script/ui/maximizer.js": "./script/ui/maximizer.js?v=remove-extra-labels",
+                "./script/ui/attribute-planner.js": "./script/ui/attribute-planner.js?v=remove-extra-labels",
+                "./script/ui/artifact-reshape.js": "./script/ui/artifact-reshape.js?v=remove-extra-labels",
+                "./script/ui/profile-link.js": "./script/ui/profile-link.js?v=remove-extra-labels"
             }
         }
     </script>
@@ -110,6 +117,17 @@
         </header>
         <p id="reshape-account-status" role="status" aria-live="polite"></p>
         <div id="reshape-account-content"></div>
+    </dialog>
+    <dialog id="profile-link-confirm" class="account-dialog" aria-labelledby="profile-link-title" aria-describedby="profile-link-player profile-link-description">
+        <form method="dialog" class="account-form">
+            <h2 id="profile-link-title" data-link-label="linkTitle"></h2>
+            <strong id="profile-link-player"></strong>
+            <p id="profile-link-description" data-link-label="confirmProfile"></p>
+            <div class="account-actions">
+                <button class="view-toggle-btn" data-link-label="cancel" autofocus></button>
+                <button class="view-toggle-btn account-primary" type="button" id="profile-link-start" data-link-label="link"></button>
+            </div>
+        </form>
     </dialog>
 
     <button type="button" id="mobile-section-nav-toggle" class="fav-menu-btn mobile-section-nav-toggle"
@@ -220,7 +238,18 @@
                 <div class="player-meta">
                     <div class="player-pfp-box"><img id="player-portrait" src="./assets/character-placeholder.svg" alt=""></div>
                     <div class="player-text-info">
-                        <span class="player-name" id="display-player-name" data-i18n="player.namePlaceholder">Nombre Jugador</span>
+                        <div class="player-name-row">
+                            <span class="player-name" id="display-player-name" data-i18n="player.namePlaceholder">Nombre Jugador</span>
+                            <button id="profile-link-button" type="button" hidden>
+                                <svg viewBox="0 0 24 24" class="profile-link-icon" aria-hidden="true">
+                                    <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.8 1.8M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.8-1.8"/>
+                                </svg>
+                                <svg viewBox="0 0 24 24" class="profile-manage-icon" aria-hidden="true">
+                                    <path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>
+                                </svg>
+                                <span></span>
+                            </button>
+                        </div>
                         <span class="player-level" id="display-player-lv" data-i18n="player.levelUnknown">Nivel no identificado</span>
                     </div>
                 </div>
@@ -231,6 +260,26 @@
                     <small id="player-last-updated" tabindex="0"></small>
                 </div>
                 <p id="player-signature" class="player-signature" hidden></p>
+                <section id="profile-link-banner" aria-labelledby="profile-link-label" hidden>
+                    <div class="profile-link-details">
+                        <div>
+                            <small id="profile-link-label" data-link-label="linkCode"></small>
+                            <div class="profile-code-row">
+                                <code id="profile-link-code"></code>
+                                <button id="profile-link-copy" type="button">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div><small data-link-label="linkTime"></small><strong id="profile-link-time" role="timer"></strong></div>
+                    </div>
+                    <div class="profile-link-steps">
+                        <p data-link-label="signature"></p>
+                        <p data-link-label="linkWait"></p>
+                    </div>
+                    <button type="button" class="refresh-profile-btn" id="profile-link-verify" data-link-label="verifyUid"></button>
+                </section>
+                <p id="profile-link-status" role="status" hidden></p>
                 <dl id="player-stats" class="player-stats"></dl>
                 <p id="player-stats-note" class="player-stats-note" hidden></p>
             </div>

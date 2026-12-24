@@ -16,7 +16,6 @@ const messages = {
         qualities: ['Mínimo', 'Bajo', 'Promedio', 'Alto', 'Máximo'], points: 'Puntos de Rolls',
         remaining: 'disponibles', perRoll: 'por roll', empty: 'Selecciona atributos en el maximizador para distribuir rolls.',
         mains: 'Atributos principales · 5★ al máximo', reset: 'Restablecer equipamiento y rolls',
-        scope: 'Simulación con la base del personaje, el arma y los artefactos de este panel. Los sliders parten de tus rolls equipados; al moverlos defines las metas de substats.',
         missing: 'Faltan {count} rolls', excess: 'Sobran {count} rolls', comparison: 'Tienes {current} · Meta {target}',
         statColumn: 'Atributo', sliderColumn: 'Distribución', rollsColumn: 'Rolls', equippedColumn: 'Equipados', bonusColumn: 'Bonificación', totalColumn: 'Total personaje',
         note: 'Los rolls disponibles dependen del atributo y de los principales de cada pieza. Los valores usan las cifras visibles del juego; «Promedio» es la media de los cuatro valores. Sin atributo principal, la pieza sigue disponible para distribuir substats.',
@@ -35,7 +34,6 @@ const messages = {
         qualities: ['Minimum', 'Low', 'Average', 'High', 'Maximum'], points: 'Roll Points',
         remaining: 'available', perRoll: 'per roll', empty: 'Select stats in the maximizer to allocate rolls.',
         mains: 'Main stats · Max-level 5★', reset: 'Reset equipment and rolls',
-        scope: 'Simulation using the character’s base, weapon and artifacts in this panel. Sliders start with your equipped rolls; move them to set your substat goals.',
         missing: '{count} rolls missing', excess: '{count} excess rolls', comparison: 'Equipped {current} · Target {target}',
         statColumn: 'Stat', sliderColumn: 'Distribution', rollsColumn: 'Rolls', equippedColumn: 'Equipped', bonusColumn: 'Bonus', totalColumn: 'Character total',
         note: 'Available rolls depend on the stat and each piece’s main stat. Values use the figures displayed in game; Average is the mean of all four tiers. A slot without a main stat still contributes to the substat budget.',
@@ -114,7 +112,6 @@ export function rollGoalLabel(comparison) {
 
 export function renderPlanner() {
     return `<div class="attribute-planner" id="attribute-planner">
-        <p class="planner-help">${words().scope}</p>
         <section aria-labelledby="planner-attributes-title">
             <h4 id="planner-attributes-title">${t('sections.attributes')}</h4>
             <div id="planner-stats" class="stats-list"></div>

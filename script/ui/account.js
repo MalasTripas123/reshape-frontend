@@ -1,6 +1,5 @@
 import { accountRequest, getAccountConfiguration } from '../api/account-client.js';
 import { accountData, activeAccount, flushAccountPlans, onAccountEvent, restoreAccountScope, setAccountUser, setLinkedProfile, signedRequest } from '../domain/account-store.js';
-import { currentPlayerId } from '../state.js';
 import { accountErrorText, accountText } from './account-copy.js';
 import { clearGuestData, prepareImport, renderImport, runImport } from './account-import.js';
 import { escapeHtml } from './html.js';
@@ -27,7 +26,6 @@ let mode = 'signin';
 let emailDraft = '';
 let rememberDraft = false;
 let importData;
-let challenge;
 let emailLink;
 let busy = false;
 let status;
@@ -105,6 +103,7 @@ export function initAccountEvents(selectProfile) {
         if (!authUser) mode = 'signin';
     });
     onAccountEvent('scope', render);
+    onAccountEvent('links', render);
     onAccountEvent('error', error => {
         reportPlanSaveError(error);
         const notice = byId('reshape-account-notice');
@@ -217,7 +216,6 @@ async function updateSession(user, persist = true) {
     const revision = ++authRevision;
     if (authUser?.uid !== user?.uid) {
         importData = undefined;
-        challenge = undefined;
         status = undefined;
         mode = 'signin';
         emailDraft = '';
@@ -345,13 +343,6 @@ function renderSignedIn() {
         <h3 id="account-profiles-title">${label('profiles')}</h3>
         ${profiles.length ? `<ul class="account-profiles">${profiles.map(item => `<li><div><strong>${escapeHtml(item.name || item.uid)}</strong><small>UID ${escapeHtml(item.uid)}</small></div>
             <div class="account-actions">${action('open-profile', 'viewProfile', `data-uid="${escapeHtml(item.uid)}"`)}${action('unlink', 'unlink', `data-uid="${escapeHtml(item.uid)}"`)}</div></li>`).join('')}</ul>` : `<p>${label('emptyProfiles')}</p>`}
-        <form id="account-link-form" class="account-form">
-            <label>${label('uid')}<input name="uid" inputmode="numeric" pattern="[1-9][0-9]{8,14}" value="${escapeHtml(challenge?.uid ?? currentPlayerId ?? '')}" required></label>
-            <button class="view-toggle-btn">${label('link')}</button>
-        </form>
-        ${challenge ? `<div class="account-challenge"><p>${label('signature')}</p><code>${escapeHtml(challenge.code)}</code>
-            <p>${escapeHtml(accountText('challengeExpiry', { time: new Date(challenge.expiresAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) }))}</p>
-            <div class="account-actions">${action('copy', 'copyCode')}${action('verify', 'verifyUid')}</div></div>` : ''}
     </section><section class="account-section"><h3>${label('importTitle')}</h3>
         ${importData ? renderImport(importData) : action('import', 'loadGuest')}
     </section><section class="account-section"><h3>${label('providers')}</h3>
@@ -441,14 +432,6 @@ async function submitForm(form) {
             const result = await accountRequest('/account/auth/confirm', { method: 'POST', body: { ...emailLink, password: data.get('password') } });
             emailLink = undefined;
             await updateSession({ ...result.user, token: result.token });
-        }, { preserveForm: true });
-    }
-    if (form.id === 'account-link-form') {
-        const uid = String(data.get('uid')).trim();
-        return run(async () => {
-            const context = activeAccount();
-            const issued = await signedRequest(`/account/profiles/${encodeURIComponent(uid)}/challenge`, { method: 'POST' }, context);
-            if (activeAccount() === context) challenge = { ...issued, uid };
         }, { preserveForm: true });
     }
     if (form.id === 'account-import-form' && importData) {
@@ -597,19 +580,6 @@ async function clickAction(button) {
         if (accountAction === 'add-password') {
             await signedRequest('/account/auth/add-password', { method: 'POST', body: { language: document.documentElement.lang } });
             status = accountText('passwordLinkSent');
-        }
-        if (accountAction === 'copy' && challenge) {
-            await navigator.clipboard.writeText(challenge.code);
-            status = accountText('copied');
-        }
-        if (accountAction === 'verify' && challenge) {
-            const context = activeAccount();
-            const profile = await signedRequest(`/account/profiles/${challenge.uid}/verify`, { method: 'POST' }, context);
-            if (activeAccount() === context) {
-                setLinkedProfile(profile, false, context);
-                challenge = undefined;
-                status = accountText('linked');
-            }
         }
         if (accountAction === 'unlink') {
             const context = activeAccount();

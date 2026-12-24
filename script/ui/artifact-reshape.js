@@ -95,8 +95,7 @@ function renderEstimate(artifact, estimate) {
             <div><dt>${text('tie')}</dt><dd>${escapeHtml(percent(estimate.rolls.tie))}</dd></div>
             <div><dt>${text('loss')}</dt><dd>${escapeHtml(percent(estimate.rolls.loss))}</dd></div>
             <div><dt>${text('higherRv')}</dt><dd>${escapeHtml(rvChance(estimate.rv))}</dd></div>
-        </dl>
-        ${estimate.rv.min !== estimate.rv.max ? `<p class="reshape-note">${text('rvRange')}</p>` : ''}`;
+        </dl>`;
 }
 
 function renderComparison(selectedEstimate) {
@@ -124,7 +123,6 @@ export function renderReshape(artifacts) {
     selectedSlot = artifact?.type;
 
     return `<div class="reshape-simulator">
-        <p class="reshape-note">${text('scope')}</p>
         <div class="reshape-controls">
             <div class="reshape-piece-picker">
                 <span id="reshape-piece-label">${text('piece')}</span>
@@ -132,9 +130,8 @@ export function renderReshape(artifacts) {
             </div>
             ${guaranteeControl(!artifact)}
         </div>
-        ${artifact ? `<fieldset class="reshape-priorities" aria-describedby="reshape-priority-help">
+        ${artifact ? `<fieldset class="reshape-priorities">
             <legend>${text('priority')}</legend>
-            <p class="reshape-note" id="reshape-priority-help">${text('priorityHelp')}</p>
             <div class="reshape-substats" id="reshape-substats">${substatOptions(artifact)}</div>
         </fieldset>
         <div class="reshape-results" id="reshape-results" aria-live="polite" aria-atomic="true"></div>

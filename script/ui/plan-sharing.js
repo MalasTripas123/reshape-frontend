@@ -1,4 +1,3 @@
-import { accountRequest } from '../api/account-client.js';
 import { currentPlayerId, currentSelectedChar } from '../state.js';
 import { accountData, accountPlan, accountPlanVersion, accountScope, activeAccount, flushPlan, onAccountEvent, planAddress, planConflict, resolvePlanConflict, setPublication } from '../domain/account-store.js';
 import { accountErrorText, accountText } from './account-copy.js';
@@ -6,7 +5,7 @@ import { describePlan } from './account-import.js';
 import { escapeHtml } from './html.js';
 
 let profile;
-let preview;
+let personalPlan;
 let renderCharacter;
 let operation;
 let feedback;
@@ -16,27 +15,38 @@ const sameAddress = (a, b) => a?.uid === b?.uid && a?.key === b?.key;
 const element = () => document.getElementById('planner-account-actions');
 
 export function publicPlanPreview(address) {
-    return sameAddress(preview, address) && address ? profile?.plans[address.key]?.value : null;
+    if (!address || profile?.uid !== address.uid || sameAddress(personalPlan, address)) return null;
+    if (accountData().profiles.some(link => link.uid === address.uid)) return null;
+    return profile.plans[address.key]?.value ?? null;
+}
+
+export function setProfilePlans(uid, plans) {
+    if (uid !== currentPlayerId) return;
+    if (!plans) {
+        profile = uid ? { uid, plans: {} } : undefined;
+        personalPlan = null;
+        feedback = null;
+        return;
+    }
+    if (profile?.uid !== uid) return;
+    profile.plans = plans;
+    const address = currentAddress();
+    if (publicPlanPreview(address)) renderCharacter();
+    else renderActions(address);
 }
 
 export function initPlanSharing(refreshCharacter) {
     renderCharacter = refreshCharacter;
     onAccountEvent('scope', () => {
-        preview = null;
+        personalPlan = null;
         feedback = null;
         if (currentSelectedChar) renderCharacter();
     });
-    onAccountEvent('links', ({ profile: link, remove }) => {
-        if (link.uid !== currentPlayerId) return;
-        if (remove) {
-            profile?.controller.abort();
-            profile = undefined;
-            if (preview) {
-                preview = null;
-                renderCharacter();
-            }
-        }
-        showPlanSharing();
+    onAccountEvent('links', ({ profile: link }) => {
+        if (link.uid === currentPlayerId && currentSelectedChar) renderCharacter();
+    });
+    onAccountEvent('published', ({ uid, key, value, publishedAt }) => {
+        if (uid === profile?.uid) profile.plans[key] = { value, publishedAt };
     });
     onAccountEvent('plan', address => {
         if (!sameAddress(address, currentAddress())) return;
@@ -54,17 +64,6 @@ export function initPlanSharing(refreshCharacter) {
 export function showPlanSharing() {
     const address = currentAddress();
     if (!address) return;
-    if (profile?.uid !== address.uid) {
-        profile?.controller.abort();
-        preview = null;
-        const request = { uid: address.uid, plans: {}, controller: new AbortController() };
-        profile = request;
-        void accountRequest(`/public-plans/${address.uid}`, { signal: request.controller.signal }).then(({ plans }) => {
-            if (profile !== request) return;
-            request.plans = plans ?? {};
-            renderActions(currentAddress());
-        }).catch(() => { /* The public character panel remains available during API errors. */ });
-    }
     protectPreviewControls();
     renderActions(address);
 }
@@ -90,17 +89,21 @@ function renderActions(address) {
     const button = (action, key) => `<button type="button" class="view-toggle-btn" data-plan-action="${action}" ${disabled}>${label(key)}</button>`;
     const messages = [];
     const buttons = [];
-    if (published) {
+    if (published && !linked) {
         if (showing) messages.push(label('ownerPlan'));
         buttons.push(button('preview', showing ? 'backToPlan' : 'showOwnerPlan'));
     }
     if (!showing && accountScope() && !session?.ready) messages.push(label('working'));
     if (!showing && session?.ready && draft) {
-        messages.push(label(conflict ? 'conflict' : pending ? 'saving' : linked ? 'privateDraft' : 'saved'));
+        const publishedDraft = published && JSON.stringify(published.value) === JSON.stringify(draft);
+        const saved = linked ? (publishedDraft ? 'autoPublic' : 'privateDraft') : 'saved';
+        messages.push(label(conflict ? 'conflict' : pending ? 'saving' : saved));
         if (conflict) buttons.push(button('keep', 'keepRemote'), button('replace', 'saveMine'));
-        else if (linked) buttons.push(button('publish', published ? 'publishUpdate' : 'publish'));
+        else if (linked && !pending && !publishedDraft) {
+            buttons.push(button('publish', published ? 'publishUpdate' : 'publish'));
+        }
     }
-    if (linked && published) buttons.push(button('unpublish', 'unpublish'));
+    if (linked && published && !pending) buttons.push(button('unpublish', 'unpublish'));
     if (sameAddress(feedback?.address, address)) {
         messages.push(escapeHtml(feedback.text));
         if (feedback.retry && pending && !conflict) buttons.push(button('retry', 'retry'));
@@ -120,7 +123,7 @@ export function reportPlanSaveError(error) {
 
 async function handleAction(action, address) {
     if (action === 'preview') {
-        preview = publicPlanPreview(address) ? null : address;
+        personalPlan = publicPlanPreview(address) ? address : null;
         renderCharacter();
         document.getElementById('maximizer-tab-planner')?.click();
         element()?.querySelector('[data-plan-action="preview"]')?.focus();
@@ -143,10 +146,6 @@ async function handleAction(action, address) {
                 else delete request.plans[address.key];
             }
             if (context === activeAccount()) feedback = { address, text: accountText(publish ? 'published' : 'unpublished') };
-            if (!publish && sameAddress(preview, address)) {
-                preview = null;
-                renderCharacter();
-            }
         }
     } catch (error) {
         if (context === activeAccount()) feedback = { address, text: accountErrorText(error), retry: true };

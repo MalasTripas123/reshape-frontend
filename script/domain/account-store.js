@@ -220,10 +220,13 @@ export function flushPlan(address, context = account) {
     });
 }
 
-async function putPlan(context, address, value, revision) {
+async function putPlan(context, address, value, revision, imported = false) {
     try {
-        const saved = await request(context, planPath(address), { method: 'PUT', body: { value, revision } });
-        if (current(context)) storePlan(context, address, saved);
+        const saved = await request(context, planPath(address), { method: 'PUT', body: { value, revision, imported } });
+        if (current(context)) {
+            storePlan(context, address, saved);
+            if (saved.publishedAt) notify('published', saved);
+        }
         return saved;
     } catch (error) {
         if (error.message === 'plan-conflict' && current(context)) storePlan(context, address, error.data.current);
@@ -236,7 +239,7 @@ async function putPlan(context, address, value, revision) {
 }
 
 export async function importPlan(address, value, revision, context) {
-    const result = await enqueue(context, () => putPlan(context, address, value, revision));
+    const result = await enqueue(context, () => putPlan(context, address, value, revision, true));
     if (current(context)) notify('plan', address);
     return result;
 }

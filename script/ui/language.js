@@ -163,7 +163,6 @@ const translations = {
             },
         },
         maximizer: {
-            description: 'Optimización teórica de tu build.',
             presets: 'Builds predeterminadas:',
             noPresets: 'Build pendiente de configurar. Puedes elegir las estadísticas manualmente.',
             custom: 'Personalizada',
@@ -203,7 +202,6 @@ const translations = {
         },
         reshape: {
             empty: 'No hay piezas equipadas de 5★ a +20 con datos completos de rolls.',
-            scope: 'Probabilidades estimadas para un intento. Los atributos útiles se toman del maximizador.',
             piece: 'Pieza equipada',
             emptySlot: 'Sin equipar',
             unavailablePiece: 'No disponible para remodelar',
@@ -211,7 +209,6 @@ const translations = {
             oneEnhancement: '1 mejora',
             enhancements: '{count} mejoras',
             priority: 'Subatributos prioritarios',
-            priorityHelp: 'Marca los dos subatributos que priorizarías en el juego.',
             useful: 'Atributo útil para esta build',
             baseline: 'Pieza actual · {useful} de {total} mejoras útiles · RV útil {rv}%',
             choosePair: 'Selecciona dos subatributos para calcular.',
@@ -219,7 +216,6 @@ const translations = {
             tie: 'Igualar rolls útiles',
             loss: 'Perder rolls útiles',
             higherRv: 'Superar el RV útil',
-            rvRange: 'El rango cubre los valores base compatibles con los rolls de Enka.',
             compare: 'Comparar piezas equipadas',
             model: 'El modelo comunitario asigna 25 % a cada subatributo en un roll libre, aplica la garantía al final si hace falta y conserva los valores base.',
         },
@@ -381,7 +377,6 @@ const translations = {
             },
         },
         maximizer: {
-            description: 'Theoretical optimization for your build.',
             presets: 'Preset builds:',
             noPresets: 'Build not configured yet. You can select stats manually.',
             custom: 'Custom',
@@ -421,7 +416,6 @@ const translations = {
         },
         reshape: {
             empty: 'No equipped 5★ +20 pieces have complete roll data.',
-            scope: 'Estimated probabilities for one attempt. Useful stats come from the maximizer.',
             piece: 'Equipped piece',
             emptySlot: 'Unequipped',
             unavailablePiece: 'Unavailable for reshaping',
@@ -429,7 +423,6 @@ const translations = {
             oneEnhancement: '1 upgrade',
             enhancements: '{count} upgrades',
             priority: 'Priority substats',
-            priorityHelp: 'Select the two substats you would prioritize in the game.',
             useful: 'Useful stat for this build',
             baseline: 'Current piece · {useful} of {total} useful upgrades · {rv}% useful RV',
             choosePair: 'Select two substats to calculate the odds.',
@@ -437,7 +430,6 @@ const translations = {
             tie: 'Match useful rolls',
             loss: 'Lose useful rolls',
             higherRv: 'Increase useful RV',
-            rvRange: 'The range covers the possible base values for the rolls supplied by Enka.',
             compare: 'Compare equipped pieces',
             model: 'The community model assigns a 25% chance to each substat on a free roll, applies the guarantee late when needed, and retains base values.',
         },

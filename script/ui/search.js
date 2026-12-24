@@ -19,6 +19,7 @@ import { renderPlayerCard, renderPlayerStats, renderLastUpdated } from './player
 import { initCharacterGrids, renderCharacterGrids, syncCharacterGridSelection } from './character-grid.js';
 import { initPlayerDirectory, rememberPlayerProfile, resetPlayerDirectory } from './player-directory.js';
 import { activeAccount, accountScope } from '../domain/account-store.js';
+import { initProfileLink, loadProfileLink } from './profile-link.js';
 import { clearPlanner } from './attribute-planner.js';
 
 const PROFILE_UID_PARAM = 'uid';
@@ -31,6 +32,7 @@ let isRefreshBusy = false;
 
 // inicia los eventos relevantes de search
 export function initSearchEvents() {
+    initProfileLink();
     initCharacterGrids(selectCharacterFromGrid);
     initPlayerDirectory(uid => openPlayerProfile({ uid }));
     document.getElementById('refresh-profile-btn').addEventListener('click', refreshCurrentProfile);
@@ -144,6 +146,7 @@ function applyProfile(profile, { characterReference = '', keepSelectedCharacter 
     document.getElementById('header-section').classList.add('minimized');
     document.getElementById('player-info-bar').style.display = 'flex';
     renderPlayerCard(profile.player, profile.cache);
+    void loadProfileLink({ refreshed: keepSelectedCharacter && remember });
 
     document.getElementById('results-area').style.display = 'block';
     renderCharacterGrids(profile.characters);
@@ -254,6 +257,7 @@ export function resetSearch({ updateUrl = true } = {}) {
     clearPlanner();
     resetPlayerDirectory();
     setCurrentPlayerId(null);
+    void loadProfileLink();
     setCurrentPlayer({});
     setCurrentSelectedChar(null);
     syncCharacterTheme();

@@ -3,6 +3,7 @@ import { filterPlayers, isPlayerUid, latestPlayerVisit, PLAYER_REGIONS, playerLo
 import { playerImages, playerServer } from '../domain/player-profile.js';
 import { currentPlayer, currentPlayerId, favorites, setFavorites } from '../state.js';
 import { escapeHtml } from './html.js';
+import { accountText } from './account-copy.js';
 import { onLanguageChange, t } from './language.js';
 import { loadProfileAssets } from './player-card.js';
 import { accountData, accountScope, activeAccount, onAccountEvent, updateDirectory } from '../domain/account-store.js';
@@ -79,6 +80,7 @@ export function initPlayerDirectory(openProfile) {
     visits = directory.history;
     onAccountEvent('scope', syncDirectory);
     onAccountEvent('directory', syncDirectory);
+    onAccountEvent('links', syncDirectory);
     filters = readFilters();
     const input = byId('player-id');
     const savedActions = input.closest('.search-area-wrapper').querySelector('.player-saved-actions');
@@ -296,9 +298,31 @@ function renderOpenMenu() {
     if (!openMenu) return;
     const list = byId(openMenu.getAttribute('aria-controls'));
     const showsFavorites = list.id === 'favorites-list';
+    const profiles = accountData().profiles;
+    if (showsFavorites && profiles.length) {
+        const linkedIds = new Set(profiles.map(profile => profile.uid));
+        const linked = profiles.map(profile => {
+            const recent = visits.find(visit => visit.id === profile.uid) ?? favorites.find(favorite => favorite.id === profile.uid);
+            return { ...profile, id: profile.uid, ...recent };
+        });
+        list.replaceChildren();
+        appendPlayerGroup(list, accountText('linkedProfiles'), linked, 'linked');
+        appendPlayerGroup(list, t('controls.favorites'), favorites.filter(player => !linkedIds.has(player.id)), 'favorites');
+        return;
+    }
     const players = showsFavorites ? favorites : visits.filter(player => !isFavorite(player.id));
     if (players.length) renderPlayerTiles(list, players, showsFavorites ? 'favorites' : 'history');
     else list.innerHTML = `<div class="player-list-empty">${t(showsFavorites ? 'controls.noFavorites' : 'controls.noHistory')}</div>`;
+}
+
+function appendPlayerGroup(list, title, players, kind) {
+    if (!players.length) return;
+    const heading = document.createElement('h3');
+    heading.textContent = title;
+    const cards = document.createElement('div');
+    cards.className = 'player-saved-group';
+    list.append(heading, cards);
+    renderPlayerTiles(cards, players, kind);
 }
 
 async function fillLegacyFavorites() {
@@ -336,7 +360,7 @@ function renderPlayerTiles(container, players, list) {
                 </span>
                 ${!list && isFavorite(player.id) ? `<span class="player-favorite-mark" title="${t('controls.favorite')}" aria-label="${t('controls.favorite')}">✦</span>` : ''}
             </a>
-            ${list ? removePlayerButton(player, id, list) : ''}
+            ${list && list !== 'linked' ? removePlayerButton(player, id, list) : ''}
         </div>`;
     }).join('');
 
