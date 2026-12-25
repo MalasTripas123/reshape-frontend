@@ -10,7 +10,7 @@ import {
     setEqViewMode,
     eqViewMode
 } from '../state.js';
-import { renderMaximizerSection } from './maximizer.js';
+import { renderArtifactSummary, renderMaximizerSection } from './maximizer.js';
 import { parseArtifacts } from '../parcing/artifact-properties.js';
 import {
     analyzeArtifact,
@@ -162,6 +162,7 @@ export function showCharacter(id, shouldScroll = true) {
             <div class="equipment-row ${eqViewMode}" id="equipment-row-container">
                 ${renderGears()}
             </div>
+            ${renderArtifactSummary()}
         </div>
 
         <div class="section-divider" aria-hidden="true"></div>

@@ -50,7 +50,7 @@ export let selectedBuild;
 
 function setSummaryHelp(button, open) {
     button.setAttribute('aria-expanded', String(open));
-    if (button.matches('.maximizer-perfection')) button.toggleAttribute('data-help-dismissed', !open);
+    if (button.matches('.artifact-summary-perfection')) button.toggleAttribute('data-help-dismissed', !open);
 }
 
 function hoverStatFrom(target) {
@@ -76,7 +76,7 @@ export function initMaximizerEvents() {
     // Delegation also covers artifact cards and filters rendered after a character change.
     document.addEventListener('mouseover', event => {
         highlightMatchingSubstats(hoverStatFrom(event.target));
-        const trigger = event.target.closest('.maximizer-perfection');
+        const trigger = event.target.closest('.artifact-summary-perfection');
         if (trigger && !trigger.contains(event.relatedTarget)) {
             trigger.removeAttribute('data-help-dismissed');
         }
@@ -86,12 +86,12 @@ export function initMaximizerEvents() {
     });
     window.addEventListener('blur', () => highlightMatchingSubstats(null));
     document.addEventListener('focusin', event => {
-        event.target.closest('.maximizer-perfection')?.removeAttribute('data-help-dismissed');
+        event.target.closest('.artifact-summary-perfection')?.removeAttribute('data-help-dismissed');
     });
     document.addEventListener('click', (e) => {
-        const help = e.target.closest('.maximizer-help');
-        const popup = e.target.closest('.maximizer-popup');
-        document.querySelectorAll('.maximizer-help[aria-expanded="true"]').forEach(button => {
+        const help = e.target.closest('.artifact-summary-help');
+        const popup = e.target.closest('.artifact-summary-popup');
+        document.querySelectorAll('.artifact-summary-help[aria-expanded="true"]').forEach(button => {
             if (button !== help && button.getAttribute('aria-controls') !== popup?.id) {
                 setSummaryHelp(button, false);
             }
@@ -121,7 +121,7 @@ export function initMaximizerEvents() {
 
     document.addEventListener('keydown', event => {
         if (event.key === 'Escape') {
-            document.querySelectorAll('.maximizer-metric:is(:hover, :focus-within) .maximizer-perfection, .maximizer-help[aria-expanded="true"]')
+            document.querySelectorAll('.artifact-summary-metric:is(:hover, :focus-within) .artifact-summary-perfection, .artifact-summary-help[aria-expanded="true"]')
                 .forEach(button => setSummaryHelp(button, false));
         }
         const tab = event.target.closest('[data-maximizer-tab]');
@@ -198,19 +198,16 @@ export function renderMaximizerSection(activeTab = 'analysis') {
                 `).join('')}
             </div>
             
-            <div class="maximizer-secondary-row">
-                <div class="maximizer-secondary-controls">
-                    ${['HP', 'ATK', 'DEF'].map(id => `
-                        <div class="stat-filter-option">
-                        <button class="toggle-stat-btn flat-stat-btn ${selectedFilterStats.has(id) ? 'active' : ''}" data-id="${id}">
-                            <span class="stat-filter-heading">${t('maximizer.filters.' + id)}<span class="stat-roll-count">×${rollCounts[id] ?? 0}</span></span>
-                            ${renderStatFilterTotal(id, totals[id])}
-                        </button>
-                        <span class="stat-goal-indicator" data-stat-goal="${id}" hidden></span>
-                        </div>`).join('')}
-                    <button class="toggle-stat-btn ${elementalCupEnabled ? 'active' : ''}" data-id="goblet">${t('maximizer.elementalGoblet')}</button>
-                </div>
-                ${renderMaximizerSummary()}
+            <div class="maximizer-secondary-controls">
+                ${['HP', 'ATK', 'DEF'].map(id => `
+                    <div class="stat-filter-option">
+                    <button class="toggle-stat-btn flat-stat-btn ${selectedFilterStats.has(id) ? 'active' : ''}" data-id="${id}">
+                        <span class="stat-filter-heading">${t('maximizer.filters.' + id)}<span class="stat-roll-count">×${rollCounts[id] ?? 0}</span></span>
+                        ${renderStatFilterTotal(id, totals[id])}
+                    </button>
+                    <span class="stat-goal-indicator" data-stat-goal="${id}" hidden></span>
+                    </div>`).join('')}
+                <button class="toggle-stat-btn ${elementalCupEnabled ? 'active' : ''}" data-id="goblet">${t('maximizer.elementalGoblet')}</button>
             </div>
         </div>
 
@@ -230,30 +227,30 @@ export function renderMaximizerSection(activeTab = 'analysis') {
     `;
 }
 
-function renderMaximizerSummary() {
+export function renderArtifactSummary() {
     return `
-        <div class="maximizer-summary" id="maximizer-output">
-            <div class="maximizer-metric">
-                <span class="maximizer-metric-label">${t('maximizer.substats')}
-                    <button class="maximizer-help maximizer-info" type="button" aria-label="${t('maximizer.calculationHelp')}" aria-controls="maximizer-calculation-help" aria-expanded="false">ⓘ</button>
+        <div class="artifact-summary" id="artifact-summary">
+            <div class="artifact-summary-metric">
+                <span class="artifact-summary-label">${t('maximizer.substats')}
+                    <button class="artifact-summary-help artifact-summary-info" type="button" aria-label="${t('maximizer.calculationHelp')}" aria-controls="artifact-summary-calculation-help" aria-expanded="false">ⓘ</button>
                 </span>
-                <span class="maximizer-metric-value"><strong data-summary-value="substats"></strong> / <span data-summary-value="maxSubstats"></span></span>
-                <div class="maximizer-popup" id="maximizer-calculation-help">
+                <span class="artifact-summary-value"><strong data-summary-value="substats"></strong> / <span data-summary-value="maxSubstats"></span></span>
+                <div class="artifact-summary-popup" id="artifact-summary-calculation-help">
                     <p>${t('maximizer.rollEfficiencyHelp')}</p>
                     <p>${t('maximizer.fourStatsHelp')}</p>
                     <p>${t('maximizer.balanceHelp')}</p>
                 </div>
             </div>
-            <div class="maximizer-metric">
-                <span>${t('maximizer.efficiency')}</span>
-                <span class="maximizer-metric-value"><strong data-summary-value="efficiency"></strong> / <span data-summary-value="maxEfficiency"></span></span>
+            <div class="artifact-summary-metric">
+                <span class="artifact-summary-label">${t('maximizer.efficiency')}</span>
+                <span class="artifact-summary-value"><strong data-summary-value="efficiency"></strong> / <span data-summary-value="maxEfficiency"></span></span>
             </div>
-            <div class="maximizer-metric">
-                <span id="maximizer-perfection-label">${t('maximizer.perfection')}</span>
-                <button class="maximizer-help maximizer-perfection" type="button" aria-labelledby="maximizer-perfection-label maximizer-perfection-value" aria-describedby="maximizer-perfection-help" aria-controls="maximizer-perfection-help" aria-expanded="false">
-                    <strong id="maximizer-perfection-value" data-summary-value="perfection"></strong>
+            <div class="artifact-summary-metric">
+                <button class="artifact-summary-help artifact-summary-perfection" type="button" aria-labelledby="artifact-summary-perfection-label artifact-summary-perfection-value" aria-describedby="artifact-summary-perfection-help" aria-controls="artifact-summary-perfection-help" aria-expanded="false">
+                    <span class="artifact-summary-label" id="artifact-summary-perfection-label">${t('maximizer.perfection')}</span>
+                    <strong class="artifact-summary-value" id="artifact-summary-perfection-value" data-summary-value="perfection"></strong>
                 </button>
-                <div class="maximizer-popup" id="maximizer-perfection-help" role="tooltip">
+                <div class="artifact-summary-popup" id="artifact-summary-perfection-help" role="tooltip">
                     <p>${t('maximizer.perfectionWithQuality')}: <strong data-summary-value="perfection"></strong></p>
                     <p>${t('maximizer.perfectionNoQuality')}: <strong data-summary-value="perfectionNoQuality"></strong></p>
                 </div>
@@ -262,7 +259,7 @@ function renderMaximizerSummary() {
     `;
 }
 
-function updateMaximizerSummary(output) {
+function updateArtifactSummary(output) {
     const maxRolls = calculateMaxRolls(selectedFilterStats, elementalCupEnabled).totalRollsMaximos;
     const { count, rollQuality } = countStats();
     const percent = value => `${maxRolls ? Number((value / maxRolls).toFixed(1)) : 0}%`;
@@ -432,10 +429,10 @@ export function countStats() {
 }
 
 function refreshGoalAnalysis() {
-    const output = document.getElementById('maximizer-output');
+    const output = document.getElementById('artifact-summary');
     if (!output) return;
     const comparisons = getPlannerComparisons();
-    updateMaximizerSummary(output);
+    updateArtifactSummary(output);
     document.getElementById('vertical-breakdown-container').innerHTML = renderVerticalBreakdown();
     applyRVValues();
     document.querySelectorAll('[data-stat-goal]').forEach(badge => {
