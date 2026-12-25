@@ -1,18 +1,25 @@
 import { accountRequest } from '../api/account-client.js';
 import { accountScope, activeAccount, accountData, onAccountEvent, setLinkedProfile, signedRequest } from '../domain/account-store.js';
-import { currentPlayerId, currentPlayer } from '../state.js';
+import { characters, currentPlayerId, currentPlayer } from '../state.js';
 import { accountErrorText, accountText } from './account-copy.js';
 import { onLanguageChange } from './language.js';
 import { setProfilePlans } from './plan-sharing.js';
+import { closeBuildManager, initBuildManager, openBuildManager } from './build-manager.js';
 
 const byId = id => document.getElementById(id);
 let view;
 let timer;
 
-export function initProfileLink() {
+export function initProfileLink(onBuildChanged) {
+    initBuildManager(onBuildChanged);
     const dialog = byId('profile-link-confirm');
     byId('profile-link-button').addEventListener('click', () => {
-        if (!view || view.linked || view.challenge || view.busy) return;
+        if (!view || view.challenge || view.busy) return;
+        if (view.profile) {
+            openBuildManager(view.uid, currentPlayer.nickname, characters, view.context);
+            return;
+        }
+        if (view.linked) return;
         if (!view.context) {
             byId('reshape-account-trigger').click();
             return;
@@ -48,6 +55,7 @@ export async function loadProfileLink({ refreshed = false } = {}) {
     const context = activeAccount();
     view?.controller.abort();
     byId('profile-link-confirm').close();
+    closeBuildManager();
     view = undefined;
     render();
     setProfilePlans(uid);

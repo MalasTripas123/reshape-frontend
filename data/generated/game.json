@@ -25893,6 +25893,14 @@
         "path": "ExcelBinOutput/ReliquarySetExcelConfigData.json",
         "sha256": "580c561bb9bc5d408db486ad1f93a9641696b210de1175aca29e13bd38c9991d"
       },
+      "reliquaries": {
+        "path": "ExcelBinOutput/ReliquaryExcelConfigData.json",
+        "sha256": "d6e1f015be51a052e19e4aba7b049e2a2cff18b72c5d5bed92329efc36220df9"
+      },
+      "reliquaryAffixes": {
+        "path": "ExcelBinOutput/ReliquaryAffixExcelConfigData.json",
+        "sha256": "665ca4c3d93da29c8bb359c7c2d33b9c2b45c35ee56277bc72c55797c31f9c71"
+      },
       "affixes": {
         "path": "ExcelBinOutput/EquipAffixExcelConfigData.json",
         "sha256": "3a4341bc5432f2a947fcc3e1ea2c2e0619c193a077b46f9aca9aadb004db87a3"
@@ -30047,6 +30055,14 @@
       "sets": {
         "path": "ExcelBinOutput/ReliquarySetExcelConfigData.json",
         "sha256": "580c561bb9bc5d408db486ad1f93a9641696b210de1175aca29e13bd38c9991d"
+      },
+      "reliquaries": {
+        "path": "ExcelBinOutput/ReliquaryExcelConfigData.json",
+        "sha256": "d6e1f015be51a052e19e4aba7b049e2a2cff18b72c5d5bed92329efc36220df9"
+      },
+      "reliquaryAffixes": {
+        "path": "ExcelBinOutput/ReliquaryAffixExcelConfigData.json",
+        "sha256": "665ca4c3d93da29c8bb359c7c2d33b9c2b45c35ee56277bc72c55797c31f9c71"
       },
       "affixes": {
         "path": "ExcelBinOutput/EquipAffixExcelConfigData.json",
@@ -80301,5 +80317,1201 @@
         "sha256": "13179485d4ab2a87097d7e68ec560cfa1cea8e330ffce6ff9c1fc9edea7eb43a"
       }
     }
+  },
+  "artifactPieceNames": {
+    "es": {
+      "2349597172": "Misericordia del Pájaro del Trueno",
+      "2728170500": "Misericordia del Pájaro del Trueno",
+      "UI_RelicIcon_10000_2": "Pluma del Principiante",
+      "UI_RelicIcon_10000_4": "Flor del Principiante",
+      "UI_RelicIcon_10001_1": "Cáliz Extranjero",
+      "UI_RelicIcon_10001_2": "Pluma del Retorno",
+      "UI_RelicIcon_10001_3": "Corona del Adiós",
+      "UI_RelicIcon_10001_4": "Corazón de la Amistad",
+      "UI_RelicIcon_10001_5": "Piedra Atrapaluz",
+      "UI_RelicIcon_10002_1": "Gran Despedida del Guerrero",
+      "UI_RelicIcon_10002_2": "Esperanza del Guerrero",
+      "UI_RelicIcon_10002_3": "Corona del Guerrero",
+      "UI_RelicIcon_10002_4": "Medalla del Guerrero",
+      "UI_RelicIcon_10002_5": "Determinación del Guerrero",
+      "UI_RelicIcon_10003_1": "Cantimplora del Guardián",
+      "UI_RelicIcon_10003_2": "Insignia del Guardián",
+      "UI_RelicIcon_10003_3": "Bandana del Guardián",
+      "UI_RelicIcon_10003_4": "Flor del Guardián",
+      "UI_RelicIcon_10003_5": "Reloj del Guardián",
+      "UI_RelicIcon_10004_1": "Cáliz del Milagro",
+      "UI_RelicIcon_10004_2": "Pluma del Milagro",
+      "UI_RelicIcon_10004_3": "Aretes del Milagro",
+      "UI_RelicIcon_10004_4": "Flor del Milagro",
+      "UI_RelicIcon_10004_5": "Reloj de Arena del Milagro",
+      "UI_RelicIcon_10005_1": "Cáliz de Hueso del Berserker",
+      "UI_RelicIcon_10005_2": "Pluma del Berserker",
+      "UI_RelicIcon_10005_3": "Máscara de Batalla del Berserker",
+      "UI_RelicIcon_10005_4": "Rosa del Berserker",
+      "UI_RelicIcon_10005_5": "Reloj del Berserker",
+      "UI_RelicIcon_10006_1": "Copa de Vino del Artista Marcial",
+      "UI_RelicIcon_10006_2": "Pluma del Artista Marcial",
+      "UI_RelicIcon_10006_3": "Bandana del Artista Marcial",
+      "UI_RelicIcon_10006_4": "Flor Roja del Artista Marcial",
+      "UI_RelicIcon_10006_5": "Reloj de Agua del Artista Marcial",
+      "UI_RelicIcon_10007_1": "Taza de Té del Instructor",
+      "UI_RelicIcon_10007_2": "Pluma del Instructor",
+      "UI_RelicIcon_10007_3": "Gorra del Instructor",
+      "UI_RelicIcon_10007_4": "Broche del Instructor",
+      "UI_RelicIcon_10007_5": "Reloj de Bolsillo del Instructor",
+      "UI_RelicIcon_10008_1": "Cubilete de la Jugadora",
+      "UI_RelicIcon_10008_2": "Pluma de la Jugadora",
+      "UI_RelicIcon_10008_3": "Aretes de la Jugadora",
+      "UI_RelicIcon_10008_4": "Broche de la Jugadora",
+      "UI_RelicIcon_10008_5": "Reloj de Bolsillo de la Jugadora",
+      "UI_RelicIcon_10009_1": "Cáliz del Exiliado",
+      "UI_RelicIcon_10009_2": "Pluma del Exiliado",
+      "UI_RelicIcon_10009_3": "Diadema del Exiliado",
+      "UI_RelicIcon_10009_4": "Flor del Exiliado",
+      "UI_RelicIcon_10009_5": "Reloj de Bolsillo del Exiliado",
+      "UI_RelicIcon_10010_1": "Cáliz Dorado del Aventurero",
+      "UI_RelicIcon_10010_2": "Pluma del Aventurero",
+      "UI_RelicIcon_10010_3": "Bandana del Aventurero",
+      "UI_RelicIcon_10010_4": "Flor del Aventurero",
+      "UI_RelicIcon_10010_5": "Reloj de Bolsillo del Aventurero",
+      "UI_RelicIcon_10011_1": "Cáliz del Afortunado",
+      "UI_RelicIcon_10011_2": "Pluma de Águila del Afortunado",
+      "UI_RelicIcon_10011_3": "Tiara de Plata del Afortunado",
+      "UI_RelicIcon_10011_4": "Trébol de Cuatro Hojas del Afortunado",
+      "UI_RelicIcon_10011_5": "Reloj de Arena del Afortunado",
+      "UI_RelicIcon_10012_1": "Tintero de la Erudita",
+      "UI_RelicIcon_10012_2": "Pluma de la Erudita",
+      "UI_RelicIcon_10012_3": "Monóculo de la Erudita",
+      "UI_RelicIcon_10012_4": "Marcapáginas de la Erudita",
+      "UI_RelicIcon_10012_5": "Reloj de la Erudita",
+      "UI_RelicIcon_10013_1": "Frasco de Medicinas de la Médica Itinerante",
+      "UI_RelicIcon_10013_2": "Pluma del Búho de la Médica Itinerante",
+      "UI_RelicIcon_10013_3": "Pañuelo de la Médica Itinerante",
+      "UI_RelicIcon_10013_4": "Loto de Plata de la Médica Itinerante",
+      "UI_RelicIcon_10013_5": "Reloj de Bolsillo de la Médica Itinerante",
+      "UI_RelicIcon_14001_1": "Orgullo del Invierno",
+      "UI_RelicIcon_14001_2": "Obstinación Perforahielos",
+      "UI_RelicIcon_14001_3": "Eco de la Escarcha",
+      "UI_RelicIcon_14001_4": "Anhelo de la Ventisca",
+      "UI_RelicIcon_14001_5": "Retorno a las Tierras del Hielo",
+      "UI_RelicIcon_14002_1": "Cáliz del Domador de Truenos",
+      "UI_RelicIcon_14002_2": "Pluma del Domador de Truenos",
+      "UI_RelicIcon_14002_3": "Corona del Domador de Truenos",
+      "UI_RelicIcon_14002_4": "Corazón del Domador de Truenos",
+      "UI_RelicIcon_14002_5": "Tiempo del Domador de Truenos",
+      "UI_RelicIcon_14003_1": "Despertar del Corredor de Lava",
+      "UI_RelicIcon_14003_2": "Liberación del Corredor de Lava",
+      "UI_RelicIcon_14003_3": "Sabiduría del Corredor de Lava",
+      "UI_RelicIcon_14003_4": "Determinación del Corredor de Lava",
+      "UI_RelicIcon_14003_5": "Tormento del Corredor de Lava",
+      "UI_RelicIcon_14004_1": "Pasatiempo de la Doncella",
+      "UI_RelicIcon_14004_2": "Recuerdos de la Doncella",
+      "UI_RelicIcon_14004_3": "Belleza Desvanecida de la Doncella",
+      "UI_RelicIcon_14004_4": "Corazón Distante de la Doncella",
+      "UI_RelicIcon_14004_5": "Juventud Pasajera de la Doncella",
+      "UI_RelicIcon_15001_1": "Embriaguez del Gladiador",
+      "UI_RelicIcon_15001_2": "Destino del Gladiador",
+      "UI_RelicIcon_15001_3": "Triunfo del Gladiador",
+      "UI_RelicIcon_15001_4": "Nostalgia del Gladiador",
+      "UI_RelicIcon_15001_5": "Esperanza del Gladiador",
+      "UI_RelicIcon_15002_1": "Cantimplora de la Cazadora Verde Esmeralda",
+      "UI_RelicIcon_15002_2": "Pluma de la Cazadora Verde Esmeralda",
+      "UI_RelicIcon_15002_3": "Sombrero de la Cazadora Verde Esmeralda",
+      "UI_RelicIcon_15002_4": "Recuerdo de Flores Silvestres",
+      "UI_RelicIcon_15002_5": "Serenidad de la Cazadora Verde Esmeralda",
+      "UI_RelicIcon_15003_1": "Cantimplora del Errante",
+      "UI_RelicIcon_15003_2": "Pluma del Bardo",
+      "UI_RelicIcon_15003_3": "Sombrero del Director",
+      "UI_RelicIcon_15003_4": "Luz Matinal de la Orquesta",
+      "UI_RelicIcon_15003_5": "Reloj del Acto Final",
+      "UI_RelicIcon_15004_1": "Cáliz de Aquilo",
+      "UI_RelicIcon_15004_2": "Pluma de Nieve",
+      "UI_RelicIcon_15004_3": "Corona Glacial",
+      "UI_RelicIcon_15004_4": "Corazón de Escarcha",
+      "UI_RelicIcon_15004_5": "Arena Helada",
+      "UI_RelicIcon_15005_1": "Presagio de la Tormenta",
+      "UI_RelicIcon_15005_2": "Superviviente de la Catástrofe",
+      "UI_RelicIcon_15005_3": "Corona del Invocador de Truenos",
+      "UI_RelicIcon_15005_4": "Misericordia del Ave del Trueno",
+      "UI_RelicIcon_15005_5": "Reloj de Arena del Trueno",
+      "UI_RelicIcon_15006_1": "Llama del Corazón de la Bruja",
+      "UI_RelicIcon_15006_2": "Pluma Ardiente de la Bruja",
+      "UI_RelicIcon_15006_3": "Sombrero Abrasador de la Bruja",
+      "UI_RelicIcon_15006_4": "Flor en Llamas de la Bruja",
+      "UI_RelicIcon_15006_5": "Fin de los Tiempos de la Bruja",
+      "UI_RelicIcon_15007_1": "Urna Plateada Real",
+      "UI_RelicIcon_15007_2": "Pluma Real",
+      "UI_RelicIcon_15007_3": "Máscara Real",
+      "UI_RelicIcon_15007_4": "Flora Real",
+      "UI_RelicIcon_15007_5": "Reloj de Bolsillo Real",
+      "UI_RelicIcon_15008_1": "Cáliz del Caballero Sanguinario",
+      "UI_RelicIcon_15008_2": "Pluma Oscura Sanguinaria",
+      "UI_RelicIcon_15008_3": "Máscara de Hierro Sanguinaria",
+      "UI_RelicIcon_15008_4": "Corazón de Hierro Sanguinario",
+      "UI_RelicIcon_15008_5": "Reloj del Caballero Sanguinario",
+      "UI_RelicIcon_15009_3": "Diadema Pírica",
+      "UI_RelicIcon_15010_3": "Diadema Torrencial",
+      "UI_RelicIcon_15011_3": "Diadema del Trueno",
+      "UI_RelicIcon_15012_3": "Diadema de la Tempestad",
+      "UI_RelicIcon_15013_3": "Diadema de la Escarcha",
+      "UI_RelicIcon_15014_1": "Cáliz del Escultor de Montañas",
+      "UI_RelicIcon_15014_2": "Pluma de la Cordillera Escarpada",
+      "UI_RelicIcon_15014_3": "Máscara de Basalto Inerte",
+      "UI_RelicIcon_15014_4": "Flor del Acantilado Agrietado",
+      "UI_RelicIcon_15014_5": "Reloj de Sol de Jade Sempiterno",
+      "UI_RelicIcon_15015_1": "Globo de Agua de la Noche de Verano",
+      "UI_RelicIcon_15015_2": "Gran Final de la Noche de Verano",
+      "UI_RelicIcon_15015_3": "Máscara de la Noche de Verano",
+      "UI_RelicIcon_15015_4": "Flor de la Noche de Verano",
+      "UI_RelicIcon_15015_5": "Reloj de la Noche de Verano",
+      "UI_RelicIcon_15016_1": "Cáliz de las Profundidades",
+      "UI_RelicIcon_15016_2": "Brisa de los Recuerdos",
+      "UI_RelicIcon_15016_3": "Gorro de Capitán Manchado de Vino",
+      "UI_RelicIcon_15016_4": "Broche Dorado",
+      "UI_RelicIcon_15016_5": "Brújula de Cobre Resistente",
+      "UI_RelicIcon_15017_1": "Copa del Juramento",
+      "UI_RelicIcon_15017_2": "Pluma de Guerra Ceremonial",
+      "UI_RelicIcon_15017_3": "Yelmo Vetusto del General",
+      "UI_RelicIcon_15017_4": "Flor del Honor",
+      "UI_RelicIcon_15017_5": "Reloj de Sol de Oricalco",
+      "UI_RelicIcon_15018_1": "Cáliz de la Trascendencia",
+      "UI_RelicIcon_15018_2": "Pluma del Doctor Sabio",
+      "UI_RelicIcon_15018_3": "Máscara de la Burla",
+      "UI_RelicIcon_15018_4": "Flor Inmaculada",
+      "UI_RelicIcon_15018_5": "Momento de Cese",
+      "UI_RelicIcon_15019_1": "Corazón de la Esperanza",
+      "UI_RelicIcon_15019_2": "Flecha de la Nostalgia",
+      "UI_RelicIcon_15019_3": "Máscara de la Mutabilidad",
+      "UI_RelicIcon_15019_4": "Flor del Entrelazamiento",
+      "UI_RelicIcon_15019_5": "Reloj de la Transitoriedad",
+      "UI_RelicIcon_15020_1": "Cáliz Escarlata",
+      "UI_RelicIcon_15020_2": "Pluma de la Laceración",
+      "UI_RelicIcon_15020_3": "Casco Ornamentado",
+      "UI_RelicIcon_15020_4": "Guardamano del Honor",
+      "UI_RelicIcon_15020_5": "Inrou de la Tempestad",
+      "UI_RelicIcon_15021_1": "Calabaza del Despertar",
+      "UI_RelicIcon_15021_2": "Pluma de la Opulencia",
+      "UI_RelicIcon_15021_3": "Sombrero del Trotamundos",
+      "UI_RelicIcon_15021_4": "Era del Esplendor",
+      "UI_RelicIcon_15021_5": "Canto de la Vida",
+      "UI_RelicIcon_15022_1": "Jaula de Perlas",
+      "UI_RelicIcon_15022_2": "Pluma del Palacio de las Profundidades",
+      "UI_RelicIcon_15022_3": "Corona de Watatsumi",
+      "UI_RelicIcon_15022_4": "Flor Marina",
+      "UI_RelicIcon_15022_5": "Cauri de la Despedida",
+      "UI_RelicIcon_15023_1": "Grabación del Contrato",
+      "UI_RelicIcon_15023_2": "Pluma del Resplandor",
+      "UI_RelicIcon_15023_3": "Máscara Atronadora",
+      "UI_RelicIcon_15023_4": "Flor de la Vitalidad",
+      "UI_RelicIcon_15023_5": "Reliquia Solar",
+      "UI_RelicIcon_15024_1": "Taza de la Fuente",
+      "UI_RelicIcon_15024_2": "Hoja de Jade",
+      "UI_RelicIcon_15024_3": "Aretes Torrenciales",
+      "UI_RelicIcon_15024_4": "Flor Aromaespíritu",
+      "UI_RelicIcon_15024_5": "Símbolo Ceremonial",
+      "UI_RelicIcon_15000_1": "Cáliz del Señor de los Vientos Celestiales",
+      "UI_RelicIcon_15000_2": "Pluma del Señor de los Vientos Celestiales",
+      "UI_RelicIcon_15000_3": "Corona del Señor de los Vientos Celestiales",
+      "UI_RelicIcon_15000_4": "Flor del Señor de los Vientos Celestiales",
+      "UI_RelicIcon_15000_5": "Arena del Señor de los Vientos Celestiales",
+      "UI_RelicIcon_15025_1": "Lámpara del Exilio",
+      "UI_RelicIcon_15025_2": "Sabio de la Espesura",
+      "UI_RelicIcon_15025_3": "Corona Láurea",
+      "UI_RelicIcon_15025_4": "Visitante del Laberinto",
+      "UI_RelicIcon_15025_5": "Fenecimiento de la Sabiduría",
+      "UI_RelicIcon_15026_1": "Festín Final",
+      "UI_RelicIcon_15026_2": "Pluma del Juzgamiento",
+      "UI_RelicIcon_15026_3": "Reminiscencia del Rey del Desierto",
+      "UI_RelicIcon_15026_4": "Flor de Metal Onírica",
+      "UI_RelicIcon_15026_5": "Tiempos Dorados",
+      "UI_RelicIcon_15027_1": "Salvaguardia del Sueño Embriagador",
+      "UI_RelicIcon_15027_2": "Fin de los Reinos Dorados",
+      "UI_RelicIcon_15027_3": "Legado del Heredero del Desierto",
+      "UI_RelicIcon_15027_4": "Inicios de la Capital de los Reyes",
+      "UI_RelicIcon_15027_5": "Reloj del Extravío",
+      "UI_RelicIcon_15028_1": "Frasco Mágico de la Confidencia",
+      "UI_RelicIcon_15028_2": "Festín del Marchitamiento",
+      "UI_RelicIcon_15028_3": "Corona de Amatista",
+      "UI_RelicIcon_15028_4": "Esplendor de la Dama Luna",
+      "UI_RelicIcon_15028_5": "Tiempo Estancado",
+      "UI_RelicIcon_15029_1": "Fiesta del Té de la Valentía",
+      "UI_RelicIcon_15029_2": "Pluma del Brujo Maléfico",
+      "UI_RelicIcon_15029_3": "Monóculo del Dragón Protervo",
+      "UI_RelicIcon_15029_4": "Flor del Periplo",
+      "UI_RelicIcon_15029_5": "Asiduidad de las Ninfas",
+      "UI_RelicIcon_15030_1": "Festín del Júbilo Inconmensurable",
+      "UI_RelicIcon_15030_2": "Pluma Cromática",
+      "UI_RelicIcon_15030_3": "Corazón Refulgente de la Jvarena",
+      "UI_RelicIcon_15030_4": "Estambre Primordial de la Jvarena",
+      "UI_RelicIcon_15030_5": "Marchitamiento de Antaño",
+      "UI_RelicIcon_15031_1": "Licorera del Olvido",
+      "UI_RelicIcon_15031_2": "Obertura Maestra",
+      "UI_RelicIcon_15031_3": "Semblante del Veterano",
+      "UI_RelicIcon_15031_4": "Broche Floral del Cazador",
+      "UI_RelicIcon_15031_5": "Reloj del Veredicto",
+      "UI_RelicIcon_15032_1": "Clamor de la Noche Dorada",
+      "UI_RelicIcon_15032_2": "Pluma del Ave Dorada",
+      "UI_RelicIcon_15032_3": "Condecoración de la Compañía Dorada",
+      "UI_RelicIcon_15032_4": "Variación de la Serenata Dorada",
+      "UI_RelicIcon_15032_5": "Preludio de la Era Dorada",
+      "UI_RelicIcon_15033_1": "Sueño Prometido de Antaño",
+      "UI_RelicIcon_15033_2": "Remembranza Fugaz de Antaño",
+      "UI_RelicIcon_15033_3": "Poema Legado de Antaño",
+      "UI_RelicIcon_15033_4": "Juramento Olvidado de Antaño",
+      "UI_RelicIcon_15033_5": "Tañido de Antaño",
+      "UI_RelicIcon_15034_1": "Tintero de la Magnanimidad",
+      "UI_RelicIcon_15034_2": "Pluma de la Sinceridad",
+      "UI_RelicIcon_15034_3": "Sombrero del Afecto",
+      "UI_RelicIcon_15034_4": "Flor Ornamental de la Abnegación",
+      "UI_RelicIcon_15034_5": "Reloj de Arena de la Fidelidad",
+      "UI_RelicIcon_15035_1": "Rapsodia del Icor Derramado",
+      "UI_RelicIcon_15035_2": "Nocturno del Mar de Antaño",
+      "UI_RelicIcon_15035_3": "Vals Fantasioso de la Ruina",
+      "UI_RelicIcon_15035_4": "Preludio de la Sinfonía Armónica",
+      "UI_RelicIcon_15035_5": "Gran Burla del Giro del Destino",
+      "UI_RelicIcon_15036_1": "Jarra del Gran Plan",
+      "UI_RelicIcon_15036_2": "Cola Esmeralda Descolorida",
+      "UI_RelicIcon_15036_3": "Corona Descoronada",
+      "UI_RelicIcon_15036_4": "Flor Secreta Rutilante",
+      "UI_RelicIcon_15036_5": "Momento de Aprehensión",
+      "UI_RelicIcon_15037_1": "Cáliz en Garra del Erudito Itinerante",
+      "UI_RelicIcon_15037_2": "Distintivo de los Patrullamontañas",
+      "UI_RelicIcon_15037_3": "Máscara Emplumada del Guerrero Maligno",
+      "UI_RelicIcon_15037_4": "Talismán del Domador de Bestias",
+      "UI_RelicIcon_15037_5": "Reloj de Sol Dorado de la Mistagoga",
+      "UI_RelicIcon_15038_1": "Tentempié de la Disputa",
+      "UI_RelicIcon_15038_2": "Raíz de la Médula Espiritual",
+      "UI_RelicIcon_15038_3": "Corona de los Santos",
+      "UI_RelicIcon_15038_4": "Anhelo Xenogénico",
+      "UI_RelicIcon_15038_5": "Mito del Reino de la Noche",
+      "UI_RelicIcon_15039_1": "Cuerno Insonoro",
+      "UI_RelicIcon_15039_2": "Pluma del Ruiseñor",
+      "UI_RelicIcon_15039_3": "Morrión Contaminado",
+      "UI_RelicIcon_15039_4": "Juramento del Lamparero",
+      "UI_RelicIcon_15039_5": "Campana Fúnebre del Inmortal",
+      "UI_RelicIcon_15040_1": "Gran Banquete del Corredor",
+      "UI_RelicIcon_15040_2": "Promesa Perdurable del Corredor",
+      "UI_RelicIcon_15040_3": "Corona Perdida del Corredor",
+      "UI_RelicIcon_15040_4": "Canción Reverberante del Corredor",
+      "UI_RelicIcon_15040_5": "Momento Olvidado del Corredor",
+      "UI_RelicIcon_15041_1": "Cáliz Rebosante",
+      "UI_RelicIcon_15041_2": "Pluma del Pecado",
+      "UI_RelicIcon_15041_3": "Corona Aciaga",
+      "UI_RelicIcon_15041_4": "Flor Anhelaverdad",
+      "UI_RelicIcon_15041_5": "Reloj del Mandato",
+      "UI_RelicIcon_15042_1": "Gloria Exultante de la Impoluta",
+      "UI_RelicIcon_15042_2": "Pluma Blanca de la Bendecida",
+      "UI_RelicIcon_15042_3": "Corona Sagrada de la Devota",
+      "UI_RelicIcon_15042_4": "Lágrima Cristalina de la Errante",
+      "UI_RelicIcon_15042_5": "Locura Delirante de la Veneraescarcha",
+      "UI_RelicIcon_15043_1": "Libación para la Luna",
+      "UI_RelicIcon_15043_2": "Luz del Adiós para la Luna",
+      "UI_RelicIcon_15043_3": "Corona de Plata para la Luna",
+      "UI_RelicIcon_15043_4": "Sueño Esplendoroso para la Luna",
+      "UI_RelicIcon_15043_5": "Hora Final para la Luna",
+      "UI_RelicIcon_15044_1": "Historia sin Contar del Heldenepos",
+      "UI_RelicIcon_15044_2": "Juramento de la Luz del Alba",
+      "UI_RelicIcon_15044_3": "Minnesang Melancólico de Amor",
+      "UI_RelicIcon_15044_4": "Canto de la Flor de Viento",
+      "UI_RelicIcon_15044_5": "Nota de la Melodía Primaveral",
+      "UI_RelicIcon_15045_1": "Bendición Celestial",
+      "UI_RelicIcon_15045_2": "Perdición Celestial",
+      "UI_RelicIcon_15045_3": "Corona Celestial",
+      "UI_RelicIcon_15045_4": "Fragancia Celestial",
+      "UI_RelicIcon_15045_5": "Decreto Celestial",
+      "UI_RelicIcon_15046_1": "Celebración Detenida en el Clamor",
+      "UI_RelicIcon_15046_2": "Pluma Detenida en la Creación",
+      "UI_RelicIcon_15046_3": "Péndulos Detenidos en la Oscilación",
+      "UI_RelicIcon_15046_4": "Satén Detenido en la Gloria",
+      "UI_RelicIcon_15046_5": "Hora Detenida en el Despertar de un Gran Sueño",
+      "UI_RelicIcon_15047_1": "Libación de tu Sangre y tus Lágrimas",
+      "UI_RelicIcon_15047_2": "Gloria a tus Hazañas",
+      "UI_RelicIcon_15047_3": "Homenaje a tu Fe",
+      "UI_RelicIcon_15047_4": "Agradecimiento por tu Devoción",
+      "UI_RelicIcon_15047_5": "Tiempo Concedido a Ti",
+      "UI_RelicIcon_15048_1": "Magnanimidad del Forjador",
+      "UI_RelicIcon_15048_2": "Observación del Forjador",
+      "UI_RelicIcon_15048_3": "Legado del Forjador",
+      "UI_RelicIcon_15048_4": "Conjetura del Forjador",
+      "UI_RelicIcon_15048_5": "Cálculo del Forjador",
+      "UI_RelicIcon_15049_1": "Cáliz de la Inquebrantabilidad",
+      "UI_RelicIcon_15049_2": "Pluma del Mandato",
+      "UI_RelicIcon_15049_3": "Corona de la Justicia",
+      "UI_RelicIcon_15049_4": "Flor de la Gracia",
+      "UI_RelicIcon_15049_5": "Reloj de Sol de la Fe",
+      "UI_RelicIcon_15050_1": "Cáliz del Esplendor Primaveral",
+      "UI_RelicIcon_15050_2": "Pluma del Arroyo Cristalino",
+      "UI_RelicIcon_15050_3": "Tocado de Nubes Claras",
+      "UI_RelicIcon_15050_4": "Pizca de Polvo y Rocío",
+      "UI_RelicIcon_15050_5": "Desvelo del Reloj de Jade"
+    },
+    "en": {
+      "187015588": "Maiden's Heart-Stricken Infatuation",
+      "222062652": "Maiden's Heart-Stricken Infatuation",
+      "536721676": "Maiden's Heart-Stricken Infatuation",
+      "700936244": "Maiden's Heart-Stricken Infatuation",
+      "1024986540": "Maiden's Heart-Stricken Infatuation",
+      "1163101260": "Maiden's Heart-Stricken Infatuation",
+      "1868964172": "Maiden's Heart-Stricken Infatuation",
+      "1920335228": "Maiden's Heart-Stricken Infatuation",
+      "1920682412": "Maiden's Heart-Stricken Infatuation",
+      "1927999884": "Maiden's Heart-Stricken Infatuation",
+      "1960389732": "Maiden's Heart-Stricken Infatuation",
+      "2223535492": "Maiden's Heart-Stricken Infatuation",
+      "2395853268": "Maiden's Heart-Stricken Infatuation",
+      "2588969012": "Maiden's Heart-Stricken Infatuation",
+      "2628699604": "Maiden's Heart-Stricken Infatuation",
+      "2686677036": "Maiden's Heart-Stricken Infatuation",
+      "2747425036": "Maiden's Heart-Stricken Infatuation",
+      "2963179548": "Maiden's Heart-Stricken Infatuation",
+      "3080442180": "Maiden's Heart-Stricken Infatuation",
+      "3083632652": "Maiden's Heart-Stricken Infatuation",
+      "3360508156": "Maiden's Heart-Stricken Infatuation",
+      "3754346804": "Maiden's Heart-Stricken Infatuation",
+      "UI_RelicIcon_10000_2": "Initiate's Feather",
+      "UI_RelicIcon_10000_4": "Initiate's Flower",
+      "UI_RelicIcon_10001_1": "Goblet of the Sojourner",
+      "UI_RelicIcon_10001_2": "Feather of Homecoming",
+      "UI_RelicIcon_10001_3": "Crown of Parting",
+      "UI_RelicIcon_10001_4": "Heart of Comradeship",
+      "UI_RelicIcon_10001_5": "Sundial of the Sojourner",
+      "UI_RelicIcon_10002_1": "Outset of the Brave",
+      "UI_RelicIcon_10002_2": "Prospect of the Brave",
+      "UI_RelicIcon_10002_3": "Crown of the Brave",
+      "UI_RelicIcon_10002_4": "Medal of the Brave",
+      "UI_RelicIcon_10002_5": "Fortitude of the Brave",
+      "UI_RelicIcon_10003_1": "Guardian's Vessel",
+      "UI_RelicIcon_10003_2": "Guardian's Sigil",
+      "UI_RelicIcon_10003_3": "Guardian's Band",
+      "UI_RelicIcon_10003_4": "Guardian's Flower",
+      "UI_RelicIcon_10003_5": "Guardian's Clock",
+      "UI_RelicIcon_10004_1": "Tiny Miracle's Goblet",
+      "UI_RelicIcon_10004_2": "Tiny Miracle's Feather",
+      "UI_RelicIcon_10004_3": "Tiny Miracle's Earrings",
+      "UI_RelicIcon_10004_4": "Tiny Miracle's Flower",
+      "UI_RelicIcon_10004_5": "Tiny Miracle's Hourglass",
+      "UI_RelicIcon_10005_1": "Berserker's Bone Goblet",
+      "UI_RelicIcon_10005_2": "Berserker's Indigo Feather",
+      "UI_RelicIcon_10005_3": "Berserker's Battle Mask",
+      "UI_RelicIcon_10005_4": "Berserker's Rose",
+      "UI_RelicIcon_10005_5": "Berserker's Timepiece",
+      "UI_RelicIcon_10006_1": "Martial Artist's Wine Cup",
+      "UI_RelicIcon_10006_2": "Martial Artist's Feather Accessory",
+      "UI_RelicIcon_10006_3": "Martial Artist's Bandana",
+      "UI_RelicIcon_10006_4": "Martial Artist's Red Flower",
+      "UI_RelicIcon_10006_5": "Martial Artist's Water Hourglass",
+      "UI_RelicIcon_10007_1": "Instructor's Tea Cup",
+      "UI_RelicIcon_10007_2": "Instructor's Feather Accessory",
+      "UI_RelicIcon_10007_3": "Instructor's Cap",
+      "UI_RelicIcon_10007_4": "Instructor's Brooch",
+      "UI_RelicIcon_10007_5": "Instructor's Pocket Watch",
+      "UI_RelicIcon_10008_1": "Gambler's Dice Cup",
+      "UI_RelicIcon_10008_2": "Gambler's Feather Accessory",
+      "UI_RelicIcon_10008_3": "Gambler's Earrings",
+      "UI_RelicIcon_10008_4": "Gambler's Brooch",
+      "UI_RelicIcon_10008_5": "Gambler's Pocket Watch",
+      "UI_RelicIcon_10009_1": "Exile's Goblet",
+      "UI_RelicIcon_10009_2": "Exile's Feather",
+      "UI_RelicIcon_10009_3": "Exile's Circlet",
+      "UI_RelicIcon_10009_4": "Exile's Flower",
+      "UI_RelicIcon_10009_5": "Exile's Pocket Watch",
+      "UI_RelicIcon_10010_1": "Adventurer's Golden Goblet",
+      "UI_RelicIcon_10010_2": "Adventurer's Tail Feather",
+      "UI_RelicIcon_10010_3": "Adventurer's Bandana",
+      "UI_RelicIcon_10010_4": "Adventurer's Flower",
+      "UI_RelicIcon_10010_5": "Adventurer's Pocket Watch",
+      "UI_RelicIcon_10011_1": "Lucky Dog's Goblet",
+      "UI_RelicIcon_10011_2": "Lucky Dog's Eagle Feather",
+      "UI_RelicIcon_10011_3": "Lucky Dog's Silver Circlet",
+      "UI_RelicIcon_10011_4": "Lucky Dog's Clover",
+      "UI_RelicIcon_10011_5": "Lucky Dog's Hourglass",
+      "UI_RelicIcon_10012_1": "Scholar's Ink Cup",
+      "UI_RelicIcon_10012_2": "Scholar's Quill Pen",
+      "UI_RelicIcon_10012_3": "Scholar's Lens",
+      "UI_RelicIcon_10012_4": "Scholar's Bookmark",
+      "UI_RelicIcon_10012_5": "Scholar's Clock",
+      "UI_RelicIcon_10013_1": "Traveling Doctor's Medicine Pot",
+      "UI_RelicIcon_10013_2": "Traveling Doctor's Owl Feather",
+      "UI_RelicIcon_10013_3": "Traveling Doctor's Handkerchief",
+      "UI_RelicIcon_10013_4": "Traveling Doctor's Silver Lotus",
+      "UI_RelicIcon_10013_5": "Traveling Doctor's Pocket Watch",
+      "UI_RelicIcon_14001_1": "Frost-Weaved Dignity",
+      "UI_RelicIcon_14001_2": "Icebreaker's Resolve",
+      "UI_RelicIcon_14001_3": "Broken Rime's Echo",
+      "UI_RelicIcon_14001_4": "Snowswept Memory",
+      "UI_RelicIcon_14001_5": "Frozen Homeland's Demise",
+      "UI_RelicIcon_14002_1": "Thundersoother's Goblet",
+      "UI_RelicIcon_14002_2": "Thundersoother's Plume",
+      "UI_RelicIcon_14002_3": "Thundersoother's Diadem",
+      "UI_RelicIcon_14002_4": "Thundersoother's Heart",
+      "UI_RelicIcon_14002_5": "Hour of Soothing Thunder",
+      "UI_RelicIcon_14003_1": "Lavawalker's Epiphany",
+      "UI_RelicIcon_14003_2": "Lavawalker's Salvation",
+      "UI_RelicIcon_14003_3": "Lavawalker's Wisdom",
+      "UI_RelicIcon_14003_4": "Lavawalker's Resolution",
+      "UI_RelicIcon_14003_5": "Lavawalker's Torment",
+      "UI_RelicIcon_14004_1": "Maiden's Fleeting Leisure",
+      "UI_RelicIcon_14004_2": "Maiden's Heart-stricken Infatuation",
+      "UI_RelicIcon_14004_3": "Maiden's Fading Beauty",
+      "UI_RelicIcon_14004_4": "Maiden's Distant Love",
+      "UI_RelicIcon_14004_5": "Maiden's Passing Youth",
+      "UI_RelicIcon_15001_1": "Gladiator's Intoxication",
+      "UI_RelicIcon_15001_2": "Gladiator's Destiny",
+      "UI_RelicIcon_15001_3": "Gladiator's Triumphus",
+      "UI_RelicIcon_15001_4": "Gladiator's Nostalgia",
+      "UI_RelicIcon_15001_5": "Gladiator's Longing",
+      "UI_RelicIcon_15002_1": "Viridescent Venerer's Vessel",
+      "UI_RelicIcon_15002_2": "Viridescent Arrow Feather",
+      "UI_RelicIcon_15002_3": "Viridescent Venerer's Diadem",
+      "UI_RelicIcon_15002_4": "In Remembrance of Viridescent Fields",
+      "UI_RelicIcon_15002_5": "Viridescent Venerer's Determination",
+      "UI_RelicIcon_15003_1": "Wanderer's String-Kettle",
+      "UI_RelicIcon_15003_2": "Bard's Arrow Feather",
+      "UI_RelicIcon_15003_3": "Conductor's Top Hat",
+      "UI_RelicIcon_15003_4": "Troupe's Dawnlight",
+      "UI_RelicIcon_15003_5": "Concert's Final Hour",
+      "UI_RelicIcon_15004_1": "Goblet of Aquilo",
+      "UI_RelicIcon_15004_2": "Plume of Snow",
+      "UI_RelicIcon_15004_3": "Crown of Glacier",
+      "UI_RelicIcon_15004_4": "Heart of Frost",
+      "UI_RelicIcon_15004_5": "Glacial Sand",
+      "UI_RelicIcon_15005_1": "Omen of Thunderstorm",
+      "UI_RelicIcon_15005_2": "Survivor of Catastrophe",
+      "UI_RelicIcon_15005_3": "Thunder Summoner's Crown",
+      "UI_RelicIcon_15005_4": "Thunderbird's Mercy",
+      "UI_RelicIcon_15005_5": "Hourglass of Thunder",
+      "UI_RelicIcon_15006_1": "Witch's Heart Flames",
+      "UI_RelicIcon_15006_2": "Witch's Ever-Burning Plume",
+      "UI_RelicIcon_15006_3": "Witch's Scorching Hat",
+      "UI_RelicIcon_15006_4": "Witch's Flower of Blaze",
+      "UI_RelicIcon_15006_5": "Witch's End Time",
+      "UI_RelicIcon_15007_1": "Royal Silver Urn",
+      "UI_RelicIcon_15007_2": "Royal Plume",
+      "UI_RelicIcon_15007_3": "Royal Masque",
+      "UI_RelicIcon_15007_4": "Royal Flora",
+      "UI_RelicIcon_15007_5": "Royal Pocket Watch",
+      "UI_RelicIcon_15008_1": "Bloodstained Chevalier's Goblet",
+      "UI_RelicIcon_15008_2": "Bloodstained Black Plume",
+      "UI_RelicIcon_15008_3": "Bloodstained Iron Mask",
+      "UI_RelicIcon_15008_4": "Bloodstained Flower of Iron",
+      "UI_RelicIcon_15008_5": "Bloodstained Final Hour",
+      "UI_RelicIcon_15009_3": "Tiara of Flame",
+      "UI_RelicIcon_15010_3": "Tiara of Torrents",
+      "UI_RelicIcon_15011_3": "Tiara of Thunder",
+      "UI_RelicIcon_15012_3": "Tiara of Gales",
+      "UI_RelicIcon_15013_3": "Tiara of Frost",
+      "UI_RelicIcon_15014_1": "Goblet of Chiseled Crag",
+      "UI_RelicIcon_15014_2": "Feather of Jagged Peaks",
+      "UI_RelicIcon_15014_3": "Mask of Solitude Basalt",
+      "UI_RelicIcon_15014_4": "Flower of Creviced Cliff",
+      "UI_RelicIcon_15014_5": "Sundial of Enduring Jade",
+      "UI_RelicIcon_15015_1": "Summer Night's Waterballoon",
+      "UI_RelicIcon_15015_2": "Summer Night's Finale",
+      "UI_RelicIcon_15015_3": "Summer Night's Mask",
+      "UI_RelicIcon_15015_4": "Summer Night's Bloom",
+      "UI_RelicIcon_15015_5": "Summer Night's Moment",
+      "UI_RelicIcon_15016_1": "Goblet of Thundering Deep",
+      "UI_RelicIcon_15016_2": "Gust of Nostalgia",
+      "UI_RelicIcon_15016_3": "Wine-Stained Tricorne",
+      "UI_RelicIcon_15016_4": "Gilded Corsage",
+      "UI_RelicIcon_15016_5": "Copper Compass",
+      "UI_RelicIcon_15017_1": "Noble's Pledging Vessel",
+      "UI_RelicIcon_15017_2": "Ceremonial War-Plume",
+      "UI_RelicIcon_15017_3": "General's Ancient Helm",
+      "UI_RelicIcon_15017_4": "Flower of Accolades",
+      "UI_RelicIcon_15017_5": "Orichalceous Time-Dial",
+      "UI_RelicIcon_15018_1": "Surpassing Cup",
+      "UI_RelicIcon_15018_2": "Wise Doctor's Pinion",
+      "UI_RelicIcon_15018_3": "Mocking Mask",
+      "UI_RelicIcon_15018_4": "Stainless Bloom",
+      "UI_RelicIcon_15018_5": "Moment of Cessation",
+      "UI_RelicIcon_15019_1": "Hopeful Heart",
+      "UI_RelicIcon_15019_2": "Shaft of Remembrance",
+      "UI_RelicIcon_15019_3": "Capricious Visage",
+      "UI_RelicIcon_15019_4": "Entangling Bloom",
+      "UI_RelicIcon_15019_5": "Morning Dew's Moment",
+      "UI_RelicIcon_15020_1": "Scarlet Vessel",
+      "UI_RelicIcon_15020_2": "Sundered Feather",
+      "UI_RelicIcon_15020_3": "Ornate Kabuto",
+      "UI_RelicIcon_15020_4": "Magnificent Tsuba",
+      "UI_RelicIcon_15020_5": "Storm Cage",
+      "UI_RelicIcon_15021_1": "Calabash of Awakening",
+      "UI_RelicIcon_15021_2": "Plume of Luxury",
+      "UI_RelicIcon_15021_3": "Skeletal Hat",
+      "UI_RelicIcon_15021_4": "Bloom Times",
+      "UI_RelicIcon_15021_5": "Song of Life",
+      "UI_RelicIcon_15022_1": "Pearl Cage",
+      "UI_RelicIcon_15022_2": "Deep Palace's Plume",
+      "UI_RelicIcon_15022_3": "Crown of Watatsumi",
+      "UI_RelicIcon_15022_4": "Sea-Dyed Blossom",
+      "UI_RelicIcon_15022_5": "Cowry of Parting",
+      "UI_RelicIcon_15023_1": "Moment of the Pact",
+      "UI_RelicIcon_15023_2": "Feather of Nascent Light",
+      "UI_RelicIcon_15023_3": "Thundering Poise",
+      "UI_RelicIcon_15023_4": "Flowering Life",
+      "UI_RelicIcon_15023_5": "Solar Relic",
+      "UI_RelicIcon_15024_1": "Chalice of the Font",
+      "UI_RelicIcon_15024_2": "Jade Leaf",
+      "UI_RelicIcon_15024_3": "Flowing Rings",
+      "UI_RelicIcon_15024_4": "Soulscent Bloom",
+      "UI_RelicIcon_15024_5": "Symbol of Felicitation",
+      "UI_RelicIcon_15000_1": "Lord of Wind over Firmament's Cup",
+      "UI_RelicIcon_15000_2": "Lord of Wind over Firmament's Feather",
+      "UI_RelicIcon_15000_3": "Lord of Wind over Firmament's Crown",
+      "UI_RelicIcon_15000_4": "Lord of Wind over Firmament's Flower",
+      "UI_RelicIcon_15000_5": "Lord of Wind over Firmament's Hourglass",
+      "UI_RelicIcon_15025_1": "Lamp of the Lost",
+      "UI_RelicIcon_15025_2": "Scholar of Vines",
+      "UI_RelicIcon_15025_3": "Laurel Coronet",
+      "UI_RelicIcon_15025_4": "Labyrinth Wayfarer",
+      "UI_RelicIcon_15025_5": "A Time of Insight",
+      "UI_RelicIcon_15026_1": "Honeyed Final Feast",
+      "UI_RelicIcon_15026_2": "Feather of Judgment",
+      "UI_RelicIcon_15026_3": "Shadow of the Sand King",
+      "UI_RelicIcon_15026_4": "Dreaming Steelbloom",
+      "UI_RelicIcon_15026_5": "The Sunken Years",
+      "UI_RelicIcon_15027_1": "Defender of the Enchanting Dream",
+      "UI_RelicIcon_15027_2": "End of the Golden Realm",
+      "UI_RelicIcon_15027_3": "Legacy of the Desert High-Born",
+      "UI_RelicIcon_15027_4": "The First Days of the City of Kings",
+      "UI_RelicIcon_15027_5": "Timepiece of the Lost Path",
+      "UI_RelicIcon_15028_1": "Secret-Keeper's Magic Bottle",
+      "UI_RelicIcon_15028_2": "Wilting Feast",
+      "UI_RelicIcon_15028_3": "Amethyst Crown",
+      "UI_RelicIcon_15028_4": "Ay-Khanoum's Myriad",
+      "UI_RelicIcon_15028_5": "A Moment Congealed",
+      "UI_RelicIcon_15029_1": "Heroes' Tea Party",
+      "UI_RelicIcon_15029_2": "Wicked Mage's Plumule",
+      "UI_RelicIcon_15029_3": "Fell Dragon's Monocle",
+      "UI_RelicIcon_15029_4": "Odyssean Flower",
+      "UI_RelicIcon_15029_5": "Nymph's Constancy",
+      "UI_RelicIcon_15030_1": "Feast of Boundless Joy",
+      "UI_RelicIcon_15030_2": "Vibrant Pinion",
+      "UI_RelicIcon_15030_3": "Heart of Khvarena's Brilliance",
+      "UI_RelicIcon_15030_4": "Stamen of Khvarena's Origin",
+      "UI_RelicIcon_15030_5": "Ancient Abscission",
+      "UI_RelicIcon_15031_1": "Forgotten Vessel",
+      "UI_RelicIcon_15031_2": "Masterpiece's Overture",
+      "UI_RelicIcon_15031_3": "Veteran's Visage",
+      "UI_RelicIcon_15031_4": "Hunter's Brooch",
+      "UI_RelicIcon_15031_5": "Moment of Judgment",
+      "UI_RelicIcon_15032_1": "Golden Night's Bustle",
+      "UI_RelicIcon_15032_2": "Golden Bird's Shedding",
+      "UI_RelicIcon_15032_3": "Golden Troupe's Reward",
+      "UI_RelicIcon_15032_4": "Golden Song's Variation",
+      "UI_RelicIcon_15032_5": "Golden Era's Prelude",
+      "UI_RelicIcon_15033_1": "Promised Dream of Days Past",
+      "UI_RelicIcon_15033_2": "Recollection of Days Past",
+      "UI_RelicIcon_15033_3": "Poetry of Days Past",
+      "UI_RelicIcon_15033_4": "Forgotten Oath of Days Past",
+      "UI_RelicIcon_15033_5": "Echoing Sound From Days Past",
+      "UI_RelicIcon_15034_1": "Magnanimous Ink Bottle",
+      "UI_RelicIcon_15034_2": "Honest Quill",
+      "UI_RelicIcon_15034_3": "Compassionate Ladies' Hat",
+      "UI_RelicIcon_15034_4": "Selfless Floral Accessory",
+      "UI_RelicIcon_15034_5": "Faithful Hourglass",
+      "UI_RelicIcon_15035_1": "Ichor Shower Rhapsody",
+      "UI_RelicIcon_15035_2": "Ancient Sea's Nocturnal Musing",
+      "UI_RelicIcon_15035_3": "Whimsical Dance of the Withered",
+      "UI_RelicIcon_15035_4": "Harmonious Symphony Prelude",
+      "UI_RelicIcon_15035_5": "The Grand Jape of the Turning of Fate",
+      "UI_RelicIcon_15036_1": "The Wine-Flask Over Which the Plan Was Hatched",
+      "UI_RelicIcon_15036_2": "Faded Emerald Tail",
+      "UI_RelicIcon_15036_3": "Crownless Crown",
+      "UI_RelicIcon_15036_4": "Dark Fruit of Bright Flowers",
+      "UI_RelicIcon_15036_5": "Moment of Attainment",
+      "UI_RelicIcon_15037_1": "Wandering Scholar's Claw Cup",
+      "UI_RelicIcon_15037_2": "Mountain Ranger's Marker",
+      "UI_RelicIcon_15037_3": "Demon-Warrior's Feather Mask",
+      "UI_RelicIcon_15037_4": "Beast Tamer's Talisman",
+      "UI_RelicIcon_15037_5": "Mystic's Gold Dial",
+      "UI_RelicIcon_15038_1": "Pre-Banquet of the Contenders",
+      "UI_RelicIcon_15038_2": "Root of the Spirit-Marrow",
+      "UI_RelicIcon_15038_3": "Crown of the Saints",
+      "UI_RelicIcon_15038_4": "Reckoning of the Xenogenic",
+      "UI_RelicIcon_15038_5": "Myths of the Night Realm",
+      "UI_RelicIcon_15039_1": "A Horn Unwinded",
+      "UI_RelicIcon_15039_2": "Nightingale's Tail Feather",
+      "UI_RelicIcon_15039_3": "Dyed Tassel",
+      "UI_RelicIcon_15039_4": "Lightkeeper's Pledge",
+      "UI_RelicIcon_15039_5": "Undying One's Mourning Bell",
+      "UI_RelicIcon_15040_1": "Deep Gallery's Bestowed Banquet",
+      "UI_RelicIcon_15040_2": "Deep Gallery's Distant Pact",
+      "UI_RelicIcon_15040_3": "Deep Gallery's Lost Crown",
+      "UI_RelicIcon_15040_4": "Deep Gallery's Echoing Song",
+      "UI_RelicIcon_15040_5": "Deep Gallery's Moment of Oblivion",
+      "UI_RelicIcon_15041_1": "Vessel of Plenty",
+      "UI_RelicIcon_15041_2": "Feather of Indelible Sin",
+      "UI_RelicIcon_15041_3": "Crown of the Befallen",
+      "UI_RelicIcon_15041_4": "Bloom of the Mind's Desire",
+      "UI_RelicIcon_15041_5": "Revelation's Toll",
+      "UI_RelicIcon_15042_1": "Joyous Glory of the Pure",
+      "UI_RelicIcon_15042_2": "Pristine Plume of the Blessed",
+      "UI_RelicIcon_15042_3": "Holy Crown of the Believer",
+      "UI_RelicIcon_15042_4": "Crystal Tear of the Wanderer",
+      "UI_RelicIcon_15042_5": "Frost Devotee's Delirium",
+      "UI_RelicIcon_15043_1": "Moonlit Offering's Libation",
+      "UI_RelicIcon_15043_2": "Moonlit Offering's Parting Light",
+      "UI_RelicIcon_15043_3": "Moonlit Offering's Silver Crown",
+      "UI_RelicIcon_15043_4": "Moonlit Offering's Opulent Dream",
+      "UI_RelicIcon_15043_5": "Moonlit Offering's Final Hour",
+      "UI_RelicIcon_15044_1": "Heldenepos's Unspoken Tale",
+      "UI_RelicIcon_15044_2": "Dawn's Brilliant Oath",
+      "UI_RelicIcon_15044_3": "Minnesang of Love and Lament",
+      "UI_RelicIcon_15044_4": "Windborne Flower's Spruchdichtung",
+      "UI_RelicIcon_15044_5": "A Note in Spring's Leich",
+      "UI_RelicIcon_15045_1": "Heavensent Reward",
+      "UI_RelicIcon_15045_2": "Heavensent Demise",
+      "UI_RelicIcon_15045_3": "Heavensent Crown",
+      "UI_RelicIcon_15045_4": "Heavensent Fragrance",
+      "UI_RelicIcon_15045_5": "Heavensent Decree",
+      "UI_RelicIcon_15046_1": "Ovations That Ceased Upon Festivity",
+      "UI_RelicIcon_15046_2": "Sharpness That Ceased Upon Wondrous Creation",
+      "UI_RelicIcon_15046_3": "Pendulum That Ceased Amidst a Great Fall",
+      "UI_RelicIcon_15046_4": "Iridescence That Ceased Amidst Glory",
+      "UI_RelicIcon_15046_5": "Moment That Ceased Upon Waking From Grand Dreams",
+      "UI_RelicIcon_15047_1": "Chalice of Your Blood and Sorrow",
+      "UI_RelicIcon_15047_2": "Glory to Your Legacy",
+      "UI_RelicIcon_15047_3": "Testament to Your Faith",
+      "UI_RelicIcon_15047_4": "Honor to Your Devotion",
+      "UI_RelicIcon_15047_5": "Time Gifted Unto You",
+      "UI_RelicIcon_15048_1": "Foundryman's Magnanimity",
+      "UI_RelicIcon_15048_2": "Foundryman's Observation",
+      "UI_RelicIcon_15048_3": "Foundryman's Legacy",
+      "UI_RelicIcon_15048_4": "Foundryman's Conjecture",
+      "UI_RelicIcon_15048_5": "Foundryman's Calculus",
+      "UI_RelicIcon_15049_1": "Chalice of Steadfastness",
+      "UI_RelicIcon_15049_2": "Pinion of Ordained Duty",
+      "UI_RelicIcon_15049_3": "Crown of Righteousness",
+      "UI_RelicIcon_15049_4": "Blossom of Grace",
+      "UI_RelicIcon_15049_5": "Sundial of the Everfaithful",
+      "UI_RelicIcon_15050_1": "Goblet of Vernal Splendor",
+      "UI_RelicIcon_15050_2": "Plume of the Crystal Rill",
+      "UI_RelicIcon_15050_3": "Circlet of the Sunlit Firmament",
+      "UI_RelicIcon_15050_4": "Blossom of the Ephemeral Dawn",
+      "UI_RelicIcon_15050_5": "Sundial of the Lingering Hours"
+    }
+  },
+  "artifactRollValues": {
+    "101021": [
+      "FIGHT_PROP_HP",
+      23.9
+    ],
+    "101022": [
+      "FIGHT_PROP_HP",
+      29.88
+    ],
+    "101031": [
+      "FIGHT_PROP_HP_PERCENT",
+      0.0117
+    ],
+    "101032": [
+      "FIGHT_PROP_HP_PERCENT",
+      0.0146
+    ],
+    "101051": [
+      "FIGHT_PROP_ATTACK",
+      1.56
+    ],
+    "101052": [
+      "FIGHT_PROP_ATTACK",
+      1.95
+    ],
+    "101061": [
+      "FIGHT_PROP_ATTACK_PERCENT",
+      0.0117
+    ],
+    "101062": [
+      "FIGHT_PROP_ATTACK_PERCENT",
+      0.0146
+    ],
+    "101081": [
+      "FIGHT_PROP_DEFENSE",
+      1.85
+    ],
+    "101082": [
+      "FIGHT_PROP_DEFENSE",
+      2.31
+    ],
+    "101091": [
+      "FIGHT_PROP_DEFENSE_PERCENT",
+      0.0146
+    ],
+    "101092": [
+      "FIGHT_PROP_DEFENSE_PERCENT",
+      0.0182
+    ],
+    "101201": [
+      "FIGHT_PROP_CRITICAL",
+      0.0078
+    ],
+    "101202": [
+      "FIGHT_PROP_CRITICAL",
+      0.0097
+    ],
+    "101221": [
+      "FIGHT_PROP_CRITICAL_HURT",
+      0.0155
+    ],
+    "101222": [
+      "FIGHT_PROP_CRITICAL_HURT",
+      0.0194
+    ],
+    "101231": [
+      "FIGHT_PROP_CHARGE_EFFICIENCY",
+      0.013
+    ],
+    "101232": [
+      "FIGHT_PROP_CHARGE_EFFICIENCY",
+      0.0162
+    ],
+    "101241": [
+      "FIGHT_PROP_ELEMENT_MASTERY",
+      4.66
+    ],
+    "101242": [
+      "FIGHT_PROP_ELEMENT_MASTERY",
+      5.83
+    ],
+    "201021": [
+      "FIGHT_PROP_HP",
+      50.19
+    ],
+    "201022": [
+      "FIGHT_PROP_HP",
+      60.95
+    ],
+    "201023": [
+      "FIGHT_PROP_HP",
+      71.7
+    ],
+    "201031": [
+      "FIGHT_PROP_HP_PERCENT",
+      0.0163
+    ],
+    "201032": [
+      "FIGHT_PROP_HP_PERCENT",
+      0.0198
+    ],
+    "201033": [
+      "FIGHT_PROP_HP_PERCENT",
+      0.0233
+    ],
+    "201051": [
+      "FIGHT_PROP_ATTACK",
+      3.27
+    ],
+    "201052": [
+      "FIGHT_PROP_ATTACK",
+      3.97
+    ],
+    "201053": [
+      "FIGHT_PROP_ATTACK",
+      4.67
+    ],
+    "201061": [
+      "FIGHT_PROP_ATTACK_PERCENT",
+      0.0163
+    ],
+    "201062": [
+      "FIGHT_PROP_ATTACK_PERCENT",
+      0.0198
+    ],
+    "201063": [
+      "FIGHT_PROP_ATTACK_PERCENT",
+      0.0233
+    ],
+    "201081": [
+      "FIGHT_PROP_DEFENSE",
+      3.89
+    ],
+    "201082": [
+      "FIGHT_PROP_DEFENSE",
+      4.72
+    ],
+    "201083": [
+      "FIGHT_PROP_DEFENSE",
+      5.56
+    ],
+    "201091": [
+      "FIGHT_PROP_DEFENSE_PERCENT",
+      0.0204
+    ],
+    "201092": [
+      "FIGHT_PROP_DEFENSE_PERCENT",
+      0.0248
+    ],
+    "201093": [
+      "FIGHT_PROP_DEFENSE_PERCENT",
+      0.0291
+    ],
+    "201201": [
+      "FIGHT_PROP_CRITICAL",
+      0.0109
+    ],
+    "201202": [
+      "FIGHT_PROP_CRITICAL",
+      0.0132
+    ],
+    "201203": [
+      "FIGHT_PROP_CRITICAL",
+      0.0155
+    ],
+    "201221": [
+      "FIGHT_PROP_CRITICAL_HURT",
+      0.0218
+    ],
+    "201222": [
+      "FIGHT_PROP_CRITICAL_HURT",
+      0.0264
+    ],
+    "201223": [
+      "FIGHT_PROP_CRITICAL_HURT",
+      0.0311
+    ],
+    "201231": [
+      "FIGHT_PROP_CHARGE_EFFICIENCY",
+      0.0181
+    ],
+    "201232": [
+      "FIGHT_PROP_CHARGE_EFFICIENCY",
+      0.022
+    ],
+    "201233": [
+      "FIGHT_PROP_CHARGE_EFFICIENCY",
+      0.0259
+    ],
+    "201241": [
+      "FIGHT_PROP_ELEMENT_MASTERY",
+      6.53
+    ],
+    "201242": [
+      "FIGHT_PROP_ELEMENT_MASTERY",
+      7.93
+    ],
+    "201243": [
+      "FIGHT_PROP_ELEMENT_MASTERY",
+      9.33
+    ],
+    "301021": [
+      "FIGHT_PROP_HP",
+      100.38
+    ],
+    "301022": [
+      "FIGHT_PROP_HP",
+      114.72
+    ],
+    "301023": [
+      "FIGHT_PROP_HP",
+      129.06
+    ],
+    "301024": [
+      "FIGHT_PROP_HP",
+      143.4
+    ],
+    "301031": [
+      "FIGHT_PROP_HP_PERCENT",
+      0.0245
+    ],
+    "301032": [
+      "FIGHT_PROP_HP_PERCENT",
+      0.028
+    ],
+    "301033": [
+      "FIGHT_PROP_HP_PERCENT",
+      0.0315
+    ],
+    "301034": [
+      "FIGHT_PROP_HP_PERCENT",
+      0.035
+    ],
+    "301051": [
+      "FIGHT_PROP_ATTACK",
+      6.54
+    ],
+    "301052": [
+      "FIGHT_PROP_ATTACK",
+      7.47
+    ],
+    "301053": [
+      "FIGHT_PROP_ATTACK",
+      8.4
+    ],
+    "301054": [
+      "FIGHT_PROP_ATTACK",
+      9.34
+    ],
+    "301061": [
+      "FIGHT_PROP_ATTACK_PERCENT",
+      0.0245
+    ],
+    "301062": [
+      "FIGHT_PROP_ATTACK_PERCENT",
+      0.028
+    ],
+    "301063": [
+      "FIGHT_PROP_ATTACK_PERCENT",
+      0.0315
+    ],
+    "301064": [
+      "FIGHT_PROP_ATTACK_PERCENT",
+      0.035
+    ],
+    "301081": [
+      "FIGHT_PROP_DEFENSE",
+      7.78
+    ],
+    "301082": [
+      "FIGHT_PROP_DEFENSE",
+      8.89
+    ],
+    "301083": [
+      "FIGHT_PROP_DEFENSE",
+      10
+    ],
+    "301084": [
+      "FIGHT_PROP_DEFENSE",
+      11.11
+    ],
+    "301091": [
+      "FIGHT_PROP_DEFENSE_PERCENT",
+      0.0306
+    ],
+    "301092": [
+      "FIGHT_PROP_DEFENSE_PERCENT",
+      0.035
+    ],
+    "301093": [
+      "FIGHT_PROP_DEFENSE_PERCENT",
+      0.0393
+    ],
+    "301094": [
+      "FIGHT_PROP_DEFENSE_PERCENT",
+      0.0437
+    ],
+    "301201": [
+      "FIGHT_PROP_CRITICAL",
+      0.0163
+    ],
+    "301202": [
+      "FIGHT_PROP_CRITICAL",
+      0.0186
+    ],
+    "301203": [
+      "FIGHT_PROP_CRITICAL",
+      0.021
+    ],
+    "301204": [
+      "FIGHT_PROP_CRITICAL",
+      0.0233
+    ],
+    "301221": [
+      "FIGHT_PROP_CRITICAL_HURT",
+      0.0326
+    ],
+    "301222": [
+      "FIGHT_PROP_CRITICAL_HURT",
+      0.0373
+    ],
+    "301223": [
+      "FIGHT_PROP_CRITICAL_HURT",
+      0.042
+    ],
+    "301224": [
+      "FIGHT_PROP_CRITICAL_HURT",
+      0.0466
+    ],
+    "301231": [
+      "FIGHT_PROP_CHARGE_EFFICIENCY",
+      0.0272
+    ],
+    "301232": [
+      "FIGHT_PROP_CHARGE_EFFICIENCY",
+      0.0311
+    ],
+    "301233": [
+      "FIGHT_PROP_CHARGE_EFFICIENCY",
+      0.035
+    ],
+    "301234": [
+      "FIGHT_PROP_CHARGE_EFFICIENCY",
+      0.0389
+    ],
+    "301241": [
+      "FIGHT_PROP_ELEMENT_MASTERY",
+      9.79
+    ],
+    "301242": [
+      "FIGHT_PROP_ELEMENT_MASTERY",
+      11.19
+    ],
+    "301243": [
+      "FIGHT_PROP_ELEMENT_MASTERY",
+      12.59
+    ],
+    "301244": [
+      "FIGHT_PROP_ELEMENT_MASTERY",
+      13.99
+    ],
+    "401021": [
+      "FIGHT_PROP_HP",
+      167.3
+    ],
+    "401022": [
+      "FIGHT_PROP_HP",
+      191.2
+    ],
+    "401023": [
+      "FIGHT_PROP_HP",
+      215.1
+    ],
+    "401024": [
+      "FIGHT_PROP_HP",
+      239
+    ],
+    "401031": [
+      "FIGHT_PROP_HP_PERCENT",
+      0.0326
+    ],
+    "401032": [
+      "FIGHT_PROP_HP_PERCENT",
+      0.0373
+    ],
+    "401033": [
+      "FIGHT_PROP_HP_PERCENT",
+      0.042
+    ],
+    "401034": [
+      "FIGHT_PROP_HP_PERCENT",
+      0.0466
+    ],
+    "401051": [
+      "FIGHT_PROP_ATTACK",
+      10.89
+    ],
+    "401052": [
+      "FIGHT_PROP_ATTACK",
+      12.45
+    ],
+    "401053": [
+      "FIGHT_PROP_ATTACK",
+      14
+    ],
+    "401054": [
+      "FIGHT_PROP_ATTACK",
+      15.56
+    ],
+    "401061": [
+      "FIGHT_PROP_ATTACK_PERCENT",
+      0.0326
+    ],
+    "401062": [
+      "FIGHT_PROP_ATTACK_PERCENT",
+      0.0373
+    ],
+    "401063": [
+      "FIGHT_PROP_ATTACK_PERCENT",
+      0.042
+    ],
+    "401064": [
+      "FIGHT_PROP_ATTACK_PERCENT",
+      0.0466
+    ],
+    "401081": [
+      "FIGHT_PROP_DEFENSE",
+      12.96
+    ],
+    "401082": [
+      "FIGHT_PROP_DEFENSE",
+      14.82
+    ],
+    "401083": [
+      "FIGHT_PROP_DEFENSE",
+      16.67
+    ],
+    "401084": [
+      "FIGHT_PROP_DEFENSE",
+      18.52
+    ],
+    "401091": [
+      "FIGHT_PROP_DEFENSE_PERCENT",
+      0.0408
+    ],
+    "401092": [
+      "FIGHT_PROP_DEFENSE_PERCENT",
+      0.0466
+    ],
+    "401093": [
+      "FIGHT_PROP_DEFENSE_PERCENT",
+      0.0525
+    ],
+    "401094": [
+      "FIGHT_PROP_DEFENSE_PERCENT",
+      0.0583
+    ],
+    "401201": [
+      "FIGHT_PROP_CRITICAL",
+      0.0218
+    ],
+    "401202": [
+      "FIGHT_PROP_CRITICAL",
+      0.0249
+    ],
+    "401203": [
+      "FIGHT_PROP_CRITICAL",
+      0.028
+    ],
+    "401204": [
+      "FIGHT_PROP_CRITICAL",
+      0.0311
+    ],
+    "401221": [
+      "FIGHT_PROP_CRITICAL_HURT",
+      0.0435
+    ],
+    "401222": [
+      "FIGHT_PROP_CRITICAL_HURT",
+      0.0497
+    ],
+    "401223": [
+      "FIGHT_PROP_CRITICAL_HURT",
+      0.056
+    ],
+    "401224": [
+      "FIGHT_PROP_CRITICAL_HURT",
+      0.0622
+    ],
+    "401231": [
+      "FIGHT_PROP_CHARGE_EFFICIENCY",
+      0.0363
+    ],
+    "401232": [
+      "FIGHT_PROP_CHARGE_EFFICIENCY",
+      0.0414
+    ],
+    "401233": [
+      "FIGHT_PROP_CHARGE_EFFICIENCY",
+      0.0466
+    ],
+    "401234": [
+      "FIGHT_PROP_CHARGE_EFFICIENCY",
+      0.0518
+    ],
+    "401241": [
+      "FIGHT_PROP_ELEMENT_MASTERY",
+      13.06
+    ],
+    "401242": [
+      "FIGHT_PROP_ELEMENT_MASTERY",
+      14.92
+    ],
+    "401243": [
+      "FIGHT_PROP_ELEMENT_MASTERY",
+      16.79
+    ],
+    "401244": [
+      "FIGHT_PROP_ELEMENT_MASTERY",
+      18.65
+    ]
   }
 }

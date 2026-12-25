@@ -30,6 +30,14 @@ function getStatFilters() {
     ];
 }
 
+function renderStatFilterTotal(id, total, unit = '') {
+    const icon = id.replace(/%$/, '');
+    return `<span class="stat-filter-total">
+        <img src="./assets/attributes/${icon}.webp" alt="" width="16" height="16">
+        ${total ?? 0}${unit}
+    </span>`;
+}
+
 const artifactIcons = {
     Flor: 'flower',
     Pluma: 'plume',
@@ -183,7 +191,7 @@ export function renderMaximizerSection(activeTab = 'analysis') {
                     <div class="stat-filter-option">
                     <button class="toggle-stat-btn ${selectedFilterStats.has(s.id) ? 'active' : ''}" data-id="${s.id}">
                         <span class="stat-filter-heading">${s.name}<span class="stat-roll-count">×${rollCounts[s.id] ?? 0}</span></span>
-                        <span class="stat-filter-total">${totals[s.id] ?? 0}${s.id === 'EM' ? '' : '%'}</span>
+                        ${renderStatFilterTotal(s.id, totals[s.id], s.id === 'EM' ? '' : '%')}
                     </button>
                     <span class="stat-goal-indicator" data-stat-goal="${s.id}" hidden></span>
                     </div>
@@ -196,7 +204,7 @@ export function renderMaximizerSection(activeTab = 'analysis') {
                         <div class="stat-filter-option">
                         <button class="toggle-stat-btn flat-stat-btn ${selectedFilterStats.has(id) ? 'active' : ''}" data-id="${id}">
                             <span class="stat-filter-heading">${t('maximizer.filters.' + id)}<span class="stat-roll-count">×${rollCounts[id] ?? 0}</span></span>
-                            <span class="stat-filter-total">${totals[id] ?? 0}</span>
+                            ${renderStatFilterTotal(id, totals[id])}
                         </button>
                         <span class="stat-goal-indicator" data-stat-goal="${id}" hidden></span>
                         </div>`).join('')}

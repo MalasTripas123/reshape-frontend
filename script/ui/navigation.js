@@ -3,18 +3,19 @@ import { onLanguageChange, t } from './language.js';
 const NAV_BREAKPOINT_QUERY = '(min-width: 1320px)';
 const MOBILE_NAV_QUERY = '(max-width: 767px)';
 const SECTION_NAV_HEIGHT_VAR = '--section-nav-height';
-const SECTION_NAV_TOP_VAR = '--section-nav-top';
 const SECTION_TARGETS = {
     home: '#header-section',
     characters: '#characters-section-title',
     character: '#character-detail',
     artifacts: '#eq-section',
     maximizer: '.maximizer-section',
+    'artifact-registry': '#artifact-registry',
 };
 
 let sectionNav;
 let mobileNavToggle;
 let mobileNavMedia;
+let scrollRequest = 0;
 
 export function initSectionNavigation() {
     sectionNav = document.getElementById('section-nav');
@@ -110,16 +111,10 @@ function updateCharacterNavLabel() {
 
 function updateNavLayout() {
     document.documentElement.style.setProperty(SECTION_NAV_HEIGHT_VAR, `${getStickyNavHeight()}px`);
-
-    if (!isDesktopNav()) return;
-
-    const headerRect = document.getElementById('header-section').getBoundingClientRect();
-    // Anchor the fixed navigation where the header ends at the top of the page.
-    const headerBottom = window.scrollY + headerRect.bottom;
-    sectionNav.style.setProperty(SECTION_NAV_TOP_VAR, `${Math.max(14, headerBottom + 12)}px`);
 }
 
 export function scrollToNavTarget(target) {
+    const request = ++scrollRequest;
     if (target === 'home') {
         window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
@@ -127,6 +122,23 @@ export function scrollToNavTarget(target) {
 
     const targetElement = document.querySelector(SECTION_TARGETS[target]);
     if (!targetElement) return;
+
+    if (target === 'artifact-registry') {
+        if (!targetElement.open) {
+            // Measure the scroll range after the registry finishes opening.
+            targetElement.addEventListener('toggle', () => {
+                const duration = parseFloat(getComputedStyle(targetElement).getPropertyValue('--registry-opening-duration'));
+                const scrollAfterOpening = () => {
+                    if (request === scrollRequest && targetElement.open && isResultsVisible()) scrollToNavTarget(target);
+                };
+                if (duration) requestAnimationFrame(() => window.setTimeout(scrollAfterOpening, duration));
+                else scrollAfterOpening();
+            }, { once: true });
+            targetElement.open = true;
+            return;
+        }
+        targetElement.querySelector('summary').focus({ preventScroll: true });
+    }
 
     const top = getDocumentTop(targetElement) - getScrollOffset(target) - 8;
     window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
@@ -145,6 +157,11 @@ function updateActiveNavItem() {
         if (getDocumentTop(section.element) <= probeY) {
             activeSection = section.id;
         }
+    }
+
+    const page = document.scrollingElement;
+    if (page.scrollTop > 0 && page.scrollTop + page.clientHeight >= page.scrollHeight - 1) {
+        activeSection = sections.at(-1).id;
     }
 
     sectionNav.querySelectorAll('.section-nav-btn').forEach(button => {

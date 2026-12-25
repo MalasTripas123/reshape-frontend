@@ -9,6 +9,26 @@ const translations = {
     es: {
         app: {
             tagline: 'Revisa tus artefactos y descubre cuánto puedes mejorar tu build.',
+            footerDescription: 'Planificador de builds para Genshin Impact',
+        },
+        artifactRegistry: {
+            title: 'Lista de Artefactos', filters: 'Filtros de artefactos', all: 'Todos', set: 'Set', piece: 'Pieza', slots: 'Piezas',
+            character: 'Personaje', characterShort: 'PJ', main: 'Atributo principal', mainShort: 'Principal',
+            mainNarrow: 'Princ.',
+            subs: 'Subatributos requeridos', substats: 'Subatributos',
+            loading: 'Cargando el registro…', loadError: 'No se pudo cargar el registro. Se muestran los artefactos del perfil cargado.',
+            retry: 'Volver a intentar', empty: 'Este perfil no tiene artefactos registrados.', noMatches: 'Ningún artefacto coincide con estos filtros.',
+            previous: 'Anterior', next: 'Siguiente', page: 'Página {page} de {pages} · {count} artefactos',
+            sort: 'Ordenar artefactos', sortName: 'Nombre de pieza', sortAdded: 'Fecha de agregado', date: 'Fecha',
+        },
+        buildManager: {
+            title: 'Gestionar builds', close: 'Cerrar', empty: 'Este perfil aún no tiene personajes escaneados.',
+            current: 'Build actual', loading: 'Cargando historial…', loadError: 'No se pudo cargar el historial de builds.', retry: 'Volver a intentar',
+            historyUnavailable: 'Este servidor aún no ofrece el historial de builds.',
+            saving: 'Guardando…', saved: 'Visibilidad actualizada.', saveError: 'No se pudo actualizar la build visible.',
+            automatic: 'Se muestra la última importada', pinned: 'Build visible fijada', useLatest: 'Mostrar siempre la última',
+            visible: 'Visible', pinLatest: 'Fijar esta build visible', makeVisible: 'Mostrar esta build en el perfil',
+            unknownDate: 'Fecha de importación desconocida', emptySlot: '{slot} sin equipar',
         },
         controls: {
             menu: 'Menú',
@@ -148,6 +168,7 @@ const translations = {
         artifacts: {
             unknown: 'Unknown',
             usefulMainStat: 'Atributo principal útil para la build',
+            rating: '{count} de 5 estrellas',
             types: {
                 EQUIP_BRACER: 'Flor',
                 EQUIP_NECKLACE: 'Pluma',
@@ -221,8 +242,28 @@ const translations = {
         },
     },
     en: {
+        artifactRegistry: {
+            title: 'Artifact List', filters: 'Artifact filters', all: 'All', set: 'Set', piece: 'Piece', slots: 'Slots',
+            character: 'Character', characterShort: 'Ch.', main: 'Main stat', mainShort: 'Main',
+            mainNarrow: 'Main',
+            subs: 'Required substats', substats: 'Substats',
+            loading: 'Loading artifact records…', loadError: 'Could not load the artifact records. Showing artifacts from the loaded profile.',
+            retry: 'Try again', empty: 'This profile has no recorded artifacts.', noMatches: 'No artifacts match these filters.',
+            previous: 'Previous', next: 'Next', page: 'Page {page} of {pages} · {count} artifacts',
+            sort: 'Sort artifacts', sortName: 'Piece name', sortAdded: 'Date added', date: 'Date',
+        },
+        buildManager: {
+            title: 'Manage builds', close: 'Close', empty: 'This profile has no scanned characters yet.',
+            current: 'Current build', loading: 'Loading history…', loadError: 'Could not load build history.', retry: 'Try again',
+            historyUnavailable: 'Build history is not available on this server yet.',
+            saving: 'Saving…', saved: 'Visibility updated.', saveError: 'Could not update the displayed build.',
+            automatic: 'Showing the latest import', pinned: 'Displayed build pinned', useLatest: 'Always show the latest',
+            visible: 'Visible', pinLatest: 'Pin this visible build', makeVisible: 'Show this build on the profile',
+            unknownDate: 'Import date unknown', emptySlot: '{slot} unequipped',
+        },
         app: {
             tagline: 'Review your artifacts and see how much you can improve your build.',
+            footerDescription: 'Build planner for Genshin Impact',
         },
         controls: {
             menu: 'Menu',
@@ -362,6 +403,7 @@ const translations = {
         artifacts: {
             unknown: 'Unknown',
             usefulMainStat: 'Useful main stat for the build',
+            rating: '{count} out of 5 stars',
             types: {
                 EQUIP_BRACER: 'Flower',
                 EQUIP_NECKLACE: 'Plume',

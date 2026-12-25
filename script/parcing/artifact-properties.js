@@ -146,4 +146,54 @@ const upgradeValue = {
     501224: { valor: 0.0777, stat: 'CD', RV: 100 },
 }
 
-export const getUpgradesValue = (id) => upgradeValue[id] ?? undefined;
+const maxRollByStat = new Map(Object.values(upgradeValue).filter(roll => roll.RV === 100).map(roll => [roll.stat, roll.valor]));
+
+export function getUpgradesValue(id) {
+    if (Object.hasOwn(upgradeValue, id)) return upgradeValue[id];
+    const source = catalog.generated.artifactRollValues?.[id];
+    if (!Array.isArray(source)) return undefined;
+    const [prop, valor] = source;
+    const stat = getStatNameParced(prop);
+    const max = maxRollByStat.get(stat);
+    return max ? { valor, stat, RV: Math.round(valor * 100 / max) } : undefined;
+}
+
+const elementalProps = new Set(['FIRE', 'ELEC', 'WATER', 'GRASS', 'WIND', 'ROCK', 'ICE', 'PHYSICAL']
+    .map(element => `FIGHT_PROP_${element}_ADD_HURT`));
+const flatProps = new Set(['FIGHT_PROP_HP', 'FIGHT_PROP_ATTACK', 'FIGHT_PROP_DEFENSE', 'FIGHT_PROP_ELEMENT_MASTERY']);
+const percentRolls = new Set(['ER', 'HP%', 'ATK%', 'DEF%', 'CR', 'CD']);
+
+export const artifactStatIsPercent = prop => !flatProps.has(prop);
+
+export function parseArtifacts(items = []) {
+    const artifacts = [];
+    for (const item of items) {
+        if (!item?.reliquary || !item.flat?.reliquaryMainstat) continue;
+        const { flat, reliquary } = item;
+        const { mainPropId, statValue: mainStatValue } = flat.reliquaryMainstat;
+        const rollIds = reliquary.appendPropIdList ?? [];
+        const rolls = rollIds.map(getUpgradesValue).filter(Boolean);
+        const typeLabel = getArtifactTypeLabel(flat.equipType);
+        const set = getSetName(flat.setNameTextMapHash, flat);
+        const names = catalog.generated.artifactPieceNames?.[getCurrentLanguage()];
+        const name = names?.[flat.nameTextMapHash] ?? names?.[getArtifactIconName(flat.icon)]
+            ?? getCurrentTextMap()[flat.nameTextMapHash] ?? `${typeLabel} · ${set}`;
+        const subStats = (flat.reliquarySubstats ?? []).map(({ appendPropId, statValue }) => {
+            const subStatName = getStatNameParced(appendPropId);
+            const upgrades = rolls.filter(roll => roll.stat === subStatName).map(({ valor, RV }) => ({
+                value: percentRolls.has(subStatName) ? Math.round((Math.round(valor * 10000) / 100) * 10) / 10 : Math.round(valor),
+                rv: RV,
+            }));
+            return { propId: appendPropId, subStatName, totalValue: Number(statValue), value: statValue, upgrades };
+        });
+        artifacts.push({
+            type: getArtifactTypeParced(flat.equipType), typeLabel, slot: flat.equipType,
+            set, setId: String(flat.setId || getSetIdFromArtifactIcon(flat.icon) || flat.setNameTextMapHash || ''), name,
+            addedAt: item.addedAt, equippedBy: item.equippedBy,
+            image: getArtifactPieceImage(flat.icon), level: reliquary.level - 1, rarity: Number(flat.rankLevel),
+            mainPropId, mainStat: getStatNameParced(mainPropId), mainStatValue, subStats,
+            isElemental: elementalProps.has(mainPropId), totalRolls: rollIds.length,
+        });
+    }
+    return artifacts;
+}

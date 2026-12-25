@@ -52,6 +52,12 @@ export async function fetchPlayerSummary(uid, signal) {
     return playerSummary(cleanUid, data.player);
 }
 
+export async function fetchProfileArtifacts(uid, signal) {
+    const data = await requestApi(`/user/${encodeURIComponent(uid)}/artifacts`, { signal, cache: 'no-cache' });
+    if (!Array.isArray(data.artifacts)) throw new EnkaApiError(t('artifactRegistry.loadError'), 502);
+    return data.artifacts;
+}
+
 export async function findPlayersByName(name, signal, { region, operator, rank } = {}) {
     const params = new URLSearchParams({ name });
     if (region) params.set('region', region);
@@ -196,7 +202,7 @@ function normalizePlayer(uid, player = {}) {
     };
 }
 
-function normalizeCharacter(character) {
+export function normalizeCharacter(character) {
     if (!character || character.avatarId == null) return null;
 
     const avatarId = Number(character.avatarId);

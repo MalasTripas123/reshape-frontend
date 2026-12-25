@@ -216,3 +216,13 @@ export function calculateCritValue(artifact) {
 
     return critValue;
 }
+
+export function artifactRvStars(theoreticalTotalPercent) {
+    return 1 + [40, 50, 70, 86].filter(minimum => theoreticalTotalPercent >= minimum).length;
+}
+
+export function artifactCvStars(artifact, critValue) {
+    const hasCriticalMainStat = artifact.mainStat === 'CR' || artifact.mainStat === 'CD';
+    const maxCritValue = getArtifactSlot(artifact.type) === 'corona' && hasCriticalMainStat ? 46.6 : 54.4;
+    return 1 + [20, 40, 60, 80].filter(maximum => critValue * 100 > maxCritValue * maximum).length;
+}

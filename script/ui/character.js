@@ -11,18 +11,12 @@ import {
     eqViewMode
 } from '../state.js';
 import { renderMaximizerSection } from './maximizer.js';
-import { 
-    getArtifactPieceImage,
-    getArtifactTypeParced, 
-    getArtifactTypeLabel,
-    getSetName, 
-    getStatNameParced,
-    getUpgradesValue,
-} from '../parcing/artifact-properties.js';
+import { parseArtifacts } from '../parcing/artifact-properties.js';
 import {
-    calculateArtifactRv,
+    analyzeArtifact,
+    artifactCvStars,
+    artifactRvStars,
     calculateCritValue,
-    isMainStatUseful,
 } from '../domain/maximizer-calculator.js';
 import { requestSectionNavigationSync, scrollToNavTarget } from './navigation.js';
 import { t } from './language.js';
@@ -32,6 +26,7 @@ import { applyRollGoals } from '../domain/roll-goals.js';
 import { syncCharacterGridSelection } from './character-grid.js';
 import { localCharacterBanner } from '../domain/character-banner.js';
 import { showPlanSharing } from './plan-sharing.js';
+import { refreshArtifactRegistryRv } from './artifact-registry.js';
 
 function escapeHtml(value) {
     return String(value)
@@ -219,83 +214,8 @@ async function scrollToRenderedCharacter(char, detail) {
     }
 }
 
-export function getArtifacts(){
-    let artifacts = [];
-    const items = currentSelectedChar.equipList;
-    for (const item of items) {
-        if (item.reliquary) {
-            let artifact = {
-                type: '',
-                set: '',
-                level: 0,
-                mainStat: '',
-                mainStatValue: 0,
-                subStats: [],
-                isElemental: false,
-                totalRolls: 0,
-                image: '',
-                typeLabel: ''
-            };
-            // tipo
-            artifact.type = getArtifactTypeParced(item.flat.equipType);
-            artifact.typeLabel = getArtifactTypeLabel(item.flat.equipType);
-            // set
-            artifact.set = getSetName(item.flat.setNameTextMapHash, item.flat);
-            // imagen
-            artifact.image = getArtifactPieceImage(item.flat.icon);
-            // nivel
-            artifact.level = item.reliquary.level - 1;
-            artifact.rarity = Number(item.flat.rankLevel);
-            // stat principal
-            artifact.mainStat = getStatNameParced(item.flat.reliquaryMainstat.mainPropId);
-            artifact.mainStatValue = item.flat.reliquaryMainstat.statValue;
-            const elementalIdList = ['FIGHT_PROP_ELEC_ADD_HURT', 'FIGHT_PROP_FIRE_ADD_HURT', 'FIGHT_PROP_ICE_ADD_HURT', 'FIGHT_PROP_WATER_ADD_HURT', 'FIGHT_PROP_GRASS_ADD_HURT', 'FIGHT_PROP_WIND_ADD_HURT', 'FIGHT_PROP_ROCK_ADD_HURT', 'FIGHT_PROP_PHYSICAL_ADD_HURT'];
-            //es elemental
-            if (elementalIdList.includes(item.flat.reliquaryMainstat.mainPropId)) artifact.isElemental = true;
-            // total rolls
-            const upgradesList = item.reliquary.appendPropIdList ?? [];
-            artifact.totalRolls = upgradesList.length;
-            // subs
-            for (const rawSubstat of item.flat.reliquarySubstats ?? []) {
-                // crea un objeto que representa a un substat y le asigna un nombre que es el nombre del substat conseguido del artefacto del json
-                let subStat = {
-                    subStatName: getStatNameParced(rawSubstat.appendPropId),
-                    totalValue: Number(rawSubstat.statValue),
-                    value: rawSubstat.statValue,
-                    upgrades: []
-                };
-
-                // upgrades
-                // por cada mejora de la lista de mejoras del artefacto
-                for (let upgrade of upgradesList) {
-                    // asigna a una variable el objeto de esa mejora - props: valor, stat (nombre del stat), RV
-                    const stat = getUpgradesValue(upgrade);
-                    // si el nombre de la mejora conseguida es igual al nombre del substat asignado antes
-                    if (stat && stat.stat === subStat.subStatName) {
-                        // parcea el valor
-                        let value = stat.valor;
-                        if (subStat.subStatName == 'ER' || 
-                            subStat.subStatName == 'HP%' || 
-                            subStat.subStatName == 'ATK%' || 
-                            subStat.subStatName == 'DEF%' || 
-                            subStat.subStatName == 'CR' || 
-                            subStat.subStatName == 'CD') 
-                        {
-                            value = Math.round((Math.round(value*10000)/100)*10)/10;
-                        } else {
-                            // EM, ATK, HP, DEF
-                            value = Math.round(value);
-                        }
-                        const rv = stat.RV;
-                        subStat.upgrades.push({value, rv});
-                    }
-                }
-                artifact.subStats.push(subStat);
-            }
-            artifacts.push(artifact);
-        }
-    }
-    return artifacts;
+export function getArtifacts(character = currentSelectedChar){
+    return parseArtifacts(character?.equipList ?? []);
 }
 
 // crea los artefactos del personaje en pantalla
@@ -303,6 +223,7 @@ function renderGears() {
     const artifacts = getArtifacts();
     const usefulMainStat = escapeHtml(t('artifacts.usefulMainStat'));
     return artifacts.map((artifact, i) => {
+        const critValue = calculateCritValue(artifact);
         return `
         <div class="equipment-card">
             <div class="eq-artifact-visual"${getArtifactImageStyle(artifact.image)}>
@@ -322,10 +243,21 @@ function renderGears() {
                 ${artifact.subStats.map(sub => renderSub(sub.subStatName, sub.upgrades, sub.subStatName)).join('')}
             </div>
             <div class="eq-metrics">
-                <div class="eq-footer"><span id="rv-${i}">RV: - %</span></div>
-                <div class="eq-footer"><span id="cv-${artifact.type}">CV: ${calculateCritValue(artifact).toFixed(1)}</span></div>
+                ${renderArtifactMetric(`rv-${i}`, 'RV: - %', 1)}
+                ${renderArtifactMetric(`cv-${artifact.type}`, `CV: ${critValue.toFixed(1)}`, artifactCvStars(artifact, critValue))}
             </div>
         </div>`}).join('');
+}
+
+function artifactRatingLabel(stars) {
+    return t('artifacts.rating', { count: stars });
+}
+
+function renderArtifactMetric(id, value, stars) {
+    return `
+        <span class="eq-metric-value" id="${id}">${value}</span>
+        <span id="${id}-stars" class="eq-metric-stars" role="img" aria-label="${escapeHtml(artifactRatingLabel(stars))}">${'✦'.repeat(stars)}</span>
+    `;
 }
 
 // crea los substats de cada artefaco
@@ -359,10 +291,15 @@ export function applyRVValues(){
     const artifacts = applyRollGoals(getArtifacts(), getPlannerRollGoals());
 
     artifacts.forEach((artifact, i) => {
-        const rv = calculateArtifactRv(artifact, selectedFilterStats);
-        document.getElementById('rv-'+i).innerText = 'RV: ' + rv + '%';
-        document.getElementById(`main-stat-star-${i}`).hidden = !isMainStatUseful(artifact, selectedFilterStats, elementalCupEnabled);
+        const analysis = analyzeArtifact(artifact, selectedFilterStats, elementalCupEnabled);
+        const stars = artifactRvStars(analysis.theoreticalTotalPercent);
+        const rating = document.getElementById(`rv-${i}-stars`);
+        rating.textContent = '✦'.repeat(stars);
+        rating.setAttribute('aria-label', artifactRatingLabel(stars));
+        document.getElementById(`rv-${i}`).textContent = `RV: ${analysis.currentRv}%`;
+        document.getElementById(`main-stat-star-${i}`).hidden = !analysis.mainStatUseful;
     });
+    refreshArtifactRegistryRv();
 }
 
 // alterna la vista de los artefactos

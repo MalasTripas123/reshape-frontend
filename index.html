@@ -6,25 +6,31 @@
     <title>Reshape</title>
     <meta name="description" content="Optimiza los artefactos de tus personajes de Genshin Impact y planifica tus metas de atributos con Reshape.">
     <link rel="icon" type="image/png" sizes="256x256" href="./assets/dust_of_enlightenment_icon.png">
-    <link rel="stylesheet" href="style.css?v=remove-extra-labels">
+    <link rel="stylesheet" href="style.css?v=registry-disclosure">
     <!-- Update the form and its shared translations together, including imports from cached modules. -->
     <script type="importmap">
         {
             "imports": {
                 "./script/ui/account.js": "./script/ui/account.js?v=profile-link",
                 "./script/ui/account-copy.js": "./script/ui/account-copy.js?v=plan-notice",
-                "./script/ui/search.js": "./script/ui/search.js?v=profile-link",
+                "./script/ui/search.js": "./script/ui/search.js?v=artifact-registry",
                 "./script/ui/player-directory.js": "./script/ui/player-directory.js?v=profile-link",
                 "./script/ui/plan-sharing.js": "./script/ui/plan-sharing.js?v=plan-notice",
                 "./script/domain/account-store.js": "./script/domain/account-store.js?v=profile-link",
                 "./script/api/account-client.js": "./script/api/account-client.js?v=remember-me",
-                "./script/ui/language.js": "./script/ui/language.js?v=remove-extra-labels",
-                "./script/ui/navigation.js": "./script/ui/navigation.js?v=panel-frames",
-                "./script/ui/character.js": "./script/ui/character.js?v=section-dividers",
-                "./script/ui/maximizer.js": "./script/ui/maximizer.js?v=remove-extra-labels",
+                "./script/api/enka-client.js": "./script/api/enka-client.js?v=artifact-registry",
+                "./script/ui/language.js": "./script/ui/language.js?v=registry-disclosure",
+                "./script/ui/navigation.js": "./script/ui/navigation.js?v=registry-disclosure",
+                "./script/ui/character.js": "./script/ui/character.js?v=artifact-registry",
+                "./script/parcing/artifact-properties.js": "./script/parcing/artifact-properties.js?v=artifact-registry-columns",
+                "./script/ui/artifact-registry.js": "./script/ui/artifact-registry.js?v=artifact-registry-jump",
+                "./script/domain/artifact-order.js": "./script/domain/artifact-order.js?v=artifact-registry-columns",
+                "./script/domain/maximizer-calculator.js": "./script/domain/maximizer-calculator.js?v=artifact-ratings",
+                "./script/ui/maximizer.js": "./script/ui/maximizer.js?v=maximizer-stat-icons",
                 "./script/ui/attribute-planner.js": "./script/ui/attribute-planner.js?v=remove-extra-labels",
                 "./script/ui/artifact-reshape.js": "./script/ui/artifact-reshape.js?v=remove-extra-labels",
-                "./script/ui/profile-link.js": "./script/ui/profile-link.js?v=remove-extra-labels"
+                "./script/ui/profile-link.js": "./script/ui/profile-link.js?v=profile-builds",
+                "./script/ui/build-manager.js": "./script/ui/build-manager.js?v=profile-builds-current"
             }
         }
     </script>
@@ -130,6 +136,21 @@
         </form>
     </dialog>
 
+    <dialog id="profile-builds" class="account-dialog" aria-labelledby="profile-builds-title" aria-describedby="profile-builds-player">
+        <header class="build-manager-header">
+            <div>
+                <h2 id="profile-builds-title" data-i18n="buildManager.title">Gestionar builds</h2>
+                <p id="profile-builds-player"></p>
+            </div>
+            <form method="dialog">
+                <button type="submit" class="account-close" data-i18n-aria-label="buildManager.close" aria-label="Cerrar" autofocus>×</button>
+            </form>
+        </header>
+        <p id="profile-builds-empty" data-i18n="buildManager.empty" hidden></p>
+        <div id="profile-builds-characters"></div>
+        <div id="profile-builds-preview" popover="manual" role="tooltip"></div>
+    </dialog>
+
     <button type="button" id="mobile-section-nav-toggle" class="fav-menu-btn mobile-section-nav-toggle"
         aria-controls="section-nav" aria-expanded="false" aria-label="Navegación" title="Navegación"
         data-i18n-aria-label="nav.menu" data-i18n-title="nav.menu" hidden>
@@ -230,6 +251,11 @@
                 <span class="section-nav-mark">✦</span>
                 <span class="section-nav-label" data-i18n="nav.maximizer">Maximizador de atributos</span>
             </button>
+            <button type="button" class="section-nav-btn" data-nav-target="artifact-registry" aria-controls="artifact-registry">
+                <span class="section-nav-prefix">|</span>
+                <span class="section-nav-mark">✦</span>
+                <span class="section-nav-label" data-i18n="artifactRegistry.title">Lista de Artefactos</span>
+            </button>
         </nav>
         <div id="results-area" style="display: none;">
             <div id="player-info-bar">
@@ -292,7 +318,62 @@
             </aside>
             
             <section id="character-detail"></section>
+            <details id="artifact-registry" class="artifact-registry">
+                <summary>
+                    <img src="./assets/artifacts/artifacts.webp" alt="">
+                    <span class="section-title" data-i18n="artifactRegistry.title">Lista de Artefactos</span>
+                    <span class="panel-frame" aria-hidden="true"><span></span><span></span><span></span></span>
+                </summary>
+                <div class="artifact-registry-content">
+                    <form id="artifact-registry-filters" aria-label="Filtros de artefactos" data-i18n-aria-label="artifactRegistry.filters" hidden></form>
+                    <p id="artifact-registry-message" role="status" hidden></p>
+                    <button type="button" class="view-toggle-btn" id="artifact-registry-retry" data-i18n="artifactRegistry.retry" hidden>Volver a intentar</button>
+                    <p id="artifact-registry-empty" hidden></p>
+                    <div id="artifact-registry-table" role="region" tabindex="0"
+                        aria-label="Lista de Artefactos" data-i18n-aria-label="artifactRegistry.title" hidden>
+                        <table>
+                            <colgroup>
+                                <col class="artifact-registry-col-icon" span="2">
+                                <col class="artifact-registry-col-name">
+                                <col class="artifact-registry-col-main">
+                            </colgroup>
+                            <colgroup><col class="artifact-registry-col-substat" span="4"></colgroup>
+                            <colgroup><col class="artifact-registry-col-metric" span="2"></colgroup>
+                            <thead><tr>
+                                <th scope="col" class="artifact-registry-icon-heading"><button type="button" data-artifact-sort="character"
+                                    aria-label="Personaje" title="Personaje" data-i18n-aria-label="artifactRegistry.character" data-i18n-title="artifactRegistry.character">
+                                    <span data-i18n="artifactRegistry.characterShort" aria-hidden="true">PJ</span>
+                                    <small aria-hidden="true">↕</small></button></th>
+                                <th scope="col" class="artifact-registry-icon-heading"><button type="button" data-artifact-sort="set">
+                                    <span data-i18n="artifactRegistry.set">Set</span><small aria-hidden="true">↕</small></button></th>
+                                <th scope="col"><button type="button" data-artifact-sort="piece" aria-expanded="false" aria-controls="artifact-registry-sort-options">
+                                    <span data-i18n="artifactRegistry.piece">Pieza</span><small aria-hidden="true">↕</small></button></th>
+                                <th scope="col"><button type="button" data-artifact-sort="main" aria-label="Atributo principal"
+                                    data-i18n-aria-label="artifactRegistry.main" data-i18n-title="artifactRegistry.main">
+                                    <span class="artifact-registry-main-label" data-i18n="artifactRegistry.mainShort">Principal</span>
+                                    <span class="artifact-registry-main-short" data-i18n="artifactRegistry.mainNarrow" aria-hidden="true">Princ.</span>
+                                    <small aria-hidden="true">↕</small></button></th>
+                                <th scope="colgroup" colspan="4"><button type="button" data-artifact-sort="sub" aria-expanded="false" aria-controls="artifact-registry-sort-options">
+                                    <span>Subatributos</span><small aria-hidden="true">↕</small></button></th>
+                                <th scope="col" aria-sort="descending"><button type="button" data-artifact-sort="cv">CV<small aria-hidden="true">↓</small></button></th>
+                                <th scope="col"><button type="button" data-artifact-sort="rv" disabled>RV<small aria-hidden="true">↕</small></button></th>
+                            </tr></thead>
+                            <tbody id="artifact-registry-rows"></tbody>
+                        </table>
+                    </div>
+                    <div id="artifact-registry-sort-options" popover="auto" role="group" aria-label="Ordenar artefactos" data-i18n-aria-label="artifactRegistry.sort"></div>
+                    <div id="artifact-registry-pagination" hidden>
+                        <button type="button" class="view-toggle-btn" id="artifact-registry-previous" data-i18n="artifactRegistry.previous">Anterior</button>
+                        <output id="artifact-registry-page" aria-live="polite"></output>
+                        <button type="button" class="view-toggle-btn" id="artifact-registry-next" data-i18n="artifactRegistry.next">Siguiente</button>
+                    </div>
+                </div>
+            </details>
         </div>
+        <footer class="pillar-footer" role="contentinfo">
+            <strong>Reshape</strong>
+            <span data-i18n="app.footerDescription">Planificador de builds para Genshin Impact</span>
+        </footer>
     </main>
     <div id="loading-overlay" class="loading-overlay" aria-hidden="true">
         <div class="loading-modal" role="status" aria-live="polite">

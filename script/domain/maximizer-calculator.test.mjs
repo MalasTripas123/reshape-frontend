@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
+import test from 'node:test';
 import {
     analyzeArtifact,
+    artifactCvStars,
+    artifactRvStars,
     calculateArtifactRv,
     calculateCritValue,
     calculateMaxRolls,
@@ -66,6 +69,21 @@ assert.equal(isMainStatUseful(electroGoblet, dpsStats, true), true);
 assert.equal(isMainStatUseful(electroGoblet, dpsStats, false), false);
 assert.equal(calculateArtifactRv(electroGoblet, dpsStats), 440);
 assert.equal(calculateCritValue(electroGoblet), 25.6);
+
+test('artifact RV ratings use the theoretical percentage and the requested boundaries', () => {
+    const cases = [[0, 1], [39.9, 1], [40, 2], [49.9, 2], [50, 3], [69.9, 3], [70, 4], [85.9, 4], [86, 5], [100, 5]];
+    for (const [percent, stars] of cases) assert.equal(artifactRvStars(percent), stars);
+    assert.equal(artifactRvStars(analyzeArtifact(electroGoblet, dpsStats, true).theoreticalTotalPercent), 2);
+});
+
+test('crit ratings lower the maximum only for a crown with a critical main stat', () => {
+    const cases = [[0, 1], [10.88, 1], [10.9, 2], [21.76, 2], [21.8, 3], [32.64, 3], [32.7, 4], [43.52, 4], [43.6, 5], [54.4, 5]];
+    for (const [cv, stars] of cases) assert.equal(artifactCvStars(electroGoblet, cv), stars);
+    assert.equal(artifactCvStars({ type: 'Corona', mainStat: 'CR' }, 37.28), 4);
+    assert.equal(artifactCvStars({ type: 'Corona', mainStat: 'CR' }, 37.3), 5);
+    assert.equal(artifactCvStars({ type: 'Corona', mainStat: 'CD' }, 46.6), 5);
+    assert.equal(artifactCvStars({ type: 'Corona', mainStat: 'HP%' }, 37.3), 4);
+});
 
 const analysis = analyzeArtifact(electroGoblet, dpsStats, true);
 assert.equal(analysis.currentRv, 440);

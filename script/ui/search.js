@@ -8,7 +8,7 @@ import {
     setCharacters,
     setCurrentSelectedChar
 } from '../state.js';
-import { fetchPlayerProfile, localizeCharacterProfile, normalizeUid, refreshPlayerProfile, validateUid } from '../api/enka-client.js';
+import { fetchPlayerProfile, localizeCharacterProfile, normalizeCharacter, normalizeUid, refreshPlayerProfile, validateUid } from '../api/enka-client.js';
 import { catalog } from '../catalog/store.js';
 import { linkedCharacterId } from '../domain/character-link.js';
 import { hideLoading, showLoading } from './loading.js';
@@ -21,6 +21,7 @@ import { initPlayerDirectory, rememberPlayerProfile, resetPlayerDirectory } from
 import { activeAccount, accountScope } from '../domain/account-store.js';
 import { initProfileLink, loadProfileLink } from './profile-link.js';
 import { clearPlanner } from './attribute-planner.js';
+import { initArtifactRegistry, refreshArtifactRegistryRv, setArtifactRegistryProfile } from './artifact-registry.js';
 
 const PROFILE_UID_PARAM = 'uid';
 const PROFILE_CHARACTER_PARAM = 'char';
@@ -32,7 +33,8 @@ let isRefreshBusy = false;
 
 // inicia los eventos relevantes de search
 export function initSearchEvents() {
-    initProfileLink();
+    initProfileLink(applyVisibleBuild);
+    initArtifactRegistry();
     initCharacterGrids(selectCharacterFromGrid);
     initPlayerDirectory(uid => openPlayerProfile({ uid }));
     document.getElementById('refresh-profile-btn').addEventListener('click', refreshCurrentProfile);
@@ -141,6 +143,7 @@ function applyProfile(profile, { characterReference = '', keepSelectedCharacter 
     setCurrentPlayerId(profile.uid);
     setCurrentPlayer(profile.player);
     setCharacters(profile.characters);
+    setArtifactRegistryProfile(profile.uid, profile.characters);
     setRefreshCooldown(profile.cache?.cooldownSecondsRemaining ?? 0);
 
     document.getElementById('header-section').classList.add('minimized');
@@ -156,6 +159,16 @@ function applyProfile(profile, { characterReference = '', keepSelectedCharacter 
     return characterId;
 }
 
+function applyVisibleBuild(uid, snapshot) {
+    if (uid !== currentPlayerId) return;
+    const updated = normalizeCharacter(snapshot);
+    if (!updated) return;
+    setCharacters(characters.map(character => character.avatarId === updated.avatarId ? updated : character));
+    renderCharacterGrids(characters);
+    if (currentSelectedChar?.avatarId === updated.avatarId) showCharacter(updated.avatarId, false);
+    requestSectionNavigationSync();
+}
+
 function displayProfileCharacter(id, shouldScroll = true) {
     if (id) {
         showCharacter(id, shouldScroll);
@@ -166,6 +179,7 @@ function displayProfileCharacter(id, shouldScroll = true) {
     detail.replaceChildren();
     clearPlanner();
     setCurrentSelectedChar(null);
+    refreshArtifactRegistryRv();
     syncCharacterGridSelection();
     syncCharacterTheme();
     requestSectionNavigationSync();
@@ -257,6 +271,7 @@ export function resetSearch({ updateUrl = true } = {}) {
     clearPlanner();
     resetPlayerDirectory();
     setCurrentPlayerId(null);
+    setArtifactRegistryProfile(null);
     void loadProfileLink();
     setCurrentPlayer({});
     setCurrentSelectedChar(null);
