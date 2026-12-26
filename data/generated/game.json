@@ -34,6 +34,14 @@
           "icon": "./assets/talents/Skill_E_Ayaka.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Ayaka_01.png",
+        "https://enka.network/ui/UI_Talent_S_Ayaka_02.png",
+        "https://enka.network/ui/UI_Talent_U_Ayaka_02.png",
+        "https://enka.network/ui/UI_Talent_S_Ayaka_03.png",
+        "https://enka.network/ui/UI_Talent_U_Ayaka_01.png",
+        "https://enka.network/ui/UI_Talent_S_Ayaka_04.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
       "statsBaseId": "10000002",
@@ -179,6 +187,14 @@
           "proudId": 339,
           "icon": "./assets/talents/Skill_E_Qin_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Qin_01.png",
+        "https://enka.network/ui/UI_Talent_S_Qin_02.png",
+        "https://enka.network/ui/UI_Talent_U_Qin_02.png",
+        "https://enka.network/ui/UI_Talent_S_Qin_03.png",
+        "https://enka.network/ui/UI_Talent_U_Qin_01.png",
+        "https://enka.network/ui/UI_Talent_S_Qin_04.png"
       ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
@@ -326,6 +342,14 @@
           "icon": ""
         }
       ],
+      "constellations": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
       "statsBaseId": "10000005",
@@ -471,6 +495,14 @@
           "proudId": 439,
           "icon": "./assets/talents/Skill_E_Lisa_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Lisa_01.png",
+        "https://enka.network/ui/UI_Talent_S_Lisa_02.png",
+        "https://enka.network/ui/UI_Talent_U_Lisa_02.png",
+        "https://enka.network/ui/UI_Talent_S_Lisa_03.png",
+        "https://enka.network/ui/UI_Talent_U_Lisa_01.png",
+        "https://enka.network/ui/UI_Talent_S_Lisa_04.png"
       ],
       "rarity": 4,
       "weaponType": "WEAPON_CATALYST",
@@ -618,6 +650,14 @@
           "icon": ""
         }
       ],
+      "constellations": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
       "statsBaseId": "10000007",
@@ -763,6 +803,14 @@
           "proudId": 1439,
           "icon": "./assets/talents/Skill_E_Barbara_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Barbara_01.png",
+        "https://enka.network/ui/UI_Talent_S_Barbara_02.png",
+        "https://enka.network/ui/UI_Talent_U_Barbara_02.png",
+        "https://enka.network/ui/UI_Talent_S_Barbara_03.png",
+        "https://enka.network/ui/UI_Talent_U_Barbara_01.png",
+        "https://enka.network/ui/UI_Talent_S_Barbara_04.png"
       ],
       "rarity": 4,
       "weaponType": "WEAPON_CATALYST",
@@ -910,6 +958,14 @@
           "icon": "./assets/talents/Skill_E_Kaeya_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Kaeya_01.png",
+        "https://enka.network/ui/UI_Talent_S_Kaeya_02.png",
+        "https://enka.network/ui/UI_Talent_U_Kaeya_01.png",
+        "https://enka.network/ui/UI_Talent_S_Kaeya_03.png",
+        "https://enka.network/ui/UI_Talent_U_Kaeya_02.png",
+        "https://enka.network/ui/UI_Talent_S_Kaeya_04.png"
+      ],
       "rarity": 4,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
       "statsBaseId": "10000015",
@@ -1055,6 +1111,14 @@
           "proudId": 1639,
           "icon": "./assets/talents/Skill_E_Diluc_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Diluc_01.png",
+        "https://enka.network/ui/UI_Talent_S_Diluc_02.png",
+        "https://enka.network/ui/UI_Talent_U_Diluc_01.png",
+        "https://enka.network/ui/UI_Talent_S_Diluc_03.png",
+        "https://enka.network/ui/UI_Talent_U_Diluc_02.png",
+        "https://enka.network/ui/UI_Talent_S_Diluc_04.png"
       ],
       "rarity": 5,
       "weaponType": "WEAPON_CLAYMORE",
@@ -1202,6 +1266,14 @@
           "icon": "./assets/talents/Skill_E_Razor_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Razor_01.png",
+        "https://enka.network/ui/UI_Talent_S_Razor_02.png",
+        "https://enka.network/ui/UI_Talent_U_Razor_02.png",
+        "https://enka.network/ui/UI_Talent_S_Razor_03.png",
+        "https://enka.network/ui/UI_Talent_U_Razor_01.png",
+        "https://enka.network/ui/UI_Talent_S_Razor_04.png"
+      ],
       "rarity": 4,
       "weaponType": "WEAPON_CLAYMORE",
       "statsBaseId": "10000020",
@@ -1347,6 +1419,14 @@
           "proudId": 2139,
           "icon": "./assets/talents/Skill_E_Ambor.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Ambor_01.png",
+        "https://enka.network/ui/UI_Talent_S_Ambor_02.png",
+        "https://enka.network/ui/UI_Talent_U_Ambor_02.png",
+        "https://enka.network/ui/UI_Talent_S_Ambor_03.png",
+        "https://enka.network/ui/UI_Talent_U_Ambor_01.png",
+        "https://enka.network/ui/UI_Talent_S_Ambor_04.png"
       ],
       "rarity": 4,
       "weaponType": "WEAPON_BOW",
@@ -1494,6 +1574,14 @@
           "icon": "./assets/talents/Skill_E_Venti_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Venti_01.png",
+        "https://enka.network/ui/UI_Talent_S_Venti_02.png",
+        "https://enka.network/ui/UI_Talent_U_Venti_02.png",
+        "https://enka.network/ui/UI_Talent_S_Venti_03.png",
+        "https://enka.network/ui/UI_Talent_U_Venti_01.png",
+        "https://enka.network/ui/UI_Talent_S_Venti_04.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_BOW",
       "statsBaseId": "10000022",
@@ -1639,6 +1727,14 @@
           "proudId": 2339,
           "icon": "./assets/talents/Skill_E_Xiangling_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Xiangling_01.png",
+        "https://enka.network/ui/UI_Talent_S_Xiangling_02.png",
+        "https://enka.network/ui/UI_Talent_U_Xiangling_02.png",
+        "https://enka.network/ui/UI_Talent_S_Xiangling_03.png",
+        "https://enka.network/ui/UI_Talent_U_Xiangling_01.png",
+        "https://enka.network/ui/UI_Talent_S_Xiangling_04.png"
       ],
       "rarity": 4,
       "weaponType": "WEAPON_POLE",
@@ -1786,6 +1882,14 @@
           "icon": "./assets/talents/Skill_E_Beidou_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Beidou_02.png",
+        "https://enka.network/ui/UI_Talent_S_Beidou_01.png",
+        "https://enka.network/ui/UI_Talent_U_Beidou_01.png",
+        "https://enka.network/ui/UI_Talent_S_Beidou_03.png",
+        "https://enka.network/ui/UI_Talent_U_Beidou_02.png",
+        "https://enka.network/ui/UI_Talent_S_Beidou_04.png"
+      ],
       "rarity": 4,
       "weaponType": "WEAPON_CLAYMORE",
       "statsBaseId": "10000024",
@@ -1931,6 +2035,14 @@
           "proudId": 2539,
           "icon": "./assets/talents/Skill_E_Xingqiu_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Xingqiu_01.png",
+        "https://enka.network/ui/UI_Talent_S_Xingqiu_02.png",
+        "https://enka.network/ui/UI_Talent_U_Xingqiu_01.png",
+        "https://enka.network/ui/UI_Talent_S_Xingqiu_03.png",
+        "https://enka.network/ui/UI_Talent_U_Xingqiu_02.png",
+        "https://enka.network/ui/UI_Talent_S_Xingqiu_04.png"
       ],
       "rarity": 4,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
@@ -2078,6 +2190,14 @@
           "icon": "./assets/talents/Skill_E_Xiao_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Xiao_01.png",
+        "https://enka.network/ui/UI_Talent_S_Xiao_02.png",
+        "https://enka.network/ui/UI_Talent_U_Xiao_01.png",
+        "https://enka.network/ui/UI_Talent_S_Xiao_03.png",
+        "https://enka.network/ui/UI_Talent_U_Xiao_02.png",
+        "https://enka.network/ui/UI_Talent_S_Xiao_04.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_POLE",
       "statsBaseId": "10000026",
@@ -2223,6 +2343,14 @@
           "proudId": 2739,
           "icon": "./assets/talents/Skill_E_Ningguang_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Ningguang_01.png",
+        "https://enka.network/ui/UI_Talent_S_Ningguang_05.png",
+        "https://enka.network/ui/UI_Talent_U_Ningguang_02.png",
+        "https://enka.network/ui/UI_Talent_S_Ningguang_03.png",
+        "https://enka.network/ui/UI_Talent_U_Ningguang_01.png",
+        "https://enka.network/ui/UI_Talent_S_Ningguang_04.png"
       ],
       "rarity": 4,
       "weaponType": "WEAPON_CATALYST",
@@ -2370,6 +2498,14 @@
           "icon": "./assets/talents/Skill_E_Klee_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Klee_01.png",
+        "https://enka.network/ui/UI_Talent_S_Klee_02.png",
+        "https://enka.network/ui/UI_Talent_U_Klee_01.png",
+        "https://enka.network/ui/UI_Talent_S_Klee_03.png",
+        "https://enka.network/ui/UI_Talent_U_Klee_02.png",
+        "https://enka.network/ui/UI_Talent_S_Klee_04.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_CATALYST",
       "statsBaseId": "10000029",
@@ -2515,6 +2651,14 @@
           "proudId": 3039,
           "icon": "./assets/talents/Skill_E_Zhongli_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Zhongli_01.png",
+        "https://enka.network/ui/UI_Talent_S_Zhongli_02.png",
+        "https://enka.network/ui/UI_Talent_U_Zhongli_01.png",
+        "https://enka.network/ui/UI_Talent_S_Zhongli_03.png",
+        "https://enka.network/ui/UI_Talent_U_Zhongli_02.png",
+        "https://enka.network/ui/UI_Talent_S_Zhongli_04.png"
       ],
       "rarity": 5,
       "weaponType": "WEAPON_POLE",
@@ -2662,6 +2806,14 @@
           "icon": "./assets/talents/Skill_E_Fischl_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Fischl_01.png",
+        "https://enka.network/ui/UI_Talent_S_Fischl_02.png",
+        "https://enka.network/ui/UI_Talent_U_Fischl_01.png",
+        "https://enka.network/ui/UI_Talent_S_Fischl_03.png",
+        "https://enka.network/ui/UI_Talent_U_Fischl_02.png",
+        "https://enka.network/ui/UI_Talent_S_Fischl_04.png"
+      ],
       "rarity": 4,
       "weaponType": "WEAPON_BOW",
       "statsBaseId": "10000031",
@@ -2807,6 +2959,14 @@
           "proudId": 3239,
           "icon": "./assets/talents/Skill_E_Bennett_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Bennett_01.png",
+        "https://enka.network/ui/UI_Talent_S_Bennett_02.png",
+        "https://enka.network/ui/UI_Talent_U_Bennett_01.png",
+        "https://enka.network/ui/UI_Talent_S_Bennett_03.png",
+        "https://enka.network/ui/UI_Talent_U_Bennett_02.png",
+        "https://enka.network/ui/UI_Talent_S_Bennett_04.png"
       ],
       "rarity": 4,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
@@ -2954,6 +3114,14 @@
           "icon": "./assets/talents/Skill_E_Tartaglia_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Tartaglia_01.png",
+        "https://enka.network/ui/UI_Talent_S_Tartaglia_02.png",
+        "https://enka.network/ui/UI_Talent_U_Tartaglia_01.png",
+        "https://enka.network/ui/UI_Talent_S_Tartaglia_05.png",
+        "https://enka.network/ui/UI_Talent_U_Tartaglia_02.png",
+        "https://enka.network/ui/UI_Talent_S_Tartaglia_04.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_BOW",
       "statsBaseId": "10000033",
@@ -3099,6 +3267,14 @@
           "proudId": 3439,
           "icon": "./assets/talents/Skill_E_Noel_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Noel_01.png",
+        "https://enka.network/ui/UI_Talent_S_Noel_02.png",
+        "https://enka.network/ui/UI_Talent_U_Noel_01.png",
+        "https://enka.network/ui/UI_Talent_S_Noel_03.png",
+        "https://enka.network/ui/UI_Talent_U_Noel_02.png",
+        "https://enka.network/ui/UI_Talent_S_Noel_04.png"
       ],
       "rarity": 4,
       "weaponType": "WEAPON_CLAYMORE",
@@ -3246,6 +3422,14 @@
           "icon": "./assets/talents/Skill_E_Qiqi_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Qiqi_01.png",
+        "https://enka.network/ui/UI_Talent_S_Qiqi_02.png",
+        "https://enka.network/ui/UI_Talent_U_Qiqi_01.png",
+        "https://enka.network/ui/UI_Talent_S_Qiqi_03.png",
+        "https://enka.network/ui/UI_Talent_U_Qiqi_02.png",
+        "https://enka.network/ui/UI_Talent_S_Qiqi_04.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
       "statsBaseId": "10000035",
@@ -3391,6 +3575,14 @@
           "proudId": 3639,
           "icon": "./assets/talents/Skill_E_Chongyun_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Chongyun_01.png",
+        "https://enka.network/ui/UI_Talent_S_Chongyun_02.png",
+        "https://enka.network/ui/UI_Talent_U_Chongyun_01.png",
+        "https://enka.network/ui/UI_Talent_S_Chongyun_03.png",
+        "https://enka.network/ui/UI_Talent_U_Chongyun_02.png",
+        "https://enka.network/ui/UI_Talent_S_Chongyun_04.png"
       ],
       "rarity": 4,
       "weaponType": "WEAPON_CLAYMORE",
@@ -3538,6 +3730,14 @@
           "icon": "./assets/talents/Skill_E_Ganyu_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Ganyu_01.png",
+        "https://enka.network/ui/UI_Talent_S_Ganyu_02.png",
+        "https://enka.network/ui/UI_Talent_U_Ganyu_01.png",
+        "https://enka.network/ui/UI_Talent_S_Ganyu_03.png",
+        "https://enka.network/ui/UI_Talent_U_Ganyu_02.png",
+        "https://enka.network/ui/UI_Talent_S_Ganyu_04.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_BOW",
       "statsBaseId": "10000037",
@@ -3683,6 +3883,14 @@
           "proudId": 3839,
           "icon": "./assets/talents/Skill_E_Albedo_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Albedo_01.png",
+        "https://enka.network/ui/UI_Talent_S_Albedo_02.png",
+        "https://enka.network/ui/UI_Talent_U_Albedo_01.png",
+        "https://enka.network/ui/UI_Talent_S_Albedo_03.png",
+        "https://enka.network/ui/UI_Talent_U_Albedo_02.png",
+        "https://enka.network/ui/UI_Talent_S_Albedo_04.png"
       ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
@@ -3830,6 +4038,14 @@
           "icon": "./assets/talents/Skill_E_Diona_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Diona_01.png",
+        "https://enka.network/ui/UI_Talent_S_Diona_02.png",
+        "https://enka.network/ui/UI_Talent_U_Diona_01.png",
+        "https://enka.network/ui/UI_Talent_S_Diona_03.png",
+        "https://enka.network/ui/UI_Talent_U_Diona_02.png",
+        "https://enka.network/ui/UI_Talent_S_Diona_04.png"
+      ],
       "rarity": 4,
       "weaponType": "WEAPON_BOW",
       "statsBaseId": "10000039",
@@ -3975,6 +4191,14 @@
           "proudId": 4139,
           "icon": "./assets/talents/Skill_E_Mona_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Mona_01.png",
+        "https://enka.network/ui/UI_Talent_S_Mona_02.png",
+        "https://enka.network/ui/UI_Talent_U_Mona_01.png",
+        "https://enka.network/ui/UI_Talent_S_Mona_03.png",
+        "https://enka.network/ui/UI_Talent_U_Mona_02.png",
+        "https://enka.network/ui/UI_Talent_S_Mona_04.png"
       ],
       "rarity": 5,
       "weaponType": "WEAPON_CATALYST",
@@ -4122,6 +4346,14 @@
           "icon": "./assets/talents/Skill_E_Keqing_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Keqing_01.png",
+        "https://enka.network/ui/UI_Talent_S_Keqing_02.png",
+        "https://enka.network/ui/UI_Talent_U_Keqing_01.png",
+        "https://enka.network/ui/UI_Talent_S_Keqing_03.png",
+        "https://enka.network/ui/UI_Talent_U_Keqing_02.png",
+        "https://enka.network/ui/UI_Talent_S_Keqing_04.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
       "statsBaseId": "10000042",
@@ -4267,6 +4499,14 @@
           "proudId": 4339,
           "icon": "./assets/talents/Skill_E_Sucrose_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Sucrose_01.png",
+        "https://enka.network/ui/UI_Talent_S_Sucrose_02.png",
+        "https://enka.network/ui/UI_Talent_U_Sucrose_01.png",
+        "https://enka.network/ui/UI_Talent_S_Sucrose_03.png",
+        "https://enka.network/ui/UI_Talent_U_Sucrose_02.png",
+        "https://enka.network/ui/UI_Talent_S_Sucrose_04.png"
       ],
       "rarity": 4,
       "weaponType": "WEAPON_CATALYST",
@@ -4414,6 +4654,14 @@
           "icon": "./assets/talents/Skill_E_Xinyan_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Xinyan_01.png",
+        "https://enka.network/ui/UI_Talent_S_Xinyan_02.png",
+        "https://enka.network/ui/UI_Talent_U_Xinyan_01.png",
+        "https://enka.network/ui/UI_Talent_S_Xinyan_03.png",
+        "https://enka.network/ui/UI_Talent_U_Xinyan_02.png",
+        "https://enka.network/ui/UI_Talent_S_Xinyan_04.png"
+      ],
       "rarity": 4,
       "weaponType": "WEAPON_CLAYMORE",
       "statsBaseId": "10000044",
@@ -4559,6 +4807,14 @@
           "proudId": 4539,
           "icon": "./assets/talents/Skill_E_Rosaria_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Rosaria_01.png",
+        "https://enka.network/ui/UI_Talent_S_Rosaria_02.png",
+        "https://enka.network/ui/UI_Talent_U_Rosaria_01.png",
+        "https://enka.network/ui/UI_Talent_S_Rosaria_03.png",
+        "https://enka.network/ui/UI_Talent_U_Rosaria_02.png",
+        "https://enka.network/ui/UI_Talent_S_Rosaria_04.png"
       ],
       "rarity": 4,
       "weaponType": "WEAPON_POLE",
@@ -4706,6 +4962,14 @@
           "icon": "./assets/talents/Skill_E_Hutao_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Hutao_03.png",
+        "https://enka.network/ui/UI_Talent_S_Hutao_01.png",
+        "https://enka.network/ui/UI_Talent_U_Hutao_01.png",
+        "https://enka.network/ui/UI_Talent_S_Hutao_02.png",
+        "https://enka.network/ui/UI_Talent_U_Hutao_02.png",
+        "https://enka.network/ui/UI_Talent_S_Hutao_04.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_POLE",
       "statsBaseId": "10000046",
@@ -4851,6 +5115,14 @@
           "proudId": 4739,
           "icon": "./assets/talents/Skill_E_Kazuha_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Kazuha_01.png",
+        "https://enka.network/ui/UI_Talent_S_Kazuha_02.png",
+        "https://enka.network/ui/UI_Talent_U_Kazuha_01.png",
+        "https://enka.network/ui/UI_Talent_S_Kazuha_03.png",
+        "https://enka.network/ui/UI_Talent_U_Kazuha_02.png",
+        "https://enka.network/ui/UI_Talent_S_Kazuha_04.png"
       ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
@@ -4998,6 +5270,14 @@
           "icon": "./assets/talents/Skill_E_Feiyan_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Feiyan_01.png",
+        "https://enka.network/ui/UI_Talent_S_Feiyan_02.png",
+        "https://enka.network/ui/UI_Talent_U_Feiyan_01.png",
+        "https://enka.network/ui/UI_Talent_S_Feiyan_03.png",
+        "https://enka.network/ui/UI_Talent_U_Feiyan_02.png",
+        "https://enka.network/ui/UI_Talent_S_Feiyan_04.png"
+      ],
       "rarity": 4,
       "weaponType": "WEAPON_CATALYST",
       "statsBaseId": "10000048",
@@ -5143,6 +5423,14 @@
           "proudId": 4939,
           "icon": "./assets/talents/Skill_E_Yoimiya_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Yoimiya_01.png",
+        "https://enka.network/ui/UI_Talent_S_Yoimiya_02.png",
+        "https://enka.network/ui/UI_Talent_U_Yoimiya_01.png",
+        "https://enka.network/ui/UI_Talent_S_Yoimiya_03.png",
+        "https://enka.network/ui/UI_Talent_U_Yoimiya_02.png",
+        "https://enka.network/ui/UI_Talent_S_Yoimiya_04.png"
       ],
       "rarity": 5,
       "weaponType": "WEAPON_BOW",
@@ -5290,6 +5578,14 @@
           "icon": "./assets/talents/Skill_E_Tohma_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Tohma_01.png",
+        "https://enka.network/ui/UI_Talent_S_Tohma_02.png",
+        "https://enka.network/ui/UI_Talent_U_Tohma_01.png",
+        "https://enka.network/ui/UI_Talent_S_Tohma_03.png",
+        "https://enka.network/ui/UI_Talent_U_Tohma_02.png",
+        "https://enka.network/ui/UI_Talent_S_Tohma_04.png"
+      ],
       "rarity": 4,
       "weaponType": "WEAPON_POLE",
       "statsBaseId": "10000050",
@@ -5435,6 +5731,14 @@
           "proudId": 5139,
           "icon": "./assets/talents/Skill_E_Eula_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Eula_02.png",
+        "https://enka.network/ui/UI_Talent_S_Eula_01.png",
+        "https://enka.network/ui/UI_Talent_U_Eula_01.png",
+        "https://enka.network/ui/UI_Talent_S_Eula_03.png",
+        "https://enka.network/ui/UI_Talent_U_Eula_02.png",
+        "https://enka.network/ui/UI_Talent_S_Eula_04.png"
       ],
       "rarity": 5,
       "weaponType": "WEAPON_CLAYMORE",
@@ -5582,6 +5886,14 @@
           "icon": "./assets/talents/Skill_E_Shougun_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Shougun_01.png",
+        "https://enka.network/ui/UI_Talent_S_Shougun_03.png",
+        "https://enka.network/ui/UI_Talent_U_Shougun_02.png",
+        "https://enka.network/ui/UI_Talent_S_Shougun_02.png",
+        "https://enka.network/ui/UI_Talent_U_Shougun_01.png",
+        "https://enka.network/ui/UI_Talent_S_Shougun_04.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_POLE",
       "statsBaseId": "10000052",
@@ -5727,6 +6039,14 @@
           "proudId": 5339,
           "icon": "./assets/talents/Skill_E_Sayu_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Sayu_01.png",
+        "https://enka.network/ui/UI_Talent_S_Sayu_02.png",
+        "https://enka.network/ui/UI_Talent_U_Sayu_02.png",
+        "https://enka.network/ui/UI_Talent_S_Sayu_03.png",
+        "https://enka.network/ui/UI_Talent_U_Sayu_01.png",
+        "https://enka.network/ui/UI_Talent_S_Sayu_04.png"
       ],
       "rarity": 4,
       "weaponType": "WEAPON_CLAYMORE",
@@ -5874,6 +6194,14 @@
           "icon": "./assets/talents/Skill_E_Kokomi_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Kokomi_01.png",
+        "https://enka.network/ui/UI_Talent_S_Kokomi_02.png",
+        "https://enka.network/ui/UI_Talent_U_Kokomi_02.png",
+        "https://enka.network/ui/UI_Talent_S_Kokomi_03.png",
+        "https://enka.network/ui/UI_Talent_U_Kokomi_01.png",
+        "https://enka.network/ui/UI_Talent_S_Kokomi_04.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_CATALYST",
       "statsBaseId": "10000054",
@@ -6019,6 +6347,14 @@
           "proudId": 5539,
           "icon": "./assets/talents/Skill_E_Gorou_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Gorou_01.png",
+        "https://enka.network/ui/UI_Talent_S_Gorou_02.png",
+        "https://enka.network/ui/UI_Talent_U_Gorou_01.png",
+        "https://enka.network/ui/UI_Talent_S_Gorou_03.png",
+        "https://enka.network/ui/UI_Talent_U_Gorou_02.png",
+        "https://enka.network/ui/UI_Talent_S_Gorou_04.png"
       ],
       "rarity": 4,
       "weaponType": "WEAPON_BOW",
@@ -6166,6 +6502,14 @@
           "icon": "./assets/talents/Skill_E_Sara_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Sara_05.png",
+        "https://enka.network/ui/UI_Talent_S_Sara_02.png",
+        "https://enka.network/ui/UI_Talent_U_Sara_02.png",
+        "https://enka.network/ui/UI_Talent_S_Sara_03.png",
+        "https://enka.network/ui/UI_Talent_U_Sara_01.png",
+        "https://enka.network/ui/UI_Talent_S_Sara_04.png"
+      ],
       "rarity": 4,
       "weaponType": "WEAPON_BOW",
       "statsBaseId": "10000056",
@@ -6311,6 +6655,14 @@
           "proudId": 5739,
           "icon": "./assets/talents/Skill_E_Itto_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Itto_01.png",
+        "https://enka.network/ui/UI_Talent_S_Itto_02.png",
+        "https://enka.network/ui/UI_Talent_U_Itto_01.png",
+        "https://enka.network/ui/UI_Talent_S_Itto_03.png",
+        "https://enka.network/ui/UI_Talent_U_Itto_02.png",
+        "https://enka.network/ui/UI_Talent_S_Itto_04.png"
       ],
       "rarity": 5,
       "weaponType": "WEAPON_CLAYMORE",
@@ -6458,6 +6810,14 @@
           "icon": "./assets/talents/Skill_E_Yae_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Yae_01.png",
+        "https://enka.network/ui/UI_Talent_S_Yae_02.png",
+        "https://enka.network/ui/UI_Talent_U_Yae_01.png",
+        "https://enka.network/ui/UI_Talent_S_Yae_03.png",
+        "https://enka.network/ui/UI_Talent_U_Yae_02.png",
+        "https://enka.network/ui/UI_Talent_S_Yae_04.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_CATALYST",
       "statsBaseId": "10000058",
@@ -6603,6 +6963,14 @@
           "proudId": 5939,
           "icon": "./assets/talents/Skill_E_Heizo_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Heizo_01.png",
+        "https://enka.network/ui/UI_Talent_S_Heizo_02.png",
+        "https://enka.network/ui/UI_Talent_U_Heizo_01.png",
+        "https://enka.network/ui/UI_Talent_S_Heizo_03.png",
+        "https://enka.network/ui/UI_Talent_U_Heizo_02.png",
+        "https://enka.network/ui/UI_Talent_S_Heizo_04.png"
       ],
       "rarity": 4,
       "weaponType": "WEAPON_CATALYST",
@@ -6750,6 +7118,14 @@
           "icon": "./assets/talents/Skill_E_Yelan_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Yelan_01.png",
+        "https://enka.network/ui/UI_Talent_S_Yelan_02.png",
+        "https://enka.network/ui/UI_Talent_U_Yelan_01.png",
+        "https://enka.network/ui/UI_Talent_S_Yelan_03.png",
+        "https://enka.network/ui/UI_Talent_U_Yelan_02.png",
+        "https://enka.network/ui/UI_Talent_S_Yelan_04.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_BOW",
       "statsBaseId": "10000060",
@@ -6895,6 +7271,14 @@
           "proudId": 6139,
           "icon": "./assets/talents/Skill_E_Momoka_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Momoka_01.png",
+        "https://enka.network/ui/UI_Talent_S_Momoka_02.png",
+        "https://enka.network/ui/UI_Talent_U_Momoka_01.png",
+        "https://enka.network/ui/UI_Talent_S_Momoka_04.png",
+        "https://enka.network/ui/UI_Talent_U_Momoka_02.png",
+        "https://enka.network/ui/UI_Talent_S_Momoka_03.png"
       ],
       "rarity": 4,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
@@ -7042,6 +7426,14 @@
           "icon": "./assets/talents/Skill_E_Aloy_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Aloy_Lock.png",
+        "https://enka.network/ui/UI_Talent_S_Aloy_Lock.png",
+        "https://enka.network/ui/UI_Talent_S_Aloy_Lock.png",
+        "https://enka.network/ui/UI_Talent_S_Aloy_Lock.png",
+        "https://enka.network/ui/UI_Talent_S_Aloy_Lock.png",
+        "https://enka.network/ui/UI_Talent_S_Aloy_Lock.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_BOW",
       "statsBaseId": "10000062",
@@ -7187,6 +7579,14 @@
           "proudId": 6339,
           "icon": "./assets/talents/Skill_E_Shenhe_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Shenhe_02.png",
+        "https://enka.network/ui/UI_Talent_S_Shenhe_01.png",
+        "https://enka.network/ui/UI_Talent_U_Shenhe_01.png",
+        "https://enka.network/ui/UI_Talent_S_Shenhe_03.png",
+        "https://enka.network/ui/UI_Talent_U_Shenhe_02.png",
+        "https://enka.network/ui/UI_Talent_S_Shenhe_04.png"
       ],
       "rarity": 5,
       "weaponType": "WEAPON_POLE",
@@ -7334,6 +7734,14 @@
           "icon": "./assets/talents/Skill_E_Yunjin_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Yunjin_01.png",
+        "https://enka.network/ui/UI_Talent_S_Yunjin_02.png",
+        "https://enka.network/ui/UI_Talent_U_Yunjin_01.png",
+        "https://enka.network/ui/UI_Talent_S_Yunjin_03.png",
+        "https://enka.network/ui/UI_Talent_U_Yunjin_02.png",
+        "https://enka.network/ui/UI_Talent_S_Yunjin_04.png"
+      ],
       "rarity": 4,
       "weaponType": "WEAPON_POLE",
       "statsBaseId": "10000064",
@@ -7479,6 +7887,14 @@
           "proudId": 6539,
           "icon": "./assets/talents/Skill_E_Shinobu_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Shinobu_01.png",
+        "https://enka.network/ui/UI_Talent_S_Shinobu_02.png",
+        "https://enka.network/ui/UI_Talent_U_Shinobu_01.png",
+        "https://enka.network/ui/UI_Talent_S_Shinobu_03.png",
+        "https://enka.network/ui/UI_Talent_U_Shinobu_02.png",
+        "https://enka.network/ui/UI_Talent_S_Shinobu_04.png"
       ],
       "rarity": 4,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
@@ -7626,6 +8042,14 @@
           "icon": "./assets/talents/Skill_E_Ayato_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Ayato_01.png",
+        "https://enka.network/ui/UI_Talent_S_Ayato_02.png",
+        "https://enka.network/ui/UI_Talent_U_Ayato_02.png",
+        "https://enka.network/ui/UI_Talent_S_Ayato_03.png",
+        "https://enka.network/ui/UI_Talent_U_Ayato_01.png",
+        "https://enka.network/ui/UI_Talent_S_Ayato_04.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
       "statsBaseId": "10000066",
@@ -7771,6 +8195,14 @@
           "proudId": 6739,
           "icon": "./assets/talents/Skill_E_Collei_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Collei_01.png",
+        "https://enka.network/ui/UI_Talent_S_Collei_02.png",
+        "https://enka.network/ui/UI_Talent_U_Collei_02.png",
+        "https://enka.network/ui/UI_Talent_S_Collei_03.png",
+        "https://enka.network/ui/UI_Talent_U_Collei_01.png",
+        "https://enka.network/ui/UI_Talent_S_Collei_04.png"
       ],
       "rarity": 4,
       "weaponType": "WEAPON_BOW",
@@ -7918,6 +8350,14 @@
           "icon": "./assets/talents/Skill_E_Dori_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Dori_01.png",
+        "https://enka.network/ui/UI_Talent_S_Dori_02.png",
+        "https://enka.network/ui/UI_Talent_U_Dori_02.png",
+        "https://enka.network/ui/UI_Talent_S_Dori_03.png",
+        "https://enka.network/ui/UI_Talent_U_Dori_01.png",
+        "https://enka.network/ui/UI_Talent_S_Dori_04.png"
+      ],
       "rarity": 4,
       "weaponType": "WEAPON_CLAYMORE",
       "statsBaseId": "10000068",
@@ -8063,6 +8503,14 @@
           "proudId": 6939,
           "icon": "./assets/talents/Skill_E_Tighnari_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Tighnari_01.png",
+        "https://enka.network/ui/UI_Talent_S_Tighnari_02.png",
+        "https://enka.network/ui/UI_Talent_U_Tighnari_01.png",
+        "https://enka.network/ui/UI_Talent_S_Tighnari_03.png",
+        "https://enka.network/ui/UI_Talent_U_Tighnari_02.png",
+        "https://enka.network/ui/UI_Talent_S_Tighnari_04.png"
       ],
       "rarity": 5,
       "weaponType": "WEAPON_BOW",
@@ -8210,6 +8658,14 @@
           "icon": "./assets/talents/Skill_E_Nilou_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Nilou_01.png",
+        "https://enka.network/ui/UI_Talent_S_Nilou_02.png",
+        "https://enka.network/ui/UI_Talent_U_Nilou_01.png",
+        "https://enka.network/ui/UI_Talent_S_Nilou_03.png",
+        "https://enka.network/ui/UI_Talent_U_Nilou_02.png",
+        "https://enka.network/ui/UI_Talent_S_Nilou_04.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
       "statsBaseId": "10000070",
@@ -8355,6 +8811,14 @@
           "proudId": 7139,
           "icon": "./assets/talents/Skill_E_Cyno_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Cyno_01.png",
+        "https://enka.network/ui/UI_Talent_S_Cyno_02.png",
+        "https://enka.network/ui/UI_Talent_U_Cyno_01.png",
+        "https://enka.network/ui/UI_Talent_S_Cyno_03.png",
+        "https://enka.network/ui/UI_Talent_U_Cyno_02.png",
+        "https://enka.network/ui/UI_Talent_S_Cyno_04.png"
       ],
       "rarity": 5,
       "weaponType": "WEAPON_POLE",
@@ -8502,6 +8966,14 @@
           "icon": "./assets/talents/Skill_E_Candace_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Candace_01.png",
+        "https://enka.network/ui/UI_Talent_S_Candace_02.png",
+        "https://enka.network/ui/UI_Talent_U_Candace_01.png",
+        "https://enka.network/ui/UI_Talent_S_Candace_03.png",
+        "https://enka.network/ui/UI_Talent_U_Candace_02.png",
+        "https://enka.network/ui/UI_Talent_S_Candace_04.png"
+      ],
       "rarity": 4,
       "weaponType": "WEAPON_POLE",
       "statsBaseId": "10000072",
@@ -8647,6 +9119,14 @@
           "proudId": 7339,
           "icon": "./assets/talents/Skill_E_Nahida_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Nahida_01.png",
+        "https://enka.network/ui/UI_Talent_S_Nahida_02.png",
+        "https://enka.network/ui/UI_Talent_U_Nahida_01.png",
+        "https://enka.network/ui/UI_Talent_S_Nahida_03.png",
+        "https://enka.network/ui/UI_Talent_U_Nahida_02.png",
+        "https://enka.network/ui/UI_Talent_S_Nahida_04.png"
       ],
       "rarity": 5,
       "weaponType": "WEAPON_CATALYST",
@@ -8794,6 +9274,14 @@
           "icon": "./assets/talents/Skill_E_Layla_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Layla_01.png",
+        "https://enka.network/ui/UI_Talent_S_Layla_02.png",
+        "https://enka.network/ui/UI_Talent_U_Layla_01.png",
+        "https://enka.network/ui/UI_Talent_S_Layla_03.png",
+        "https://enka.network/ui/UI_Talent_U_Layla_02.png",
+        "https://enka.network/ui/UI_Talent_S_Layla_04.png"
+      ],
       "rarity": 4,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
       "statsBaseId": "10000074",
@@ -8939,6 +9427,14 @@
           "proudId": 7539,
           "icon": "./assets/talents/Skill_E_Wanderer_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Wanderer_01.png",
+        "https://enka.network/ui/UI_Talent_S_Wanderer_02.png",
+        "https://enka.network/ui/UI_Talent_U_Wanderer_02.png",
+        "https://enka.network/ui/UI_Talent_S_Wanderer_03.png",
+        "https://enka.network/ui/UI_Talent_U_Wanderer_01.png",
+        "https://enka.network/ui/UI_Talent_S_Wanderer_04.png"
       ],
       "rarity": 5,
       "weaponType": "WEAPON_CATALYST",
@@ -9086,6 +9582,14 @@
           "icon": "./assets/talents/Skill_E_Faruzan_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Faruzan_01.png",
+        "https://enka.network/ui/UI_Talent_S_Faruzan_02.png",
+        "https://enka.network/ui/UI_Talent_U_Faruzan_01.png",
+        "https://enka.network/ui/UI_Talent_S_Faruzan_03.png",
+        "https://enka.network/ui/UI_Talent_U_Faruzan_02.png",
+        "https://enka.network/ui/UI_Talent_S_Faruzan_04.png"
+      ],
       "rarity": 4,
       "weaponType": "WEAPON_BOW",
       "statsBaseId": "10000076",
@@ -9231,6 +9735,14 @@
           "proudId": 7739,
           "icon": "./assets/talents/Skill_E_Yaoyao_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Yaoyao_01.png",
+        "https://enka.network/ui/UI_Talent_S_Yaoyao_02.png",
+        "https://enka.network/ui/UI_Talent_U_Yaoyao_01.png",
+        "https://enka.network/ui/UI_Talent_S_Yaoyao_03.png",
+        "https://enka.network/ui/UI_Talent_U_Yaoyao_02.png",
+        "https://enka.network/ui/UI_Talent_S_Yaoyao_04.png"
       ],
       "rarity": 4,
       "weaponType": "WEAPON_POLE",
@@ -9378,6 +9890,14 @@
           "icon": "./assets/talents/Skill_E_Alhatham_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Alhatham_02.png",
+        "https://enka.network/ui/UI_Talent_S_Alhatham_01.png",
+        "https://enka.network/ui/UI_Talent_U_Alhatham_01.png",
+        "https://enka.network/ui/UI_Talent_S_Alhatham_03.png",
+        "https://enka.network/ui/UI_Talent_U_Alhatham_02.png",
+        "https://enka.network/ui/UI_Talent_S_Alhatham_04.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
       "statsBaseId": "10000078",
@@ -9523,6 +10043,14 @@
           "proudId": 7939,
           "icon": "./assets/talents/Skill_E_Dehya_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Dehya_01.png",
+        "https://enka.network/ui/UI_Talent_S_Dehya_02.png",
+        "https://enka.network/ui/UI_Talent_U_Dehya_01.png",
+        "https://enka.network/ui/UI_Talent_S_Dehya_03.png",
+        "https://enka.network/ui/UI_Talent_U_Dehya_02.png",
+        "https://enka.network/ui/UI_Talent_S_Dehya_04.png"
       ],
       "rarity": 5,
       "weaponType": "WEAPON_CLAYMORE",
@@ -9670,6 +10198,14 @@
           "icon": "./assets/talents/Skill_E_Mika_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Mika_01.png",
+        "https://enka.network/ui/UI_Talent_S_Mika_02.png",
+        "https://enka.network/ui/UI_Talent_U_Mika_01.png",
+        "https://enka.network/ui/UI_Talent_S_Mika_03.png",
+        "https://enka.network/ui/UI_Talent_U_Mika_02.png",
+        "https://enka.network/ui/UI_Talent_S_Mika_04.png"
+      ],
       "rarity": 4,
       "weaponType": "WEAPON_POLE",
       "statsBaseId": "10000080",
@@ -9815,6 +10351,14 @@
           "proudId": 8139,
           "icon": "./assets/talents/Skill_E_Kaveh_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Kaveh_01.png",
+        "https://enka.network/ui/UI_Talent_S_Kaveh_02.png",
+        "https://enka.network/ui/UI_Talent_U_Kaveh_02.png",
+        "https://enka.network/ui/UI_Talent_S_Kaveh_03.png",
+        "https://enka.network/ui/UI_Talent_U_Kaveh_01.png",
+        "https://enka.network/ui/UI_Talent_S_Kaveh_04.png"
       ],
       "rarity": 4,
       "weaponType": "WEAPON_CLAYMORE",
@@ -9962,6 +10506,14 @@
           "icon": "./assets/talents/Skill_E_Baizhuer_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Baizhuer_01.png",
+        "https://enka.network/ui/UI_Talent_S_Baizhuer_02.png",
+        "https://enka.network/ui/UI_Talent_U_Baizhuer_01.png",
+        "https://enka.network/ui/UI_Talent_S_Baizhuer_03.png",
+        "https://enka.network/ui/UI_Talent_U_Baizhuer_02.png",
+        "https://enka.network/ui/UI_Talent_S_Baizhuer_04.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_CATALYST",
       "statsBaseId": "10000082",
@@ -10107,6 +10659,14 @@
           "proudId": 8339,
           "icon": "./assets/talents/Skill_E_Linette_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Linette_01.png",
+        "https://enka.network/ui/UI_Talent_S_Linette_02.png",
+        "https://enka.network/ui/UI_Talent_U_Linette_01.png",
+        "https://enka.network/ui/UI_Talent_S_Linette_03.png",
+        "https://enka.network/ui/UI_Talent_U_Linette_02.png",
+        "https://enka.network/ui/UI_Talent_S_Linette_04.png"
       ],
       "rarity": 4,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
@@ -10254,6 +10814,14 @@
           "icon": "./assets/talents/Skill_E_Liney_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Liney_01.png",
+        "https://enka.network/ui/UI_Talent_S_Liney_03.png",
+        "https://enka.network/ui/UI_Talent_U_Liney_01.png",
+        "https://enka.network/ui/UI_Talent_S_Liney_02.png",
+        "https://enka.network/ui/UI_Talent_U_Liney_02.png",
+        "https://enka.network/ui/UI_Talent_S_Liney_04.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_BOW",
       "statsBaseId": "10000084",
@@ -10399,6 +10967,14 @@
           "proudId": 8539,
           "icon": "./assets/talents/Skill_E_Freminet_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Freminet_01.png",
+        "https://enka.network/ui/UI_Talent_S_Freminet_02.png",
+        "https://enka.network/ui/UI_Talent_U_Freminet_01.png",
+        "https://enka.network/ui/UI_Talent_S_Freminet_03.png",
+        "https://enka.network/ui/UI_Talent_U_Freminet_02.png",
+        "https://enka.network/ui/UI_Talent_S_Freminet_04.png"
       ],
       "rarity": 4,
       "weaponType": "WEAPON_CLAYMORE",
@@ -10546,6 +11122,14 @@
           "icon": "./assets/talents/Skill_E_Wriothesley_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Wriothesley_01.png",
+        "https://enka.network/ui/UI_Talent_S_Wriothesley_02.png",
+        "https://enka.network/ui/UI_Talent_U_Wriothesley_01.png",
+        "https://enka.network/ui/UI_Talent_S_Wriothesley_03.png",
+        "https://enka.network/ui/UI_Talent_U_Wriothesley_02.png",
+        "https://enka.network/ui/UI_Talent_S_Wriothesley_04.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_CATALYST",
       "statsBaseId": "10000086",
@@ -10691,6 +11275,14 @@
           "proudId": 8739,
           "icon": "./assets/talents/Skill_E_Neuvillette_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Neuvillette_01.png",
+        "https://enka.network/ui/UI_Talent_S_Neuvillette_02.png",
+        "https://enka.network/ui/UI_Talent_U_Neuvillette_01.png",
+        "https://enka.network/ui/UI_Talent_S_Neuvillette_03.png",
+        "https://enka.network/ui/UI_Talent_U_Neuvillette_02.png",
+        "https://enka.network/ui/UI_Talent_S_Neuvillette_04.png"
       ],
       "rarity": 5,
       "weaponType": "WEAPON_CATALYST",
@@ -10838,6 +11430,14 @@
           "icon": "./assets/talents/Skill_E_Charlotte_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Charlotte_01.png",
+        "https://enka.network/ui/UI_Talent_S_Charlotte_02.png",
+        "https://enka.network/ui/UI_Talent_U_Charlotte_01.png",
+        "https://enka.network/ui/UI_Talent_S_Charlotte_03.png",
+        "https://enka.network/ui/UI_Talent_U_Charlotte_02.png",
+        "https://enka.network/ui/UI_Talent_S_Charlotte_04.png"
+      ],
       "rarity": 4,
       "weaponType": "WEAPON_CATALYST",
       "statsBaseId": "10000088",
@@ -10983,6 +11583,14 @@
           "proudId": 8939,
           "icon": "./assets/talents/Skill_E_Furina_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Furina_01.png",
+        "https://enka.network/ui/UI_Talent_S_Furina_04.png",
+        "https://enka.network/ui/UI_Talent_U_Furina_02.png",
+        "https://enka.network/ui/UI_Talent_S_Furina_03.png",
+        "https://enka.network/ui/UI_Talent_U_Furina_01.png",
+        "https://enka.network/ui/UI_Talent_S_Furina_02.png"
       ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
@@ -11130,6 +11738,14 @@
           "icon": "./assets/talents/Skill_E_Chevreuse_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Chevreuse_01.png",
+        "https://enka.network/ui/UI_Talent_S_Chevreuse_02.png",
+        "https://enka.network/ui/UI_Talent_U_Chevreuse_01.png",
+        "https://enka.network/ui/UI_Talent_S_Chevreuse_03.png",
+        "https://enka.network/ui/UI_Talent_U_Chevreuse_02.png",
+        "https://enka.network/ui/UI_Talent_S_Chevreuse_04.png"
+      ],
       "rarity": 4,
       "weaponType": "WEAPON_POLE",
       "statsBaseId": "10000090",
@@ -11275,6 +11891,14 @@
           "proudId": 9139,
           "icon": "./assets/talents/Skill_E_Navia_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Navia_01.png",
+        "https://enka.network/ui/UI_Talent_S_Navia_02.png",
+        "https://enka.network/ui/UI_Talent_U_Navia_01.png",
+        "https://enka.network/ui/UI_Talent_S_Navia_03.png",
+        "https://enka.network/ui/UI_Talent_U_Navia_02.png",
+        "https://enka.network/ui/UI_Talent_S_Navia_04.png"
       ],
       "rarity": 5,
       "weaponType": "WEAPON_CLAYMORE",
@@ -11422,6 +12046,14 @@
           "icon": "./assets/talents/Skill_E_Gaming_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Gaming_01.png",
+        "https://enka.network/ui/UI_Talent_S_Gaming_02.png",
+        "https://enka.network/ui/UI_Talent_U_Gaming_01.png",
+        "https://enka.network/ui/UI_Talent_S_Gaming_03.png",
+        "https://enka.network/ui/UI_Talent_U_Gaming_02.png",
+        "https://enka.network/ui/UI_Talent_S_Gaming_04.png"
+      ],
       "rarity": 4,
       "weaponType": "WEAPON_CLAYMORE",
       "statsBaseId": "10000092",
@@ -11567,6 +12199,14 @@
           "proudId": 9339,
           "icon": "./assets/talents/Skill_E_Liuyun_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Liuyun_01.png",
+        "https://enka.network/ui/UI_Talent_S_Liuyun_02.png",
+        "https://enka.network/ui/UI_Talent_U_Liuyun_02.png",
+        "https://enka.network/ui/UI_Talent_S_Liuyun_03.png",
+        "https://enka.network/ui/UI_Talent_U_Liuyun_01.png",
+        "https://enka.network/ui/UI_Talent_S_Liuyun_04.png"
       ],
       "rarity": 5,
       "weaponType": "WEAPON_CATALYST",
@@ -11714,6 +12354,14 @@
           "icon": "./assets/talents/Skill_E_Chiori_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Chiori_01.png",
+        "https://enka.network/ui/UI_Talent_S_Chiori_03.png",
+        "https://enka.network/ui/UI_Talent_U_Chiori_01.png",
+        "https://enka.network/ui/UI_Talent_S_Chiori_02.png",
+        "https://enka.network/ui/UI_Talent_U_Chiori_02.png",
+        "https://enka.network/ui/UI_Talent_S_Chiori_04.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
       "statsBaseId": "10000094",
@@ -11859,6 +12507,14 @@
           "proudId": 9539,
           "icon": "./assets/talents/Skill_E_Sigewinne_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Sigewinne_01.png",
+        "https://enka.network/ui/UI_Talent_S_Sigewinne_02.png",
+        "https://enka.network/ui/UI_Talent_U_Sigewinne_01.png",
+        "https://enka.network/ui/UI_Talent_S_Sigewinne_03.png",
+        "https://enka.network/ui/UI_Talent_U_Sigewinne_02.png",
+        "https://enka.network/ui/UI_Talent_S_Sigewinne_04.png"
       ],
       "rarity": 5,
       "weaponType": "WEAPON_BOW",
@@ -12006,6 +12662,14 @@
           "icon": "./assets/talents/Skill_E_Arlecchino_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Arlecchino_01.png",
+        "https://enka.network/ui/UI_Talent_S_Arlecchino_02.png",
+        "https://enka.network/ui/UI_Talent_U_Arlecchino_01.png",
+        "https://enka.network/ui/UI_Talent_S_Arlecchino_03.png",
+        "https://enka.network/ui/UI_Talent_U_Arlecchino_02.png",
+        "https://enka.network/ui/UI_Talent_S_Arlecchino_04.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_POLE",
       "statsBaseId": "10000096",
@@ -12151,6 +12815,14 @@
           "proudId": 9739,
           "icon": "./assets/talents/Skill_E_Sethos_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Sethos_01.png",
+        "https://enka.network/ui/UI_Talent_S_Sethos_02.png",
+        "https://enka.network/ui/UI_Talent_U_Sethos_01.png",
+        "https://enka.network/ui/UI_Talent_S_Sethos_03.png",
+        "https://enka.network/ui/UI_Talent_U_Sethos_02.png",
+        "https://enka.network/ui/UI_Talent_S_Sethos_04.png"
       ],
       "rarity": 4,
       "weaponType": "WEAPON_BOW",
@@ -12298,6 +12970,14 @@
           "icon": "./assets/talents/Skill_E_Clorinde_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Clorinde_01.png",
+        "https://enka.network/ui/UI_Talent_S_Clorinde_02.png",
+        "https://enka.network/ui/UI_Talent_U_Clorinde_02.png",
+        "https://enka.network/ui/UI_Talent_S_Clorinde_03.png",
+        "https://enka.network/ui/UI_Talent_U_Clorinde_01.png",
+        "https://enka.network/ui/UI_Talent_S_Clorinde_04.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
       "statsBaseId": "10000098",
@@ -12443,6 +13123,14 @@
           "proudId": 9939,
           "icon": "./assets/talents/Skill_E_Emilie_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Emilie_01.png",
+        "https://enka.network/ui/UI_Talent_S_Emilie_02.png",
+        "https://enka.network/ui/UI_Talent_U_Emilie_01.png",
+        "https://enka.network/ui/UI_Talent_S_Emilie_03.png",
+        "https://enka.network/ui/UI_Talent_U_Emilie_02.png",
+        "https://enka.network/ui/UI_Talent_S_Emilie_04.png"
       ],
       "rarity": 5,
       "weaponType": "WEAPON_POLE",
@@ -12590,6 +13278,14 @@
           "icon": "./assets/talents/Skill_E_Kachina_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Kachina_01.png",
+        "https://enka.network/ui/UI_Talent_S_Kachina_02.png",
+        "https://enka.network/ui/UI_Talent_U_Kachina_01.png",
+        "https://enka.network/ui/UI_Talent_S_Kachina_03.png",
+        "https://enka.network/ui/UI_Talent_U_Kachina_02.png",
+        "https://enka.network/ui/UI_Talent_S_Kachina_04.png"
+      ],
       "rarity": 4,
       "weaponType": "WEAPON_POLE",
       "statsBaseId": "10000100",
@@ -12735,6 +13431,14 @@
           "proudId": 10139,
           "icon": "./assets/talents/Skill_E_Kinich_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Kinich_01.png",
+        "https://enka.network/ui/UI_Talent_S_Kinich_02.png",
+        "https://enka.network/ui/UI_Talent_U_Kinich_01.png",
+        "https://enka.network/ui/UI_Talent_S_Kinich_03.png",
+        "https://enka.network/ui/UI_Talent_U_Kinich_02.png",
+        "https://enka.network/ui/UI_Talent_S_Kinich_04.png"
       ],
       "rarity": 5,
       "weaponType": "WEAPON_CLAYMORE",
@@ -12882,6 +13586,14 @@
           "icon": "./assets/talents/Skill_E_Mualani_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Mualani_01.png",
+        "https://enka.network/ui/UI_Talent_S_Mualani_02.png",
+        "https://enka.network/ui/UI_Talent_U_Mualani_01.png",
+        "https://enka.network/ui/UI_Talent_S_Mualani_03.png",
+        "https://enka.network/ui/UI_Talent_U_Mualani_02.png",
+        "https://enka.network/ui/UI_Talent_S_Mualani_04.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_CATALYST",
       "statsBaseId": "10000102",
@@ -13027,6 +13739,14 @@
           "proudId": 10339,
           "icon": "./assets/talents/Skill_E_Xilonen_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Xilonen_01.png",
+        "https://enka.network/ui/UI_Talent_S_Xilonen_02.png",
+        "https://enka.network/ui/UI_Talent_U_Xilonen_01.png",
+        "https://enka.network/ui/UI_Talent_S_Xilonen_03.png",
+        "https://enka.network/ui/UI_Talent_U_Xilonen_02.png",
+        "https://enka.network/ui/UI_Talent_S_Xilonen_04.png"
       ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
@@ -13174,6 +13894,14 @@
           "icon": "./assets/talents/Skill_E_Chasca_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Chasca_01.png",
+        "https://enka.network/ui/UI_Talent_S_Chasca_02.png",
+        "https://enka.network/ui/UI_Talent_U_Chasca_01.png",
+        "https://enka.network/ui/UI_Talent_S_Chasca_03.png",
+        "https://enka.network/ui/UI_Talent_U_Chasca_02.png",
+        "https://enka.network/ui/UI_Talent_S_Chasca_04.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_BOW",
       "statsBaseId": "10000104",
@@ -13319,6 +14047,14 @@
           "proudId": 10539,
           "icon": "./assets/talents/Skill_E_Olorun_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Olorun_01.png",
+        "https://enka.network/ui/UI_Talent_S_Olorun_02.png",
+        "https://enka.network/ui/UI_Talent_U_Olorun_01.png",
+        "https://enka.network/ui/UI_Talent_S_Olorun_03.png",
+        "https://enka.network/ui/UI_Talent_U_Olorun_02.png",
+        "https://enka.network/ui/UI_Talent_S_Olorun_04.png"
       ],
       "rarity": 4,
       "weaponType": "WEAPON_BOW",
@@ -13466,6 +14202,14 @@
           "icon": "./assets/talents/Skill_E_Mavuika_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Mavuika_01.png",
+        "https://enka.network/ui/UI_Talent_S_Mavuika_02.png",
+        "https://enka.network/ui/UI_Talent_U_Mavuika_01.png",
+        "https://enka.network/ui/UI_Talent_S_Mavuika_03.png",
+        "https://enka.network/ui/UI_Talent_U_Mavuika_02.png",
+        "https://enka.network/ui/UI_Talent_S_Mavuika_04.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_CLAYMORE",
       "statsBaseId": "10000106",
@@ -13611,6 +14355,14 @@
           "proudId": 10739,
           "icon": "./assets/talents/Skill_E_Citlali_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Citlali_01.png",
+        "https://enka.network/ui/UI_Talent_S_Citlali_02.png",
+        "https://enka.network/ui/UI_Talent_U_Citlali_01.png",
+        "https://enka.network/ui/UI_Talent_S_Citlali_03.png",
+        "https://enka.network/ui/UI_Talent_U_Citlali_02.png",
+        "https://enka.network/ui/UI_Talent_S_Citlali_04.png"
       ],
       "rarity": 5,
       "weaponType": "WEAPON_CATALYST",
@@ -13758,6 +14510,14 @@
           "icon": "./assets/talents/Skill_E_Lanyan_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Lanyan_01.png",
+        "https://enka.network/ui/UI_Talent_S_Lanyan_02.png",
+        "https://enka.network/ui/UI_Talent_U_Lanyan_01.png",
+        "https://enka.network/ui/UI_Talent_S_Lanyan_03.png",
+        "https://enka.network/ui/UI_Talent_U_Lanyan_02.png",
+        "https://enka.network/ui/UI_Talent_S_Lanyan_04.png"
+      ],
       "rarity": 4,
       "weaponType": "WEAPON_CATALYST",
       "statsBaseId": "10000108",
@@ -13903,6 +14663,14 @@
           "proudId": 10939,
           "icon": "./assets/talents/Skill_E_Mizuki_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Mizuki_01.png",
+        "https://enka.network/ui/UI_Talent_S_Mizuki_02.png",
+        "https://enka.network/ui/UI_Talent_U_Mizuki_01.png",
+        "https://enka.network/ui/UI_Talent_S_Mizuki_03.png",
+        "https://enka.network/ui/UI_Talent_U_Mizuki_02.png",
+        "https://enka.network/ui/UI_Talent_S_Mizuki_04.png"
       ],
       "rarity": 5,
       "weaponType": "WEAPON_CATALYST",
@@ -14050,6 +14818,14 @@
           "icon": "./assets/talents/Skill_E_Iansan_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Iansan_01.png",
+        "https://enka.network/ui/UI_Talent_S_Iansan_02.png",
+        "https://enka.network/ui/UI_Talent_U_Iansan_01.png",
+        "https://enka.network/ui/UI_Talent_S_Iansan_03.png",
+        "https://enka.network/ui/UI_Talent_U_Iansan_02.png",
+        "https://enka.network/ui/UI_Talent_S_Iansan_04.png"
+      ],
       "rarity": 4,
       "weaponType": "WEAPON_POLE",
       "statsBaseId": "10000110",
@@ -14195,6 +14971,14 @@
           "proudId": 11139,
           "icon": "./assets/talents/Skill_E_Varesa_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Varesa_01.png",
+        "https://enka.network/ui/UI_Talent_S_Varesa_02.png",
+        "https://enka.network/ui/UI_Talent_U_Varesa_01.png",
+        "https://enka.network/ui/UI_Talent_S_Varesa_03.png",
+        "https://enka.network/ui/UI_Talent_U_Varesa_02.png",
+        "https://enka.network/ui/UI_Talent_S_Varesa_04.png"
       ],
       "rarity": 5,
       "weaponType": "WEAPON_CATALYST",
@@ -14342,6 +15126,14 @@
           "icon": "./assets/talents/Skill_E_Escoffier_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Escoffier_01.png",
+        "https://enka.network/ui/UI_Talent_S_Escoffier_02.png",
+        "https://enka.network/ui/UI_Talent_U_Escoffier_01.png",
+        "https://enka.network/ui/UI_Talent_S_Escoffier_03.png",
+        "https://enka.network/ui/UI_Talent_U_Escoffier_02.png",
+        "https://enka.network/ui/UI_Talent_S_Escoffier_04.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_POLE",
       "statsBaseId": "10000112",
@@ -14487,6 +15279,14 @@
           "proudId": 11339,
           "icon": "./assets/talents/Skill_E_Ifa_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Ifa_01.png",
+        "https://enka.network/ui/UI_Talent_S_Ifa_02.png",
+        "https://enka.network/ui/UI_Talent_U_Ifa_01.png",
+        "https://enka.network/ui/UI_Talent_S_Ifa_03.png",
+        "https://enka.network/ui/UI_Talent_U_Ifa_02.png",
+        "https://enka.network/ui/UI_Talent_S_Ifa_04.png"
       ],
       "rarity": 4,
       "weaponType": "WEAPON_CATALYST",
@@ -14634,6 +15434,14 @@
           "icon": "./assets/talents/Skill_E_SkirkNew_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_SkirkNew_01.png",
+        "https://enka.network/ui/UI_Talent_S_SkirkNew_02.png",
+        "https://enka.network/ui/UI_Talent_U_SkirkNew_01.png",
+        "https://enka.network/ui/UI_Talent_S_SkirkNew_03.png",
+        "https://enka.network/ui/UI_Talent_U_SkirkNew_02.png",
+        "https://enka.network/ui/UI_Talent_S_SkirkNew_04.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
       "statsBaseId": "10000114",
@@ -14779,6 +15587,14 @@
           "proudId": 11539,
           "icon": "./assets/talents/Skill_E_Dahlia_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Dahlia_01.png",
+        "https://enka.network/ui/UI_Talent_S_Dahlia_02.png",
+        "https://enka.network/ui/UI_Talent_U_Dahlia_01.png",
+        "https://enka.network/ui/UI_Talent_S_Dahlia_03.png",
+        "https://enka.network/ui/UI_Talent_U_Dahlia_02.png",
+        "https://enka.network/ui/UI_Talent_S_Dahlia_04.png"
       ],
       "rarity": 4,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
@@ -14926,6 +15742,14 @@
           "icon": "./assets/talents/Skill_E_Ineffa_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Ineffa_01.png",
+        "https://enka.network/ui/UI_Talent_S_Ineffa_02.png",
+        "https://enka.network/ui/UI_Talent_U_Ineffa_01.png",
+        "https://enka.network/ui/UI_Talent_S_Ineffa_03.png",
+        "https://enka.network/ui/UI_Talent_U_Ineffa_02.png",
+        "https://enka.network/ui/UI_Talent_S_Ineffa_04.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_POLE",
       "statsBaseId": "10000116",
@@ -15071,6 +15895,14 @@
           "proudId": 11739,
           "icon": ""
         }
+      ],
+      "constellations": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
       ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
@@ -15218,6 +16050,14 @@
           "icon": ""
         }
       ],
+      "constellations": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
       "statsBaseId": "10000118",
@@ -15363,6 +16203,14 @@
           "proudId": 11939,
           "icon": "./assets/talents/Skill_E_Lauma_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Lauma_01.png",
+        "https://enka.network/ui/UI_Talent_S_Lauma_02.png",
+        "https://enka.network/ui/UI_Talent_U_Lauma_01.png",
+        "https://enka.network/ui/UI_Talent_S_Lauma_03.png",
+        "https://enka.network/ui/UI_Talent_U_Lauma_02.png",
+        "https://enka.network/ui/UI_Talent_S_Lauma_04.png"
       ],
       "rarity": 5,
       "weaponType": "WEAPON_CATALYST",
@@ -15510,6 +16358,14 @@
           "icon": "./assets/talents/Skill_E_Flins_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Flins_01.png",
+        "https://enka.network/ui/UI_Talent_S_Flins_02.png",
+        "https://enka.network/ui/UI_Talent_U_Flins_02.png",
+        "https://enka.network/ui/UI_Talent_S_Flins_03.png",
+        "https://enka.network/ui/UI_Talent_U_Flins_01.png",
+        "https://enka.network/ui/UI_Talent_S_Flins_04.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_POLE",
       "statsBaseId": "10000120",
@@ -15655,6 +16511,14 @@
           "proudId": 12139,
           "icon": "./assets/talents/Skill_E_Aino_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Aino_03.png",
+        "https://enka.network/ui/UI_Talent_S_Aino_02.png",
+        "https://enka.network/ui/UI_Talent_U_Aino_01.png",
+        "https://enka.network/ui/UI_Talent_S_Aino_01.png",
+        "https://enka.network/ui/UI_Talent_U_Aino_02.png",
+        "https://enka.network/ui/UI_Talent_S_Aino_04.png"
       ],
       "rarity": 4,
       "weaponType": "WEAPON_CLAYMORE",
@@ -15802,6 +16666,14 @@
           "icon": "./assets/talents/Skill_E_Nefer_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Nefer_01.png",
+        "https://enka.network/ui/UI_Talent_S_Nefer_02.png",
+        "https://enka.network/ui/UI_Talent_U_Nefer_01.png",
+        "https://enka.network/ui/UI_Talent_S_Nefer_03.png",
+        "https://enka.network/ui/UI_Talent_U_Nefer_02.png",
+        "https://enka.network/ui/UI_Talent_S_Nefer_04.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_CATALYST",
       "statsBaseId": "10000122",
@@ -15947,6 +16819,14 @@
           "proudId": 12339,
           "icon": "./assets/talents/Skill_E_Durin_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Durin_03.png",
+        "https://enka.network/ui/UI_Talent_S_Durin_04.png",
+        "https://enka.network/ui/UI_Talent_U_Durin_01.png",
+        "https://enka.network/ui/UI_Talent_S_Durin_05.png",
+        "https://enka.network/ui/UI_Talent_U_Durin_02.png",
+        "https://enka.network/ui/UI_Talent_S_Durin_06.png"
       ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
@@ -16094,6 +16974,14 @@
           "icon": "./assets/talents/Skill_E_Jahoda_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Jahoda_03.png",
+        "https://enka.network/ui/UI_Talent_S_Jahoda_02.png",
+        "https://enka.network/ui/UI_Talent_U_Jahoda_01.png",
+        "https://enka.network/ui/UI_Talent_S_Jahoda_01.png",
+        "https://enka.network/ui/UI_Talent_U_Jahoda_02.png",
+        "https://enka.network/ui/UI_Talent_S_Jahoda_04.png"
+      ],
       "rarity": 4,
       "weaponType": "WEAPON_BOW",
       "statsBaseId": "10000124",
@@ -16239,6 +17127,14 @@
           "proudId": 12539,
           "icon": "./assets/talents/Skill_E_Columbina_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Columbina_01.png",
+        "https://enka.network/ui/UI_Talent_S_Columbina_02.png",
+        "https://enka.network/ui/UI_Talent_U_Columbina_01.png",
+        "https://enka.network/ui/UI_Talent_S_Columbina_03.png",
+        "https://enka.network/ui/UI_Talent_U_Columbina_02.png",
+        "https://enka.network/ui/UI_Talent_S_Columbina_04.png"
       ],
       "rarity": 5,
       "weaponType": "WEAPON_CATALYST",
@@ -16386,6 +17282,14 @@
           "icon": "./assets/talents/Skill_E_Zibai_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Zibai_01.png",
+        "https://enka.network/ui/UI_Talent_S_Zibai_02.png",
+        "https://enka.network/ui/UI_Talent_U_Zibai_01.png",
+        "https://enka.network/ui/UI_Talent_S_Zibai_03.png",
+        "https://enka.network/ui/UI_Talent_U_Zibai_02.png",
+        "https://enka.network/ui/UI_Talent_S_Zibai_04.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
       "statsBaseId": "10000126",
@@ -16531,6 +17435,14 @@
           "proudId": 12739,
           "icon": "./assets/talents/Skill_E_Illuga_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Illuga_01.png",
+        "https://enka.network/ui/UI_Talent_S_Illuga_02.png",
+        "https://enka.network/ui/UI_Talent_U_Illuga_01.png",
+        "https://enka.network/ui/UI_Talent_S_Illuga_03.png",
+        "https://enka.network/ui/UI_Talent_U_Illuga_02.png",
+        "https://enka.network/ui/UI_Talent_S_Illuga_04.png"
       ],
       "rarity": 4,
       "weaponType": "WEAPON_POLE",
@@ -16678,6 +17590,14 @@
           "icon": "./assets/talents/Skill_E_Varka_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Varka_01.png",
+        "https://enka.network/ui/UI_Talent_S_Varka_02.png",
+        "https://enka.network/ui/UI_Talent_U_Varka_01.png",
+        "https://enka.network/ui/UI_Talent_S_Varka_03.png",
+        "https://enka.network/ui/UI_Talent_U_Varka_02.png",
+        "https://enka.network/ui/UI_Talent_S_Varka_04.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_CLAYMORE",
       "statsBaseId": "10000128",
@@ -16823,6 +17743,14 @@
           "proudId": 12939,
           "icon": "./assets/talents/Skill_E_Lohen_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Lohen_01.png",
+        "https://enka.network/ui/UI_Talent_S_Lohen_02.png",
+        "https://enka.network/ui/UI_Talent_U_Lohen_01.png",
+        "https://enka.network/ui/UI_Talent_S_Lohen_03.png",
+        "https://enka.network/ui/UI_Talent_U_Lohen_02.png",
+        "https://enka.network/ui/UI_Talent_S_Lohen_04.png"
       ],
       "rarity": 5,
       "weaponType": "WEAPON_POLE",
@@ -16970,6 +17898,14 @@
           "icon": "./assets/talents/Skill_E_Linnea_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Linnea_01.png",
+        "https://enka.network/ui/UI_Talent_S_Linnea_02.png",
+        "https://enka.network/ui/UI_Talent_U_Linnea_01.png",
+        "https://enka.network/ui/UI_Talent_S_Linnea_03.png",
+        "https://enka.network/ui/UI_Talent_U_Linnea_02.png",
+        "https://enka.network/ui/UI_Talent_S_Linnea_04.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_BOW",
       "statsBaseId": "10000130",
@@ -17115,6 +18051,14 @@
           "proudId": 13139,
           "icon": "./assets/talents/Skill_E_Nicole_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Nicole_01.png",
+        "https://enka.network/ui/UI_Talent_S_Nicole_02.png",
+        "https://enka.network/ui/UI_Talent_U_Nicole_01.png",
+        "https://enka.network/ui/UI_Talent_S_Nicole_03.png",
+        "https://enka.network/ui/UI_Talent_U_Nicole_02.png",
+        "https://enka.network/ui/UI_Talent_S_Nicole_04.png"
       ],
       "rarity": 5,
       "weaponType": "WEAPON_CATALYST",
@@ -17262,6 +18206,14 @@
           "icon": "./assets/talents/Skill_E_Prune_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Prune_01.png",
+        "https://enka.network/ui/UI_Talent_S_Prune_02.png",
+        "https://enka.network/ui/UI_Talent_U_Prune_01.png",
+        "https://enka.network/ui/UI_Talent_S_Prune_03.png",
+        "https://enka.network/ui/UI_Talent_U_Prune_02.png",
+        "https://enka.network/ui/UI_Talent_S_Prune_04.png"
+      ],
       "rarity": 4,
       "weaponType": "WEAPON_CATALYST",
       "statsBaseId": "10000132",
@@ -17408,6 +18360,14 @@
           "icon": "./assets/talents/Skill_E_MarionetteNew_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_MarionetteNew_01.png",
+        "https://enka.network/ui/UI_Talent_S_MarionetteNew_02.png",
+        "https://enka.network/ui/UI_Talent_U_MarionetteNew_01.png",
+        "https://enka.network/ui/UI_Talent_S_MarionetteNew_03.png",
+        "https://enka.network/ui/UI_Talent_U_MarionetteNew_02.png",
+        "https://enka.network/ui/UI_Talent_S_MarionetteNew_04.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_CLAYMORE",
       "statsBaseId": "10000133",
@@ -17548,6 +18508,14 @@
           "proudId": 13639,
           "icon": "./assets/talents/Skill_E_Mitya_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Mitya_01.png",
+        "https://enka.network/ui/UI_Talent_S_Mitya_02.png",
+        "https://enka.network/ui/UI_Talent_U_Mitya_01.png",
+        "https://enka.network/ui/UI_Talent_S_Mitya_03.png",
+        "https://enka.network/ui/UI_Talent_U_Mitya_02.png",
+        "https://enka.network/ui/UI_Talent_S_Mitya_04.png"
       ],
       "assets": {
         "profileIcon": "https://enka.network/ui/UI_AvatarIcon_Mitya.png",
@@ -17694,6 +18662,14 @@
           "proudId": 13739,
           "icon": "./assets/talents/Skill_E_Valeriy_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Valeriy_01.png",
+        "https://enka.network/ui/UI_Talent_S_Valeriy_02.png",
+        "https://enka.network/ui/UI_Talent_U_Valeriy_01.png",
+        "https://enka.network/ui/UI_Talent_S_Valeriy_03.png",
+        "https://enka.network/ui/UI_Talent_U_Valeriy_02.png",
+        "https://enka.network/ui/UI_Talent_S_Valeriy_04.png"
       ],
       "assets": {
         "profileIcon": "https://enka.network/ui/UI_AvatarIcon_Valeriy.png",
@@ -17846,6 +18822,14 @@
           "icon": "./assets/talents/Skill_E_Vodyanitsa_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Vodyanitsa_01.png",
+        "https://enka.network/ui/UI_Talent_S_Vodyanitsa_02.png",
+        "https://enka.network/ui/UI_Talent_U_Vodyanitsa_01.png",
+        "https://enka.network/ui/UI_Talent_S_Vodyanitsa_03.png",
+        "https://enka.network/ui/UI_Talent_U_Vodyanitsa_02.png",
+        "https://enka.network/ui/UI_Talent_S_Vodyanitsa_04.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_CATALYST",
       "statsBaseId": "10000140",
@@ -17992,6 +18976,14 @@
           "icon": "./assets/talents/Skill_E_Vesna_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Vesna_01.png",
+        "https://enka.network/ui/UI_Talent_S_Vesna_02.png",
+        "https://enka.network/ui/UI_Talent_U_Vesna_01.png",
+        "https://enka.network/ui/UI_Talent_S_Vesna_03.png",
+        "https://enka.network/ui/UI_Talent_U_Vesna_02.png",
+        "https://enka.network/ui/UI_Talent_S_Vesna_04.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
       "statsBaseId": "10000143",
@@ -18132,6 +19124,14 @@
           "proudId": 14739,
           "icon": "./assets/talents/Skill_E_Danica_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Danica_01.png",
+        "https://enka.network/ui/UI_Talent_S_Danica_02.png",
+        "https://enka.network/ui/UI_Talent_U_Danica_02.png",
+        "https://enka.network/ui/UI_Talent_S_Danica_03.png",
+        "https://enka.network/ui/UI_Talent_U_Danica_01.png",
+        "https://enka.network/ui/UI_Talent_S_Danica_04.png"
       ],
       "assets": {
         "profileIcon": "https://enka.network/ui/UI_AvatarIcon_Danica.png",
@@ -18284,6 +19284,14 @@
           "icon": "./assets/talents/Skill_E_Alyosha_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Alyosha_01.png",
+        "https://enka.network/ui/UI_Talent_S_Alyosha_02.png",
+        "https://enka.network/ui/UI_Talent_U_Alyosha_01.png",
+        "https://enka.network/ui/UI_Talent_S_Alyosha_03.png",
+        "https://enka.network/ui/UI_Talent_U_Alyosha_02.png",
+        "https://enka.network/ui/UI_Talent_S_Alyosha_04.png"
+      ],
       "rarity": 4,
       "weaponType": "WEAPON_POLE",
       "statsBaseId": "10000148",
@@ -18424,6 +19432,14 @@
           "proudId": 14939,
           "icon": "./assets/talents/Skill_E_Anastasya_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Anastasya_01.png",
+        "https://enka.network/ui/UI_Talent_S_Anastasya_02.png",
+        "https://enka.network/ui/UI_Talent_U_Anastasya_01.png",
+        "https://enka.network/ui/UI_Talent_S_Anastasya_03.png",
+        "https://enka.network/ui/UI_Talent_U_Anastasya_02.png",
+        "https://enka.network/ui/UI_Talent_S_Anastasya_04.png"
       ],
       "assets": {
         "profileIcon": "https://enka.network/ui/UI_AvatarIcon_Anastasya.png",
@@ -18576,6 +19592,14 @@
           "icon": "./assets/talents/Skill_E_Odette_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_Odette_01.png",
+        "https://enka.network/ui/UI_Talent_S_Odette_02.png",
+        "https://enka.network/ui/UI_Talent_U_Odette_01.png",
+        "https://enka.network/ui/UI_Talent_S_Odette_03.png",
+        "https://enka.network/ui/UI_Talent_U_Odette_02.png",
+        "https://enka.network/ui/UI_Talent_S_Odette_04.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
       "statsBaseId": "10000150",
@@ -18721,6 +19745,14 @@
           "proudId": 739,
           "icon": ""
         }
+      ],
+      "constellations": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
       ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
@@ -18868,6 +19900,14 @@
           "icon": "./assets/talents/Skill_E_PlayerFire_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_PlayerFire_01.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerFire_02.png",
+        "https://enka.network/ui/UI_Talent_U_PlayerFire_01.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerFire_03.png",
+        "https://enka.network/ui/UI_Talent_U_PlayerFire_02.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerFire_04.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
       "statsBaseId": "10000005",
@@ -19013,6 +20053,14 @@
           "proudId": 639,
           "icon": "./assets/talents/Skill_E_PlayerWater_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_PlayerWater_01.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerWater_02.png",
+        "https://enka.network/ui/UI_Talent_U_PlayerWater_01.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerWater_03.png",
+        "https://enka.network/ui/UI_Talent_U_PlayerWater_02.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerWater_04.png"
       ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
@@ -19160,6 +20208,14 @@
           "icon": "./assets/talents/Skill_E_PlayerWind_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_PlayerWind_01.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerWind_02.png",
+        "https://enka.network/ui/UI_Talent_U_PlayerWind_02.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerWind_03.png",
+        "https://enka.network/ui/UI_Talent_U_PlayerWind_01.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerWind_04.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
       "statsBaseId": "10000005",
@@ -19305,6 +20361,14 @@
           "proudId": 839,
           "icon": "./assets/talents/Skill_S_PlayerIce_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_PlayerIce_01.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerIce_02.png",
+        "https://enka.network/ui/UI_Talent_U_PlayerIce_01.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerIce_03.png",
+        "https://enka.network/ui/UI_Talent_U_PlayerIce_02.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerIce_04.png"
       ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
@@ -19452,6 +20516,14 @@
           "icon": "./assets/talents/Skill_E_PlayerRock_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_PlayerRock_01.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerRock_02.png",
+        "https://enka.network/ui/UI_Talent_U_PlayerRock_02.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerRock_03.png",
+        "https://enka.network/ui/UI_Talent_U_PlayerRock_01.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerRock_04.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
       "statsBaseId": "10000005",
@@ -19597,6 +20669,14 @@
           "proudId": 1039,
           "icon": "./assets/talents/Skill_E_PlayerElectric_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_PlayerElectric_01.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerElectric_02.png",
+        "https://enka.network/ui/UI_Talent_U_PlayerElectric_01.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerElectric_03.png",
+        "https://enka.network/ui/UI_Talent_U_PlayerElectric_02.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerElectric_04.png"
       ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
@@ -19744,6 +20824,14 @@
           "icon": "./assets/talents/Skill_S_PlayerGrass_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_PlayerGrass_01.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerGrass_02.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerGrass_03.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerGrass_04.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerGrass_05.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerGrass_06.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
       "statsBaseId": "10000005",
@@ -19889,6 +20977,14 @@
           "proudId": 739,
           "icon": ""
         }
+      ],
+      "constellations": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
       ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
@@ -20036,6 +21132,14 @@
           "icon": "./assets/talents/Skill_E_PlayerFire_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_PlayerFire_01.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerFire_02.png",
+        "https://enka.network/ui/UI_Talent_U_PlayerFire_01.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerFire_03.png",
+        "https://enka.network/ui/UI_Talent_U_PlayerFire_02.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerFire_04.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
       "statsBaseId": "10000007",
@@ -20181,6 +21285,14 @@
           "proudId": 639,
           "icon": "./assets/talents/Skill_E_PlayerWater_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_PlayerWater_01.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerWater_02.png",
+        "https://enka.network/ui/UI_Talent_U_PlayerWater_01.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerWater_03.png",
+        "https://enka.network/ui/UI_Talent_U_PlayerWater_02.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerWater_04.png"
       ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
@@ -20328,6 +21440,14 @@
           "icon": "./assets/talents/Skill_E_PlayerWind_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_PlayerWind_01.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerWind_02.png",
+        "https://enka.network/ui/UI_Talent_U_PlayerWind_02.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerWind_03.png",
+        "https://enka.network/ui/UI_Talent_U_PlayerWind_01.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerWind_04.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
       "statsBaseId": "10000007",
@@ -20473,6 +21593,14 @@
           "proudId": 839,
           "icon": "./assets/talents/Skill_S_PlayerIce_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_PlayerIce_01.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerIce_02.png",
+        "https://enka.network/ui/UI_Talent_U_PlayerIce_01.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerIce_03.png",
+        "https://enka.network/ui/UI_Talent_U_PlayerIce_02.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerIce_04.png"
       ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
@@ -20620,6 +21748,14 @@
           "icon": "./assets/talents/Skill_E_PlayerRock_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_PlayerRock_01.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerRock_02.png",
+        "https://enka.network/ui/UI_Talent_U_PlayerRock_02.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerRock_03.png",
+        "https://enka.network/ui/UI_Talent_U_PlayerRock_01.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerRock_04.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
       "statsBaseId": "10000007",
@@ -20765,6 +21901,14 @@
           "proudId": 1039,
           "icon": "./assets/talents/Skill_E_PlayerElectric_01.png"
         }
+      ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_PlayerElectric_01.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerElectric_02.png",
+        "https://enka.network/ui/UI_Talent_U_PlayerElectric_01.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerElectric_03.png",
+        "https://enka.network/ui/UI_Talent_U_PlayerElectric_02.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerElectric_04.png"
       ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
@@ -20912,6 +22056,14 @@
           "icon": "./assets/talents/Skill_S_PlayerGrass_01.png"
         }
       ],
+      "constellations": [
+        "https://enka.network/ui/UI_Talent_S_PlayerGrass_01.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerGrass_02.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerGrass_03.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerGrass_04.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerGrass_05.png",
+        "https://enka.network/ui/UI_Talent_S_PlayerGrass_06.png"
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
       "statsBaseId": "10000007",
@@ -21057,6 +22209,14 @@
           "proudId": 11739,
           "icon": ""
         }
+      ],
+      "constellations": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
       ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
@@ -21204,6 +22364,14 @@
           "icon": "./assets/talents/Skill_E_LittleIdol_01.png"
         }
       ],
+      "constellations": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
       "statsBaseId": "10000117",
@@ -21349,6 +22517,14 @@
           "proudId": 11739,
           "icon": "./assets/talents/Skill_E_LittleIdol_01.png"
         }
+      ],
+      "constellations": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
       ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
@@ -21496,6 +22672,14 @@
           "icon": "./assets/talents/Skill_E_LittleIdol_01.png"
         }
       ],
+      "constellations": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
       "statsBaseId": "10000117",
@@ -21641,6 +22825,14 @@
           "proudId": 11739,
           "icon": "./assets/talents/Skill_E_LittleIdol_01.png"
         }
+      ],
+      "constellations": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
       ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
@@ -21788,6 +22980,14 @@
           "icon": "./assets/talents/Skill_E_LittleIdol_01.png"
         }
       ],
+      "constellations": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
       "statsBaseId": "10000117",
@@ -21933,6 +23133,14 @@
           "proudId": 11739,
           "icon": "./assets/talents/Skill_E_LittleIdol_01.png"
         }
+      ],
+      "constellations": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
       ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
@@ -22080,6 +23288,14 @@
           "icon": "./assets/talents/Skill_E_LittleIdol_01.png"
         }
       ],
+      "constellations": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
       "statsBaseId": "10000117",
@@ -22225,6 +23441,14 @@
           "proudId": 11739,
           "icon": ""
         }
+      ],
+      "constellations": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
       ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
@@ -22372,6 +23596,14 @@
           "icon": "./assets/talents/Skill_E_LittleIdol_01.png"
         }
       ],
+      "constellations": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
       "statsBaseId": "10000118",
@@ -22517,6 +23749,14 @@
           "proudId": 11739,
           "icon": "./assets/talents/Skill_E_LittleIdol_01.png"
         }
+      ],
+      "constellations": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
       ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
@@ -22664,6 +23904,14 @@
           "icon": "./assets/talents/Skill_E_LittleIdol_01.png"
         }
       ],
+      "constellations": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
       "statsBaseId": "10000118",
@@ -22809,6 +24057,14 @@
           "proudId": 11739,
           "icon": "./assets/talents/Skill_E_LittleIdol_01.png"
         }
+      ],
+      "constellations": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
       ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
@@ -22956,6 +24212,14 @@
           "icon": "./assets/talents/Skill_E_LittleIdol_01.png"
         }
       ],
+      "constellations": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
       "statsBaseId": "10000118",
@@ -23102,6 +24366,14 @@
           "icon": "./assets/talents/Skill_E_LittleIdol_01.png"
         }
       ],
+      "constellations": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",
       "statsBaseId": "10000118",
@@ -23247,6 +24519,14 @@
           "proudId": 11739,
           "icon": "./assets/talents/Skill_E_LittleIdol_01.png"
         }
+      ],
+      "constellations": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
       ],
       "rarity": 5,
       "weaponType": "WEAPON_SWORD_ONE_HAND",

@@ -6,22 +6,27 @@
     <title>Reshape</title>
     <meta name="description" content="Optimiza los artefactos de tus personajes de Genshin Impact y planifica tus metas de atributos con Reshape.">
     <link rel="icon" type="image/png" sizes="256x256" href="./assets/dust_of_enlightenment_icon.png">
-    <link rel="stylesheet" href="style.css?v=artifact-summary">
+    <link rel="stylesheet" href="style.css?v=character-card-preview">
     <!-- Update the form and its shared translations together, including imports from cached modules. -->
     <script type="importmap">
         {
             "imports": {
                 "./script/ui/account.js": "./script/ui/account.js?v=profile-link",
                 "./script/ui/account-copy.js": "./script/ui/account-copy.js?v=plan-notice",
-                "./script/ui/search.js": "./script/ui/search.js?v=artifact-registry",
+                "./script/ui/search.js": "./script/ui/search.js?v=character-card-section",
                 "./script/ui/player-directory.js": "./script/ui/player-directory.js?v=profile-link",
                 "./script/ui/plan-sharing.js": "./script/ui/plan-sharing.js?v=plan-notice",
                 "./script/domain/account-store.js": "./script/domain/account-store.js?v=profile-link",
                 "./script/api/account-client.js": "./script/api/account-client.js?v=remember-me",
                 "./script/api/enka-client.js": "./script/api/enka-client.js?v=artifact-registry",
-                "./script/ui/language.js": "./script/ui/language.js?v=registry-disclosure",
-                "./script/ui/navigation.js": "./script/ui/navigation.js?v=registry-disclosure",
-                "./script/ui/character.js": "./script/ui/character.js?v=artifact-summary",
+                "./script/ui/language.js": "./script/ui/language.js?v=character-card-section",
+                "./script/ui/navigation.js": "./script/ui/navigation.js?v=character-card-nav",
+                "./script/ui/character.js": "./script/ui/character.js?v=character-card-nav",
+                "./script/ui/character-card.js": "./script/ui/character-card.js?v=square-card-sets",
+                "./script/ui/page-atmosphere.js": "./script/ui/page-atmosphere.js?v=character-card-backgrounds",
+                "./script/catalog/model.js": "./script/catalog/model.js?v=character-card-style",
+                "./script/domain/character-stats.js": "./script/domain/character-stats.js?v=character-card",
+                "./script/domain/artifact-summary.js": "./script/domain/artifact-summary.js?v=character-card",
                 "./script/parcing/artifact-properties.js": "./script/parcing/artifact-properties.js?v=artifact-registry-columns",
                 "./script/ui/artifact-registry.js": "./script/ui/artifact-registry.js?v=artifact-registry-jump",
                 "./script/domain/artifact-order.js": "./script/domain/artifact-order.js?v=artifact-registry-columns",
@@ -251,6 +256,11 @@
                 <span class="section-nav-mark">✦</span>
                 <span class="section-nav-label" data-i18n="nav.maximizer">Maximizador de atributos</span>
             </button>
+            <button type="button" class="section-nav-btn section-nav-character-item" data-nav-target="character-card" aria-controls="character-card">
+                <span class="section-nav-prefix">|</span>
+                <span class="section-nav-mark">✦</span>
+                <span class="section-nav-label" data-i18n="characterCard.title">Descargar tarjeta</span>
+            </button>
             <button type="button" class="section-nav-btn" data-nav-target="artifact-registry" aria-controls="artifact-registry">
                 <span class="section-nav-prefix">|</span>
                 <span class="section-nav-mark">✦</span>
@@ -318,13 +328,99 @@
             </aside>
             
             <section id="character-detail"></section>
-            <details id="artifact-registry" class="artifact-registry">
+            <details id="character-card" class="disclosure-panel" hidden>
+                <summary>
+                    <span class="panel-frame" aria-hidden="true"><span></span><span></span><span></span></span>
+                    <span class="character-card-download-icon" aria-hidden="true">↓</span>
+                    <span class="section-title" data-i18n="characterCard.title">Descargar tarjeta</span>
+                </summary>
+                <div class="disclosure-panel-content character-card-content">
+                    <div class="character-card-settings">
+                        <fieldset class="character-card-formats">
+                            <legend data-i18n="characterCard.format">Distribución</legend>
+                            <div class="character-card-format-options">
+                                <label title="Horizontal" data-i18n-title="characterCard.horizontal">
+                                    <input class="character-card-visually-hidden" type="radio" name="character-card-layout" value="horizontal" aria-label="Horizontal" data-i18n-aria-label="characterCard.horizontal" checked>
+                                    <span class="character-card-format-icon" aria-hidden="true"></span>
+                                </label>
+                                <label title="Vertical" data-i18n-title="characterCard.vertical">
+                                    <input class="character-card-visually-hidden" type="radio" name="character-card-layout" value="vertical" aria-label="Vertical" data-i18n-aria-label="characterCard.vertical">
+                                    <span class="character-card-format-icon" aria-hidden="true"></span>
+                                </label>
+                                <label title="Equipamiento" data-i18n-title="characterCard.equipment">
+                                    <input class="character-card-visually-hidden" type="radio" name="character-card-layout" value="equipment" aria-label="Equipamiento" data-i18n-aria-label="characterCard.equipment">
+                                    <span class="character-card-format-icon" aria-hidden="true"></span>
+                                </label>
+                                <label title="Cuadrada" data-i18n-title="characterCard.square">
+                                    <input class="character-card-visually-hidden" type="radio" name="character-card-layout" value="square" aria-label="Cuadrada" data-i18n-aria-label="characterCard.square">
+                                    <span class="character-card-format-icon" aria-hidden="true"></span>
+                                </label>
+                            </div>
+                        </fieldset>
+                        <div class="character-card-design">
+                            <label for="character-card-theme">
+                                <span data-i18n="controls.theme">Tema</span>
+                                <span class="character-card-field">
+                                    <select id="character-card-theme"><option value="current" data-i18n="characterCard.currentTheme">Tema actual</option></select>
+                                </span>
+                            </label>
+                            <label for="character-card-background">
+                                <span data-i18n="controls.background">Fondo</span>
+                                <span class="character-card-field">
+                                    <select id="character-card-background">
+                                        <option value="water" data-i18n="characterCard.water">Reflejos de agua</option>
+                                        <option value="teyvat" data-i18n="backgrounds.teyvat">Cielo de Teyvat</option>
+                                        <option value="blur" data-i18n="characterCard.blur">Difuminado</option>
+                                        <option value="stars" data-i18n="characterCard.stars">Cielo estrellado</option>
+                                        <option value="flat" data-i18n="characterCard.flat">Sin textura</option>
+                                    </select>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                    <fieldset class="character-card-image">
+                        <legend data-i18n="characterCard.illustration">Ilustración</legend>
+                        <label class="character-card-edge-option">
+                            <input id="character-card-feather" type="checkbox" checked>
+                            <span data-i18n="characterCard.feather">Difuminar bordes de la ilustración</span>
+                        </label>
+                        <label class="character-card-zoom" for="character-card-zoom">
+                            <span data-i18n="characterCard.zoom">Zoom</span>
+                            <input id="character-card-zoom" type="range" min="25" max="400" step="5" value="100" disabled>
+                            <output id="character-card-zoom-value" for="character-card-zoom">100%</output>
+                        </label>
+                        <div class="character-card-image-buttons">
+                            <button class="character-card-control" type="button" data-card-image-action="center" data-i18n="characterCard.center" disabled>Centrar</button>
+                            <button class="character-card-control" type="button" data-card-image-action="reset" data-i18n="characterCard.reset" disabled>Restaurar</button>
+                        </div>
+                        <div class="character-card-image-buttons">
+                            <input id="character-card-file" class="character-card-visually-hidden" type="file" accept="image/*">
+                            <label class="character-card-control character-card-file-label" for="character-card-file">
+                                <span aria-hidden="true">↑</span><span data-i18n="characterCard.chooseImage">Elegir imagen</span>
+                            </label>
+                            <button class="character-card-control" type="button" data-card-image-action="remove" data-i18n="characterCard.removeImage" hidden>Quitar imagen</button>
+                        </div>
+                    </fieldset>
+                    <div class="character-card-result">
+                        <div class="character-card-palette" hidden></div>
+                        <div class="character-card-preview">
+                            <canvas id="character-card-canvas" width="1" height="1" role="img" hidden></canvas>
+                            <p id="character-card-status" role="status"></p>
+                        </div>
+                        <div class="character-card-actions">
+                            <button type="button" class="character-card-control character-card-primary" id="character-card-download" data-i18n="characterCard.download" disabled>Descargar PNG</button>
+                        </div>
+                    </div>
+                </div>
+            </details>
+            <div class="section-divider character-card-divider" aria-hidden="true"></div>
+            <details id="artifact-registry" class="disclosure-panel artifact-registry">
                 <summary>
                     <img src="./assets/artifacts/artifacts.webp" alt="">
                     <span class="section-title" data-i18n="artifactRegistry.title">Lista de Artefactos</span>
                     <span class="panel-frame" aria-hidden="true"><span></span><span></span><span></span></span>
                 </summary>
-                <div class="artifact-registry-content">
+                <div class="disclosure-panel-content artifact-registry-content">
                     <form id="artifact-registry-filters" aria-label="Filtros de artefactos" data-i18n-aria-label="artifactRegistry.filters" hidden></form>
                     <p id="artifact-registry-message" role="status" hidden></p>
                     <button type="button" class="view-toggle-btn" id="artifact-registry-retry" data-i18n="artifactRegistry.retry" hidden>Volver a intentar</button>
@@ -385,6 +481,6 @@
             <div class="loading-progress" aria-hidden="true"><span></span></div>
         </div>
     </div>
-    <script type="module" src="script/main.js"></script>
+    <script type="module" src="script/main.js?v=character-card-edges"></script>
 </body>
 </html>

@@ -7,6 +7,19 @@ const SUPPORTED_LANGUAGES = ['es', 'en'];
 
 const translations = {
     es: {
+        characterCard: {
+            title: 'Descargar tarjeta', format: 'Distribución', horizontal: 'Horizontal', vertical: 'Vertical',
+            equipment: 'Equipamiento', square: 'Cuadrada', download: 'Descargar PNG', loading: 'Preparando vista previa…',
+            preview: 'Tarjeta de {name} en distribución {layout}', error: 'No se pudo generar la tarjeta. Vuelve a abrir la vista previa para reintentar.',
+            downloadError: 'No se pudo guardar el PNG. Intenta descargarlo de nuevo.',
+            shortLevel: 'Niv.', empty: 'Sin equipar', attributes: 'Atributos', artifacts: 'Artefactos',
+            main: 'Principal', totalCV: '{value} CV total', baseAttack: '{value} ATQ base',
+            currentTheme: 'Tema actual', water: 'Reflejos de agua', blur: 'Difuminado', stars: 'Cielo estrellado', flat: 'Sin textura',
+            illustration: 'Ilustración', chooseImage: 'Elegir imagen', zoom: 'Zoom', center: 'Centrar',
+            feather: 'Difuminar bordes de la ilustración',
+            reset: 'Restaurar', removeImage: 'Quitar imagen',
+            imageError: 'No se pudo abrir la imagen. Prueba con un archivo PNG, JPG o WebP.',
+        },
         app: {
             tagline: 'Revisa tus artefactos y descubre cuánto puedes mejorar tu build.',
             footerDescription: 'Planificador de builds para Genshin Impact',
@@ -242,6 +255,19 @@ const translations = {
         },
     },
     en: {
+        characterCard: {
+            title: 'Download card', format: 'Layout', horizontal: 'Landscape', vertical: 'Portrait',
+            equipment: 'Equipment', square: 'Square', download: 'Download PNG', loading: 'Preparing preview…',
+            preview: 'Character card for {name} in {layout} layout', error: 'Could not generate the card. Reopen the preview to try again.',
+            downloadError: 'Could not save the PNG. Try downloading it again.',
+            shortLevel: 'Lv.', empty: 'Unequipped', attributes: 'Attributes', artifacts: 'Artifacts',
+            main: 'Main stat', totalCV: '{value} total CV', baseAttack: '{value} Base ATK',
+            currentTheme: 'Current theme', water: 'Water reflections', blur: 'Soft gradient', stars: 'Starry sky', flat: 'No texture',
+            illustration: 'Illustration', chooseImage: 'Choose image', zoom: 'Zoom', center: 'Center',
+            feather: 'Fade the illustration edges',
+            reset: 'Reset', removeImage: 'Remove image',
+            imageError: 'Could not open the image. Try a PNG, JPG, or WebP file.',
+        },
         artifactRegistry: {
             title: 'Artifact List', filters: 'Artifact filters', all: 'All', set: 'Set', piece: 'Piece', slots: 'Slots',
             character: 'Character', characterShort: 'Ch.', main: 'Main stat', mainShort: 'Main',

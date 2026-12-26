@@ -27,6 +27,10 @@ export function validateCatalog(catalog) {
         for (const url of Object.values(c.assets ?? {})) {
             if (typeof url !== 'string' || (url && !/^https:\/\/enka\.network\/ui\/[\w./-]+$/.test(url))) errors.push(`Imagen no válida: ${id}.`);
         }
+        if (c.constellations !== undefined && (!Array.isArray(c.constellations) || c.constellations.length !== 6
+            || c.constellations.some(url => typeof url !== 'string' || (url && !/^https:\/\/enka\.network\/ui\/[\w-]+\.(png|webp)$/.test(url))))) {
+            errors.push(`Iconos de constelación no válidos: ${id}.`);
+        }
         if (!(curated.assignments[id] ?? curated.assignments[id.split('-')[0]])?.length) warnings.push(`Sin build: ${c.nombre} (${id}).`);
     }
     for (const language of ['es', 'en']) {
@@ -72,6 +76,7 @@ export function resolveCharacter(catalog, id, language = 'es', skillDepotId) {
         elemento: Object.hasOwn(override, 'elemento') ? override.elemento : data?.elemento ?? null,
         assets: data?.assets ?? {},
         talents: data?.talents ?? [],
+        constellations: data?.constellations ?? [],
         builds,
         metadataAvailable: Boolean(data),
         buildStatus: builds.length ? 'configured' : 'pending',

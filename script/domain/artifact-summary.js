@@ -1,3 +1,5 @@
+export const MIN_ARTIFACT_ROLL_DOTS = 5;
+
 export function equippedSets(artifacts) {
     const counts = new Map();
     for (const artifact of artifacts) {

@@ -9,6 +9,7 @@ const SECTION_TARGETS = {
     character: '#character-detail',
     artifacts: '#eq-section',
     maximizer: '.maximizer-section',
+    'character-card': '#character-card',
     'artifact-registry': '#artifact-registry',
 };
 
@@ -113,6 +114,13 @@ function updateNavLayout() {
     document.documentElement.style.setProperty(SECTION_NAV_HEIGHT_VAR, `${getStickyNavHeight()}px`);
 }
 
+export function deferSectionScroll(target) {
+    const request = ++scrollRequest;
+    return () => {
+        if (request === scrollRequest) scrollToNavTarget(target);
+    };
+}
+
 export function scrollToNavTarget(target) {
     const request = ++scrollRequest;
     if (target === 'home') {
@@ -121,13 +129,13 @@ export function scrollToNavTarget(target) {
     }
 
     const targetElement = document.querySelector(SECTION_TARGETS[target]);
-    if (!targetElement) return;
+    if (!targetElement || targetElement.hidden) return;
 
-    if (target === 'artifact-registry') {
+    if (targetElement.matches('details.disclosure-panel')) {
         if (!targetElement.open) {
-            // Measure the scroll range after the registry finishes opening.
+            // Measure the scroll range after the panel finishes opening.
             targetElement.addEventListener('toggle', () => {
-                const duration = parseFloat(getComputedStyle(targetElement).getPropertyValue('--registry-opening-duration'));
+                const duration = parseFloat(getComputedStyle(targetElement).getPropertyValue('--disclosure-opening-duration'));
                 const scrollAfterOpening = () => {
                     if (request === scrollRequest && targetElement.open && isResultsVisible()) scrollToNavTarget(target);
                 };
@@ -138,6 +146,7 @@ export function scrollToNavTarget(target) {
             return;
         }
         targetElement.querySelector('summary').focus({ preventScroll: true });
+        updateActiveNavItem();
     }
 
     const top = getDocumentTop(targetElement) - getScrollOffset(target) - 8;
@@ -161,7 +170,8 @@ function updateActiveNavItem() {
 
     const page = document.scrollingElement;
     if (page.scrollTop > 0 && page.scrollTop + page.clientHeight >= page.scrollHeight - 1) {
-        activeSection = sections.at(-1).id;
+        const focusedPanel = document.activeElement?.closest('details.disclosure-panel[open]');
+        activeSection = sections.find(section => section.element === focusedPanel)?.id ?? sections.at(-1).id;
     }
 
     sectionNav.querySelectorAll('.section-nav-btn').forEach(button => {

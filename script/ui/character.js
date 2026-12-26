@@ -18,15 +18,19 @@ import {
     artifactRvStars,
     calculateCritValue,
 } from '../domain/maximizer-calculator.js';
-import { requestSectionNavigationSync, scrollToNavTarget } from './navigation.js';
+import { deferSectionScroll, requestSectionNavigationSync } from './navigation.js';
 import { t } from './language.js';
-import { equippedSets } from '../domain/artifact-summary.js';
+import { equippedSets, MIN_ARTIFACT_ROLL_DOTS } from '../domain/artifact-summary.js';
+import { observedCharacterStats } from '../domain/character-stats.js';
 import { refreshPlanner, getPlannerRollGoals } from './attribute-planner.js';
 import { applyRollGoals } from '../domain/roll-goals.js';
 import { syncCharacterGridSelection } from './character-grid.js';
 import { localCharacterBanner } from '../domain/character-banner.js';
 import { showPlanSharing } from './plan-sharing.js';
 import { refreshArtifactRegistryRv } from './artifact-registry.js';
+import { initCharacterCard } from './character-card.js';
+
+let showCharacterCard;
 
 function escapeHtml(value) {
     return String(value)
@@ -42,10 +46,18 @@ function getArtifactImageStyle(image) {
 }
 
 export function initCharacterEvents() {
+    showCharacterCard = initCharacterCard();
     document.addEventListener('click', (event) => {
         const button = event.target.closest('#eq-section .view-toggle-btn');
         if (button) toggleView(button);
     });
+}
+
+export function clearCharacterDetail() {
+    const detail = document.getElementById('character-detail');
+    detail.style.display = 'none';
+    detail.replaceChildren();
+    showCharacterCard(null);
 }
 
 // muestra a un personaje
@@ -73,23 +85,7 @@ export function showCharacter(id, shouldScroll = true) {
         
     });
     
-    const stats = [
-        { label: t('character.stats.hp'), val: Math.round(char.fightPropMap['2000']), base: Math.round(char.fightPropMap['1']), bonus: Math.round(char.fightPropMap['2']), icon: `url('./assets/attributes/HP.webp')`, special: true, isPercent: false },
-        { label: t('character.stats.attack'), val: Math.round(char.fightPropMap['2001']), base: Math.round(char.fightPropMap['4']), bonus: Math.round((char.fightPropMap['2001']) - Math.round(char.fightPropMap['4'])), icon: `url('./assets/attributes/ATK.webp')`, special: true, isPercent: false },
-        { label: t('character.stats.defense'), val: Math.round(char.fightPropMap['2002']), base: Math.round(char.fightPropMap['7']), bonus: Math.round((char.fightPropMap['2002']) - Math.round(char.fightPropMap['7'])), icon: `url('./assets/attributes/DEF.webp')`, special: true, isPercent: false },
-        { label: t('character.stats.energyRecharge'), val: Math.round((Math.round(char.fightPropMap['23']*10000)/100)*10)/10, icon: `url('./assets/attributes/ER.webp')`, special: false, isPercent: true },
-        { label: t('character.stats.elementalMastery'), val: Math.round(char.fightPropMap['28']), icon: `url('./assets/attributes/EM.webp')`, special: false, isPercent: false },
-        { label: t('character.stats.critRate'), val: Math.round((Math.round(char.fightPropMap['20']*10000)/100)*10)/10, icon: `url('./assets/attributes/CR.webp')`, special: false, isPercent: true },
-        { label: t('character.stats.critDamage'), val: Math.round((Math.round(char.fightPropMap['22']*10000)/100)*10)/10, icon: `url('./assets/attributes/CD.webp')`, special: false, isPercent: true },
-        { label: t('character.stats.pyroDamage'), val: Math.round((Math.round(char.fightPropMap['40']*10000)/100)*10)/10, icon: `url('./assets/attributes/pyro.png')`, special: false, isPercent: true },
-        { label: t('character.stats.electroDamage'), val: Math.round((Math.round(char.fightPropMap['41']*10000)/100)*10)/10, icon: `url('./assets/attributes/electro.png')`, special: false, isPercent: true },
-        { label: t('character.stats.hydroDamage'), val: Math.round((Math.round(char.fightPropMap['42']*10000)/100)*10)/10, icon: `url('./assets/attributes/hydro.png')`, special: false, isPercent: true },
-        { label: t('character.stats.dendroDamage'), val: Math.round((Math.round(char.fightPropMap['43']*10000)/100)*10)/10, icon: `url('./assets/attributes/dendro.png')`, special: false, isPercent: true },
-        { label: t('character.stats.anemoDamage'), val: Math.round((Math.round(char.fightPropMap['44']*10000)/100)*10)/10, icon: `url('./assets/attributes/anemo.png')`, special: false, isPercent: true },
-        { label: t('character.stats.geoDamage'), val: Math.round((Math.round(char.fightPropMap['45']*10000)/100)*10)/10, icon: `url('./assets/attributes/geo.png')`, special: false, isPercent: true },
-        { label: t('character.stats.cryoDamage'), val: Math.round((Math.round(char.fightPropMap['46']*10000)/100)*10)/10, icon: `url('./assets/attributes/cryo.png')`, special: false, isPercent: true },
-        { label: t('character.stats.physicalDamage'), val: Math.round((Math.round(char.fightPropMap['30']*10000)/100)*10)/10, icon: `url('./assets/attributes/phys.png')`, special: false, isPercent: true },
-    ];
+    const stats = observedCharacterStats(char.fightPropMap);
 
     detail.innerHTML = `
         <div class="detail-header" id="char-header">
@@ -128,22 +124,19 @@ export function showCharacter(id, shouldScroll = true) {
             <div class="panel-frame" aria-hidden="true"><span></span><span></span><span></span></div>
             <h3 class="section-title">${t('sections.attributes')}</h3>
             <div class="stats-list">
-                ${stats.map(s => {
-                    if (s.val != 0) {
-                        return `<div class="stat-item">
-                            <div class="stat-icon" style="background-image: ${s.icon}"></div>
-                            <div class="stat-content">
-                                <div class="stat-top-row">
-                                    <span class="stat-label"><b>${s.label}</b></span>
-                                    <div class="stat-value-group">
-                                        <span class="stat-value">${s.val}${s.isPercent ? '%' : ''}</span>
-                                        ${s.special ? `<div class="stat-breakdown">${s.base} <span style="opacity:0.6">+${s.bonus}</span></div>` : ''}
-                                    </div>
+                ${stats.map(s => `
+                    <div class="stat-item">
+                        <div class="stat-icon" style="background-image: url('${s.icon}')"></div>
+                        <div class="stat-content">
+                            <div class="stat-top-row">
+                                <span class="stat-label"><b>${t(`character.stats.${s.key}`)}</b></span>
+                                <div class="stat-value-group">
+                                    <span class="stat-value">${s.value}${s.isPercent ? '%' : ''}</span>
+                                    ${s.breakdown ? `<div class="stat-breakdown">${s.breakdown.base} <span style="opacity:0.6">+${s.breakdown.bonus}</span></div>` : ''}
                                 </div>
                             </div>
-                        </div>`
-                    }
-                }).join('')}
+                        </div>
+                    </div>`).join('')}
             </div>
         </div>
 
@@ -197,11 +190,13 @@ export function showCharacter(id, shouldScroll = true) {
         elementIcon.style.display = 'none';
     }
 
+    showCharacterCard(char);
     requestSectionNavigationSync();
     if (shouldScroll) scrollToRenderedCharacter(char, detail);
 }
 
 async function scrollToRenderedCharacter(char, detail) {
+    const scrollToCharacter = deferSectionScroll('character');
     const characterHeader = detail.firstElementChild;
     const pageHeader = document.getElementById('header-section');
     const headerTransitions = pageHeader.getAnimations({ subtree: true })
@@ -211,7 +206,7 @@ async function scrollToRenderedCharacter(char, detail) {
     await Promise.allSettled([...headerTransitions, ...detail.getAnimations()].map(animation => animation.finished));
 
     if (currentSelectedChar === char && detail.firstElementChild === characterHeader) {
-        scrollToNavTarget('character');
+        scrollToCharacter();
     }
 }
 
@@ -278,7 +273,8 @@ function renderSub(name, rollsWithValue, type) {
                     type === 'DEF'|| type === 'EM'
                      ? '' : '%'}</b></div>
             <div class="substat-upgrades">
-                ${[1, 2, 3, 4, 5].map(j => `<div class="upgrade-dot ${j <= rolls.length ? '' : 'empty'}"></div>`).join('')}
+                ${Array.from({ length: Math.max(MIN_ARTIFACT_ROLL_DOTS, rolls.length) },
+                    (_, i) => `<div class="upgrade-dot ${i < rolls.length ? '' : 'empty'}"></div>`).join('')}
                 <div class="upgrade-tooltip">${rolls.join(' + ')} = ${total}</div>
             </div>
         </div>

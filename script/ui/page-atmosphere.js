@@ -3,6 +3,7 @@ import { accountPreference, accountScope, onAccountEvent, updatePreference } fro
 
 const FRAME_INTERVAL = 1000 / 30;
 const BACKGROUND_STORAGE_KEY = 'artifactMinmaxingBackground';
+let cloudMaskPromise;
 
 export function getGuestBackground() {
     try { return localStorage.getItem(BACKGROUND_STORAGE_KEY); } catch { return null; }
@@ -144,7 +145,7 @@ function sampleGalaxy(x, y, aspect) {
     return { light, dust, hue: smoothstep(.26, .79, .63 * knots + .37 * clouds) };
 }
 
-function rgb(hex) {
+export function rgb(hex) {
     const color = Number.parseInt(hex.slice(1), 16);
     return [(color >> 16) & 255, (color >> 8) & 255, color & 255];
 }
@@ -160,6 +161,17 @@ function readCloudMask(image, buffer) {
     const values = new Uint8Array(width * height);
     for (let index = 0; index < values.length; index++) values[index] = data[index * 4];
     return { values, width, height };
+}
+
+export function loadTeyvatCloudMask() {
+    if (!cloudMaskPromise) {
+        const image = new Image();
+        image.src = new URL('../../assets/milky-way-clouds.webp', import.meta.url).href;
+        cloudMaskPromise = image.decode()
+            .then(() => readCloudMask(image, document.createElement('canvas')))
+            .catch(() => null);
+    }
+    return cloudMaskPromise;
 }
 
 function maskLight({ values, width, height }, x, y) {
@@ -199,7 +211,7 @@ function drawNebula(context, buffer, { gutter, width, height }, colors, mask) {
     const { accent, primary, shadow, highlight, pale } = colors;
     const aspect = width / height;
 
-    for (const left of [0, width - gutter]) {
+    for (const left of gutter === width ? [0] : [0, width - gutter]) {
         for (let row = 0; row < rows; row++) {
             const y = (row + .5) / rows;
             for (let col = 0; col < columns; col++) {
@@ -221,38 +233,39 @@ function drawNebula(context, buffer, { gutter, width, height }, colors, mask) {
     }
 }
 
-function createStars(gutter, width, height) {
+function createStars(gutter, width, height, { random = Math.random, animated = true } = {}) {
     const area = gutter * height;
     const grains = Math.min(8400, Math.round(area / 53));
     const foreground = Math.min(195, Math.round(area / 2350));
     const stars = [];
+    const between = (from, to) => mix(from, to, random());
 
-    for (const left of [0, width - gutter]) {
+    for (const left of gutter === width ? [0] : [0, width - gutter]) {
         for (let index = 0; index < grains + foreground; index++) {
             const bright = index >= grains;
-            const x = (left + Math.random() * gutter) / width;
-            const inBand = Math.random() < (bright ? .73 : .91);
-            const spread = (Math.random() + Math.random() + Math.random() - 1.5) * .265;
-            const y = inBand ? bandCenter(x) + spread : Math.random();
+            const x = (left + random() * gutter) / width;
+            const inBand = random() < (bright ? .73 : .91);
+            const spread = (random() + random() + random() - 1.5) * .265;
+            const y = inBand ? bandCenter(x) + spread : random();
             if (y < 0 || y > 1) continue;
 
             const { light, dust } = sampleGalaxy(x, y, width / height);
             const visible = (.29 + .67 * smoothstep(.04, .74, light)) * (1 - .64 * dust);
-            if (!bright && Math.random() > (inBand ? visible : .71)) continue;
+            if (!bright && random() > (inBand ? visible : .71)) continue;
 
-            const glint = bright && Math.random() < .075;
+            const glint = bright && random() < .075;
             stars.push({
                 x: x * width,
                 y: y * height,
                 radius: bright
-                    ? (glint ? randomBetween(1.22, 2) : .71 + Math.random() ** 2.05 * .98)
-                    : .34 + Math.random() ** 1.7 * .56,
+                    ? (glint ? between(1.22, 2) : .71 + random() ** 2.05 * .98)
+                    : .34 + random() ** 1.7 * .56,
                 glint,
-                twinkle: bright ? createTwinkle(glint) : null,
+                twinkle: bright && animated ? createTwinkle(glint) : null,
                 opacity: bright
-                    ? (glint ? 1 : randomBetween(.67, .94))
-                    : randomBetween(.32, .77) * (1 - .26 * dust),
-                color: glint || Math.random() < .58 ? 1 : Math.random() < .73 ? 0 : 3,
+                    ? (glint ? 1 : between(.67, .94))
+                    : between(.32, .77) * (1 - .26 * dust),
+                color: glint || random() < .58 ? 1 : random() < .73 ? 0 : 3,
             });
         }
     }
@@ -304,6 +317,12 @@ function drawGlint(context, { x, y, radius }, opacity) {
 }
 
 function drawStar(context, star, palette, opacity) {
+    if (star.halo) {
+        const { halo, reach } = star.halo;
+        context.globalAlpha = opacity ** 2 * .65;
+        context.fillStyle = halo;
+        context.fillRect(star.x - reach, star.y - reach, reach * 2, reach * 2);
+    }
     context.fillStyle = palette[star.color];
     if (star.glint) drawGlint(context, star, opacity);
     context.globalAlpha = opacity;
@@ -322,6 +341,49 @@ function createStarHalo(context, star, color) {
     halo.addColorStop(.42, `rgba(${channels}, 0.30)`);
     halo.addColorStop(1, `rgba(${channels}, 0)`);
     return { halo, reach };
+}
+
+function teyvatPalette({ background, panel, ink, muted, accent, primary }) {
+    const base = rgb(background);
+    const pale = .2126 * base[0] + .7152 * base[1] + .0722 * base[2] > 190;
+    const accentRgb = rgb(accent);
+    const primaryRgb = rgb(primary);
+    const text = rgb(ink);
+    const mutedRgb = rgb(muted);
+    const tinted = accentRgb.map((value, channel) => Math.round(mix(value, mutedRgb[channel], .32)));
+    return {
+        stars: [accent, pale ? panel : ink, primary, pale ? `rgb(${tinted.join(', ')})` : muted],
+        clouds: {
+            accent: accentRgb,
+            primary: primaryRgb,
+            shadow: pale ? primaryRgb.map((value, channel) => mix(value, text[channel], .62)) : base,
+            highlight: pale ? rgb(panel) : text,
+            pale,
+        },
+    };
+}
+
+export function drawTeyvatBackground(context, width, height, colors, mask) {
+    const gradient = context.createLinearGradient(0, 0, 0, height);
+    gradient.addColorStop(0, colors.skyStart);
+    gradient.addColorStop(.65, `color-mix(in srgb, ${colors.skyStart} 73%, ${colors.skyEnd})`);
+    gradient.addColorStop(1, colors.skyEnd);
+    context.fillStyle = gradient;
+    context.fillRect(0, 0, width, height);
+
+    const { clouds, stars: palette } = teyvatPalette(colors);
+    drawNebula(context, document.createElement('canvas'), { gutter: width, width, height }, clouds, mask);
+    // Seed the still so switching themes or moving the portrait keeps the stars in the same places.
+    let seed = 7259;
+    const random = () => {
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        return seed / 4294967296;
+    };
+    for (const star of createStars(width, width, height, { random, animated: false })) {
+        if (star.glint) star.halo = createStarHalo(context, star, palette[star.color]);
+        drawStar(context, star, palette, star.opacity);
+    }
+    context.globalAlpha = 1;
 }
 
 export function initPageAtmosphere() {
@@ -364,12 +426,6 @@ export function initPageAtmosphere() {
         for (const star of twinkling) {
             const opacity = star.opacity * (motion.matches ? starBrightness(star.twinkle) : .82);
             if (!opacity) continue;
-            if (star.glint) {
-                const { halo, reach } = star.halo;
-                context.globalAlpha = opacity ** 2 * .65;
-                context.fillStyle = halo;
-                context.fillRect(star.x - reach, star.y - reach, reach * 2, reach * 2);
-            }
             drawStar(context, star, palette, opacity);
         }
         context.globalAlpha = 1;
@@ -477,25 +533,12 @@ export function initPageAtmosphere() {
             return;
         }
 
-        const base = rgb(readColor('--bg-color'));
-        const brightness = .2126 * base[0] + .7152 * base[1] + .0722 * base[2];
-        const pale = brightness > 190;
-        const accent = rgb(palette[0]);
-        const primary = rgb(palette[2]);
-        const text = rgb(palette[1]);
-        if (pale) {
-            palette[1] = readColor('--pillar-bg');
-            const muted = rgb(palette[3]);
-            const tinted = accent.map((value, channel) => Math.round(mix(value, muted[channel], .32)));
-            palette[3] = `rgb(${tinted.join(', ')})`;
-        }
-        nebulaColors = {
-            accent,
-            primary,
-            shadow: pale ? primary.map((value, channel) => mix(value, text[channel], .62)) : base,
-            highlight: rgb(palette[1]),
-            pale,
-        };
+        const appearance = teyvatPalette({
+            background: readColor('--bg-color'), panel: readColor('--pillar-bg'),
+            accent: palette[0], ink: palette[1], primary: palette[2], muted: palette[3],
+        });
+        palette = appearance.stars;
+        nebulaColors = appearance.clouds;
         paintSky();
         paintStars();
     }
@@ -553,16 +596,10 @@ export function initPageAtmosphere() {
     function loadClouds() {
         if (cloudRequested) return;
         cloudRequested = true;
-        const cloudImage = new Image();
-        cloudImage.addEventListener('load', () => {
-            cloudMask = readCloudMask(cloudImage, texture);
+        void loadTeyvatCloudMask().then(mask => {
+            cloudMask = mask;
             if (background === 'teyvat') paintSky();
-        }, { once: true });
-        cloudImage.addEventListener('error', () => {
-            cloudMask = null;
-            if (background === 'teyvat') paintSky();
-        }, { once: true });
-        cloudImage.src = new URL('../../assets/milky-way-clouds.webp', import.meta.url).href;
+        });
     }
 
     function applyBackground() {

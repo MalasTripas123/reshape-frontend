@@ -13,7 +13,7 @@ import { catalog } from '../catalog/store.js';
 import { linkedCharacterId } from '../domain/character-link.js';
 import { hideLoading, showLoading } from './loading.js';
 import { requestSectionNavigationSync } from './navigation.js';
-import { showCharacter } from './character.js';
+import { clearCharacterDetail, showCharacter } from './character.js';
 import { onLanguageChange, t } from './language.js';
 import { renderPlayerCard, renderPlayerStats, renderLastUpdated } from './player-card.js';
 import { initCharacterGrids, renderCharacterGrids, syncCharacterGridSelection } from './character-grid.js';
@@ -174,9 +174,7 @@ function displayProfileCharacter(id, shouldScroll = true) {
         showCharacter(id, shouldScroll);
         return;
     }
-    const detail = document.getElementById('character-detail');
-    detail.style.display = 'none';
-    detail.replaceChildren();
+    clearCharacterDetail();
     clearPlanner();
     setCurrentSelectedChar(null);
     refreshArtifactRegistryRv();
@@ -265,9 +263,7 @@ export function resetSearch({ updateUrl = true } = {}) {
     setSearchBusy(false);
     document.getElementById('header-section').classList.remove('minimized');
     document.getElementById('results-area').style.display = 'none';
-    const detail = document.getElementById('character-detail');
-    detail.style.display = 'none';
-    detail.replaceChildren();
+    clearCharacterDetail();
     clearPlanner();
     resetPlayerDirectory();
     setCurrentPlayerId(null);
