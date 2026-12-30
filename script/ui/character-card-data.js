@@ -1,6 +1,7 @@
 import { catalog, getCharacter } from '../catalog/store.js';
 import { equippedSets } from '../domain/artifact-summary.js';
-import { observedCharacterStats } from '../domain/character-stats.js';
+import { ELEMENTAL_DAMAGE_STATS, observedCharacterStats } from '../domain/character-stats.js';
+import { characterCardElement } from '../domain/character-card-stats.js';
 import { calculateCritValue } from '../domain/maximizer-calculator.js';
 import { artifactStatIsPercent, getArtifactPieceImage, getArtifactTypeLabel, getStatNameParced, parseArtifacts } from '../parcing/artifact-properties.js';
 import { localCharacterBanner } from '../domain/character-banner.js';
@@ -127,6 +128,9 @@ export async function loadCharacterCard(character, signal) {
     const loadPiece = (src, ...fallbacks) => load(src && `./assets/artifacts/sets/${src.split('/').at(-1)}`, src, ...fallbacks);
 
     const artifacts = parseArtifacts(character.equipList);
+    const element = characterCardElement(character.element);
+    const cupProp = artifacts.find(artifact => artifact.slot === 'EQUIP_RING')?.mainPropId;
+    const cupElement = ELEMENTAL_DAMAGE_STATS.find(stat => stat.mainPropId === cupProp)?.element;
     const cv = artifacts.reduce((sum, artifact) => sum + calculateCritValue(artifact), 0);
     const sets = equippedSets(artifacts).map(set => {
         const pieces = artifacts.filter(artifact => artifact.set === set.name);
@@ -146,11 +150,11 @@ export async function loadCharacterCard(character, signal) {
     }).join(' · ');
 
     const info = {
-        name: character.name, sets, text,
+        name: character.name, element, cupElement, sets, text,
         constellation: character.constellation ?? 0,
-        progress: [character.element, `${shortLevel} ${number(character.level || null)}`].filter(Boolean).join(' · '),
+        progress: [element, `${shortLevel} ${number(character.level || null)}`].filter(Boolean).join(' · '),
         totalCV: artifacts.length ? t('characterCard.totalCV', { value: crit.format(cv) }) : '',
-        stats: observedCharacterStats(character.fightPropMap).map(stat => ({
+        stats: observedCharacterStats(character.fightPropMap, { includeZero: true }).map(stat => ({
             ...stat, label: t(`character.stats.${stat.key}`), number: number(stat.value, stat.isPercent),
             split: stat.breakdown ? `${number(stat.breakdown.base)} ${stat.breakdown.bonus < 0 ? '−' : '+'} ${number(Math.abs(stat.breakdown.bonus))}` : '',
         })),

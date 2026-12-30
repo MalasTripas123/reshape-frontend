@@ -142,11 +142,10 @@ async function selectBuild(target, row, buildId, onBuildChanged) {
         }, target.context);
         Object.assign(row.data, { selectedBuildId, visibleBuildId });
         row.character = character;
-        const visibleBuild = row.data.builds.find(build => build.id === visibleBuildId);
-        if (visibleBuild) visibleBuild.character = character;
+        const hasVisibleBuild = row.data.builds.some(build => build.id === visibleBuildId);
         row.message = 'saved';
         if (target.context === activeAccount()) onBuildChanged(target.uid, character);
-        if (!visibleBuild && target === session) await loadHistory(target, row);
+        if (!hasVisibleBuild && target === session) await loadHistory(target, row);
     } catch {
         row.message = 'saveError';
     } finally {

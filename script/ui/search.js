@@ -140,6 +140,7 @@ async function refreshCurrentProfile() {
 function applyProfile(profile, { characterReference = '', keepSelectedCharacter = false, remember = true } = {}) {
     const reference = keepSelectedCharacter ? currentSelectedChar?.avatarId : characterReference;
     const characterId = linkedCharacterId(catalog, profile.characters, reference);
+    const previousCharacters = keepSelectedCharacter && currentPlayerId === profile.uid ? characters : undefined;
     setCurrentPlayerId(profile.uid);
     setCurrentPlayer(profile.player);
     setCharacters(profile.characters);
@@ -152,7 +153,7 @@ function applyProfile(profile, { characterReference = '', keepSelectedCharacter 
     void loadProfileLink({ refreshed: keepSelectedCharacter && remember });
 
     document.getElementById('results-area').style.display = 'block';
-    renderCharacterGrids(profile.characters);
+    renderCharacterGrids(profile.characters, { previousCharacters });
     displayProfileCharacter(characterId, !keepSelectedCharacter);
     if (remember) rememberPlayerProfile(profile.uid, profile.player, !keepSelectedCharacter);
     if (keepSelectedCharacter && reference && !characterId) clearCharacterUrl();

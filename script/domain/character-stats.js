@@ -1,3 +1,11 @@
+export const ELEMENTAL_DAMAGE_STATS = [
+    ['Pyro', 40, 'FIRE'], ['Electro', 41, 'ELEC'], ['Hydro', 42, 'WATER'],
+    ['Dendro', 43, 'GRASS'], ['Anemo', 44, 'WIND'], ['Geo', 45, 'ROCK'], ['Cryo', 46, 'ICE'],
+].map(([element, id, prop]) => ({
+    element, id, key: `${element.toLowerCase()}Damage`, icon: `${element.toLowerCase()}.png`,
+    mainPropId: `FIGHT_PROP_${prop}_ADD_HURT`,
+}));
+
 const observedStats = [
     ['hp', 2000, 'HP.webp', 1, 2],
     ['attack', 2001, 'ATK.webp', 4],
@@ -6,24 +14,18 @@ const observedStats = [
     ['elementalMastery', 28, 'EM.webp'],
     ['critRate', 20, 'CR.webp', null, null, true],
     ['critDamage', 22, 'CD.webp', null, null, true],
-    ['pyroDamage', 40, 'pyro.png', null, null, true],
-    ['electroDamage', 41, 'electro.png', null, null, true],
-    ['hydroDamage', 42, 'hydro.png', null, null, true],
-    ['dendroDamage', 43, 'dendro.png', null, null, true],
-    ['anemoDamage', 44, 'anemo.png', null, null, true],
-    ['geoDamage', 45, 'geo.png', null, null, true],
-    ['cryoDamage', 46, 'cryo.png', null, null, true],
+    ...ELEMENTAL_DAMAGE_STATS.map(({ key, id, icon, element }) => [key, id, icon, null, null, true, element]),
     ['physicalDamage', 30, 'phys.png', null, null, true],
 ];
 
-export function observedCharacterStats(properties = {}) {
-    return observedStats.flatMap(([key, id, icon, baseId, bonusId, isPercent = false]) => {
-        const raw = properties[id];
+export function observedCharacterStats(properties = {}, { includeZero = false } = {}) {
+    return observedStats.flatMap(([key, id, icon, baseId, bonusId, isPercent = false, element]) => {
+        const raw = properties[id] ?? (includeZero && element ? 0 : undefined);
         const value = isPercent ? Math.round(Math.round(raw * 10000) / 10) / 10 : Math.round(raw);
-        if (!Number.isFinite(value) || value === 0) return [];
+        if (!Number.isFinite(value) || (!includeZero && value === 0)) return [];
         const base = Math.round(properties[baseId]);
         const bonus = bonusId ? Math.round(properties[bonusId]) : Math.round(raw - base);
-        return [{ key, value, icon: `./assets/attributes/${icon}`, isPercent,
+        return [{ key, value, icon: `./assets/attributes/${icon}`, isPercent, element,
             breakdown: Number.isFinite(base) && Number.isFinite(bonus) ? { base, bonus } : null }];
     });
 }

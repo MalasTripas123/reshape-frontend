@@ -259,11 +259,11 @@ export function renderArtifactSummary() {
     `;
 }
 
-function updateArtifactSummary(output) {
+export function artifactSummaryValues() {
     const maxRolls = calculateMaxRolls(selectedFilterStats, elementalCupEnabled).totalRollsMaximos;
     const { count, rollQuality } = countStats();
     const percent = value => `${maxRolls ? Number((value / maxRolls).toFixed(1)) : 0}%`;
-    const values = {
+    return {
         substats: count,
         maxSubstats: maxRolls,
         efficiency: `${rollQuality}%`,
@@ -271,6 +271,10 @@ function updateArtifactSummary(output) {
         perfection: percent(rollQuality),
         perfectionNoQuality: percent(count * 100),
     };
+}
+
+function updateArtifactSummary(output) {
+    const values = artifactSummaryValues();
     output.querySelectorAll('[data-summary-value]').forEach(element => {
         element.textContent = values[element.dataset.summaryValue];
     });

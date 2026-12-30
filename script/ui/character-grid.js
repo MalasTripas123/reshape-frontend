@@ -1,4 +1,4 @@
-import { currentSelectedChar } from '../state.js';
+import { currentPlayerId, currentSelectedChar } from '../state.js';
 import { t } from './language.js';
 import { escapeHtml } from './html.js';
 import { localCharacterBanner } from '../domain/character-banner.js';
@@ -8,6 +8,8 @@ let quickPicker;
 let quickGrid;
 let visibilityFrame;
 const requestedBanners = new Set();
+const unreadByPlayer = new Map();
+const unreadBuildKey = uid => `reshape:unread-builds:${uid}`;
 
 export function initCharacterGrids(selectCharacter) {
     mainGrid = document.getElementById('char-grid');
@@ -18,7 +20,10 @@ export function initCharacterGrids(selectCharacter) {
     for (const grid of [mainGrid, quickGrid]) {
         grid.addEventListener('click', event => {
             const button = event.target.closest('.char-btn');
-            if (button) selectCharacter(Number(button.dataset.id), grid === mainGrid);
+            if (!button) return;
+            const id = Number(button.dataset.id);
+            dismissNewBuild(id);
+            selectCharacter(id, grid === mainGrid);
         });
         grid.addEventListener('pointerover', preloadBanner);
         grid.addEventListener('focusin', preloadBanner);
@@ -55,7 +60,54 @@ function getNameLengthClass(name) {
     return '';
 }
 
-export function renderCharacterGrids(characters) {
+function unreadBuilds(uid) {
+    if (!unreadByPlayer.has(uid)) {
+        let ids = [];
+        try {
+            const saved = JSON.parse(localStorage.getItem(unreadBuildKey(uid)));
+            if (Array.isArray(saved)) ids = saved.filter(Number.isSafeInteger);
+        } catch {
+            // Keep notices for this tab when local storage is unavailable.
+        }
+        unreadByPlayer.set(uid, new Set(ids));
+    }
+    return unreadByPlayer.get(uid);
+}
+
+function saveUnreadBuilds(uid, ids) {
+    try {
+        localStorage.setItem(unreadBuildKey(uid), JSON.stringify([...ids]));
+    } catch {
+        // The tab still has its in-memory set.
+    }
+}
+
+function recordNewBuilds(previous, characters, unread) {
+    const previousById = new Map(previous.map(character => [character.avatarId, character]));
+    const count = unread.size;
+    for (const character of characters) {
+        const before = previousById.get(character.avatarId);
+        if (!before || (before.profileBuildId && character.profileBuildId && before.profileBuildId !== character.profileBuildId)) {
+            unread.add(character.avatarId);
+        }
+    }
+    if (unread.size !== count) saveUnreadBuilds(currentPlayerId, unread);
+}
+
+function dismissNewBuild(id) {
+    if (!currentPlayerId) return;
+    const unread = unreadBuilds(currentPlayerId);
+    if (!unread.delete(id)) return;
+    saveUnreadBuilds(currentPlayerId, unread);
+    for (const grid of [mainGrid, quickGrid]) {
+        grid.querySelector(`.char-btn[data-id="${id}"] .char-new-badge`)?.remove();
+    }
+}
+
+export function renderCharacterGrids(characters, { previousCharacters } = {}) {
+    const unread = currentPlayerId ? unreadBuilds(currentPlayerId) : new Set();
+    if (previousCharacters) recordNewBuilds(previousCharacters, characters, unread);
+    const newBuildLabel = escapeHtml(t('character.newBuild'));
     const cards = characters.map(char => `
         <button type="button" class="char-btn" data-id="${char.avatarId}" data-banner-src="${localCharacterBanner(char.assets.banner)}" aria-pressed="false" title="${escapeHtml(char.name)}">
             <span class="char-portrait">
@@ -63,6 +115,7 @@ export function renderCharacterGrids(characters) {
                 ${char.constellation > 0 ? `<span class="constellation-badge" aria-label="${t('character.constellation')} ${char.constellation}">${char.constellation}</span>` : ''}
             </span>
             <span class="char-name ${getNameLengthClass(char.name)}">${escapeHtml(char.name)}</span>
+            ${unread.has(char.avatarId) ? `<span class="char-new-badge">${newBuildLabel}</span>` : ''}
         </button>
     `).join('');
 

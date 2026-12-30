@@ -6,7 +6,7 @@
     <title>Reshape</title>
     <meta name="description" content="Optimiza los artefactos de tus personajes de Genshin Impact y planifica tus metas de atributos con Reshape.">
     <link rel="icon" type="image/png" sizes="256x256" href="./assets/dust_of_enlightenment_icon.png">
-    <link rel="stylesheet" href="style.css?v=character-card-preview">
+    <link rel="stylesheet" href="style.css?v=character-build-notices">
     <!-- Update the form and its shared translations together, including imports from cached modules. -->
     <script type="importmap">
         {
@@ -19,19 +19,19 @@
                 "./script/domain/account-store.js": "./script/domain/account-store.js?v=profile-link",
                 "./script/api/account-client.js": "./script/api/account-client.js?v=remember-me",
                 "./script/api/enka-client.js": "./script/api/enka-client.js?v=artifact-registry",
-                "./script/ui/language.js": "./script/ui/language.js?v=character-card-section",
-                "./script/ui/navigation.js": "./script/ui/navigation.js?v=character-card-nav",
+                "./script/ui/language.js": "./script/ui/language.js?v=character-card-summary",
+                "./script/ui/navigation.js": "./script/ui/navigation.js?v=compact-section-nav",
                 "./script/ui/character.js": "./script/ui/character.js?v=character-card-nav",
-                "./script/ui/character-card.js": "./script/ui/character-card.js?v=square-card-sets",
+                "./script/ui/character-card.js": "./script/ui/character-card.js?v=character-card-portrait",
                 "./script/ui/page-atmosphere.js": "./script/ui/page-atmosphere.js?v=character-card-backgrounds",
                 "./script/catalog/model.js": "./script/catalog/model.js?v=character-card-style",
-                "./script/domain/character-stats.js": "./script/domain/character-stats.js?v=character-card",
+                "./script/domain/character-stats.js": "./script/domain/character-stats.js?v=character-card-stats",
                 "./script/domain/artifact-summary.js": "./script/domain/artifact-summary.js?v=character-card",
                 "./script/parcing/artifact-properties.js": "./script/parcing/artifact-properties.js?v=artifact-registry-columns",
                 "./script/ui/artifact-registry.js": "./script/ui/artifact-registry.js?v=artifact-registry-jump",
                 "./script/domain/artifact-order.js": "./script/domain/artifact-order.js?v=artifact-registry-columns",
                 "./script/domain/maximizer-calculator.js": "./script/domain/maximizer-calculator.js?v=artifact-ratings",
-                "./script/ui/maximizer.js": "./script/ui/maximizer.js?v=artifact-summary",
+                "./script/ui/maximizer.js": "./script/ui/maximizer.js?v=character-card-summary",
                 "./script/ui/attribute-planner.js": "./script/ui/attribute-planner.js?v=remove-extra-labels",
                 "./script/ui/artifact-reshape.js": "./script/ui/artifact-reshape.js?v=remove-extra-labels",
                 "./script/ui/profile-link.js": "./script/ui/profile-link.js?v=profile-builds",
@@ -376,7 +376,29 @@
                                     </select>
                                 </span>
                             </label>
+                            <label class="character-card-bonus-mode" for="character-card-damage-mode">
+                                <span data-i18n="characterCard.damageMode">Bonos de daño elemental</span>
+                                <span class="character-card-field">
+                                    <select id="character-card-damage-mode">
+                                        <option value="character" data-i18n="characterCard.characterElement">Solo el elemento del personaje</option>
+                                        <option value="all" data-i18n="characterCard.allElements">Todos los bonos elementales</option>
+                                        <option value="specific" data-i18n="characterCard.specificElements">Bonos específicos</option>
+                                    </select>
+                                </span>
+                            </label>
                         </div>
+                        <fieldset class="character-card-elements" id="character-card-elements" hidden>
+                            <legend data-i18n="characterCard.chooseElements">Bonos que se muestran</legend>
+                            <div></div>
+                        </fieldset>
+                        <label class="character-card-edge-option">
+                            <input id="character-card-build-highlight" type="checkbox" checked>
+                            <span data-i18n="characterCard.highlightBuild">Resaltar atributos de la build</span>
+                        </label>
+                        <label class="character-card-edge-option">
+                            <input id="character-card-additional-data" type="checkbox">
+                            <span data-i18n="characterCard.additionalData">Datos adicionales</span>
+                        </label>
                     </div>
                     <fieldset class="character-card-image">
                         <legend data-i18n="characterCard.illustration">Ilustración</legend>
@@ -481,6 +503,6 @@
             <div class="loading-progress" aria-hidden="true"><span></span></div>
         </div>
     </div>
-    <script type="module" src="script/main.js?v=character-card-edges"></script>
+    <script type="module" src="script/main.js?v=character-card-portrait"></script>
 </body>
 </html>

@@ -1,8 +1,6 @@
 import { onLanguageChange, t } from './language.js';
 
-const NAV_BREAKPOINT_QUERY = '(min-width: 1320px)';
-const MOBILE_NAV_QUERY = '(max-width: 767px)';
-const SECTION_NAV_HEIGHT_VAR = '--section-nav-height';
+const COMPACT_NAV_QUERY = '(width < 1320px)';
 const SECTION_TARGETS = {
     home: '#header-section',
     characters: '#characters-section-title',
@@ -14,49 +12,49 @@ const SECTION_TARGETS = {
 };
 
 let sectionNav;
-let mobileNavToggle;
-let mobileNavMedia;
+let navToggle;
+let compactNavMedia;
 let scrollRequest = 0;
 
 export function initSectionNavigation() {
     sectionNav = document.getElementById('section-nav');
     if (!sectionNav) return;
 
-    mobileNavToggle = document.getElementById('mobile-section-nav-toggle');
-    mobileNavMedia = window.matchMedia(MOBILE_NAV_QUERY);
+    navToggle = document.getElementById('mobile-section-nav-toggle');
+    compactNavMedia = window.matchMedia(COMPACT_NAV_QUERY);
     const settingsPanel = document.getElementById('settings-panel');
-    mobileNavToggle.addEventListener('click', () => {
+    navToggle.addEventListener('click', () => {
         const open = sectionNav.inert;
         if (open && settingsPanel.matches(':popover-open')) settingsPanel.hidePopover();
-        setMobileNavOpen(open);
+        setCompactNavOpen(open);
         if (open) (sectionNav.querySelector('.active') || sectionNav.querySelector('button')).focus({ preventScroll: true });
     });
-    mobileNavMedia.addEventListener('change', () => {
-        setMobileNavOpen(false);
+    compactNavMedia.addEventListener('change', () => {
+        setCompactNavOpen(false);
         requestSectionNavigationSync();
     });
     settingsPanel.addEventListener('beforetoggle', event => {
-        if (mobileNavMedia.matches && event.newState === 'open') setMobileNavOpen(false);
+        if (compactNavMedia.matches && event.newState === 'open') setCompactNavOpen(false);
     });
     document.addEventListener('click', event => {
-        if (mobileNavMedia.matches && !sectionNav.inert
-            && !sectionNav.contains(event.target) && !mobileNavToggle.contains(event.target)) {
-            setMobileNavOpen(false);
+        if (compactNavMedia.matches && !sectionNav.inert
+            && !sectionNav.contains(event.target) && !navToggle.contains(event.target)) {
+            setCompactNavOpen(false);
         }
     });
     document.addEventListener('keydown', event => {
-        if (event.key !== 'Escape' || !mobileNavMedia.matches || sectionNav.inert) return;
-        setMobileNavOpen(false);
-        mobileNavToggle.focus({ preventScroll: true });
+        if (event.key !== 'Escape' || !compactNavMedia.matches || sectionNav.inert) return;
+        setCompactNavOpen(false);
+        navToggle.focus({ preventScroll: true });
     });
 
     sectionNav.addEventListener('click', (event) => {
         const button = event.target.closest('.section-nav-btn');
         if (!button) return;
 
-        if (mobileNavMedia.matches) {
-            setMobileNavOpen(false);
-            mobileNavToggle.focus({ preventScroll: true });
+        if (compactNavMedia.matches) {
+            setCompactNavOpen(false);
+            navToggle.focus({ preventScroll: true });
         }
         scrollToNavTarget(button.dataset.navTarget);
     });
@@ -65,21 +63,16 @@ export function initSectionNavigation() {
     window.addEventListener('resize', requestSectionNavigationSync);
     onLanguageChange(requestSectionNavigationSync);
 
-    const layoutObserver = new ResizeObserver(() => {
-        if (sectionNav.hidden) return;
-        updateNavLayout();
-        updateActiveNavItem();
-    });
+    const layoutObserver = new ResizeObserver(updateActiveNavItem);
     layoutObserver.observe(document.getElementById('header-section'), { box: 'border-box' });
-    layoutObserver.observe(sectionNav, { box: 'border-box' });
 
-    setMobileNavOpen(false);
+    setCompactNavOpen(false);
     requestSectionNavigationSync();
 }
 
-function setMobileNavOpen(open) {
-    sectionNav.inert = mobileNavMedia.matches && !open;
-    mobileNavToggle.setAttribute('aria-expanded', String(open));
+function setCompactNavOpen(open) {
+    sectionNav.inert = compactNavMedia.matches && !open;
+    navToggle.setAttribute('aria-expanded', String(open));
 }
 
 export function requestSectionNavigationSync() {
@@ -87,19 +80,17 @@ export function requestSectionNavigationSync() {
 
     const hasResults = isResultsVisible();
     sectionNav.hidden = !hasResults;
-    mobileNavToggle.hidden = !hasResults;
+    navToggle.hidden = !hasResults;
     document.body.classList.toggle('has-results-nav', hasResults);
 
     if (!hasResults) {
-        setMobileNavOpen(false);
-        document.documentElement.style.setProperty(SECTION_NAV_HEIGHT_VAR, '0px');
+        setCompactNavOpen(false);
         return;
     }
 
     const hasCharacter = isCharacterVisible();
     sectionNav.classList.toggle('has-character', hasCharacter);
     updateCharacterNavLabel();
-    updateNavLayout();
     updateActiveNavItem();
 }
 
@@ -108,10 +99,6 @@ function updateCharacterNavLabel() {
     const characterName = document.querySelector('#char-header h2')?.textContent.trim().replace(/\s+/g, ' ');
 
     if (label) label.innerText = characterName || t('nav.character');
-}
-
-function updateNavLayout() {
-    document.documentElement.style.setProperty(SECTION_NAV_HEIGHT_VAR, `${getStickyNavHeight()}px`);
 }
 
 export function deferSectionScroll(target) {
@@ -191,27 +178,19 @@ function isNavButtonVisible(target) {
 }
 
 function getScrollOffset(target) {
-    const characterHeaderOffset = target === 'artifacts' || target === 'maximizer'
+    return target === 'artifacts' || target === 'maximizer'
         ? getCharacterHeaderHeight()
         : 0;
-
-    return getStickyNavHeight() + characterHeaderOffset;
 }
 
 function getCurrentStickyOffset() {
-    const stickyNavHeight = getStickyNavHeight();
     const charHeader = document.getElementById('char-header');
-    if (!charHeader) return stickyNavHeight;
+    if (!charHeader) return 0;
 
-    const isCharHeaderSticky = charHeader.getBoundingClientRect().top <= stickyNavHeight + 0.5;
+    const isCharHeaderSticky = charHeader.getBoundingClientRect().top <= 0.5;
     charHeader.classList.toggle('is-stuck', isCharHeaderSticky);
 
-    return stickyNavHeight + (isCharHeaderSticky ? getCharacterHeaderHeight() : 0);
-}
-
-function getStickyNavHeight() {
-    if (sectionNav.hidden || isDesktopNav() || mobileNavMedia.matches) return 0;
-    return sectionNav.offsetHeight;
+    return isCharHeaderSticky ? charHeader.offsetHeight : 0;
 }
 
 function getCharacterHeaderHeight() {
@@ -227,10 +206,6 @@ function isResultsVisible() {
 function isCharacterVisible() {
     const characterDetail = document.getElementById('character-detail');
     return characterDetail && getComputedStyle(characterDetail).display !== 'none';
-}
-
-function isDesktopNav() {
-    return window.matchMedia(NAV_BREAKPOINT_QUERY).matches;
 }
 
 function getDocumentTop(element) {

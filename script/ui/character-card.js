@@ -1,5 +1,9 @@
-import { currentPlayerId } from '../state.js';
+import { currentPlayerId, currentSelectedChar, elementalCupEnabled, selectedFilterStats } from '../state.js';
+import { characterCardElement, characterCardStats } from '../domain/character-card-stats.js';
+import { ELEMENTAL_DAMAGE_STATS } from '../domain/character-stats.js';
+import { PLANNER_CHANGE_EVENT } from './attribute-planner.js';
 import { getCurrentLanguage, t } from './language.js';
+import { artifactSummaryValues } from './maximizer.js';
 
 function cardColors(palette, theme) {
     const actual = theme === 'current' ? document.body.dataset.theme || 'dark' : theme;
@@ -20,6 +24,15 @@ function cardColors(palette, theme) {
 const clampOffset = value => Math.max(-1, Math.min(1, value));
 const originalFraming = () => ({ image: null, zoom: 1, x: 0, y: 0 });
 
+function additionalArtifactData() {
+    const values = artifactSummaryValues();
+    return [
+        { label: t('maximizer.substats'), value: `${values.substats} / ${values.maxSubstats}` },
+        { label: t('maximizer.efficiency'), value: `${values.efficiency} / ${values.maxEfficiency}` },
+        { label: t('maximizer.perfection'), value: values.perfection },
+    ];
+}
+
 export function initCharacterCard() {
     const section = document.getElementById('character-card');
     const canvas = document.getElementById('character-card-canvas');
@@ -28,6 +41,11 @@ export function initCharacterCard() {
     const theme = document.getElementById('character-card-theme');
     const texture = document.getElementById('character-card-background');
     const feather = document.getElementById('character-card-feather');
+    const highlight = document.getElementById('character-card-build-highlight');
+    const additionalData = document.getElementById('character-card-additional-data');
+    const damageMode = document.getElementById('character-card-damage-mode');
+    const elements = document.getElementById('character-card-elements');
+    const elementChoices = elements.querySelector('div');
     const palette = section.querySelector('.character-card-palette');
     const file = document.getElementById('character-card-file');
     const imageControls = section.querySelector('.character-card-image');
@@ -40,6 +58,19 @@ export function initCharacterCard() {
         option.dataset.i18n = choice.dataset.i18n;
         theme.add(option);
     }
+    const elementInputs = ELEMENTAL_DAMAGE_STATS.map(({ element }) => {
+        const label = document.createElement('label');
+        label.className = 'character-card-edge-option';
+        const input = document.createElement('input');
+        input.type = 'checkbox';
+        input.value = element;
+        const text = document.createElement('span');
+        text.dataset.i18n = `themes.${element.toLowerCase()}`;
+        text.textContent = t(text.dataset.i18n);
+        label.append(input, text);
+        elementChoices.append(label);
+        return input;
+    });
     let session;
 
     function preview(request) {
@@ -51,9 +82,14 @@ export function initCharacterCard() {
         download.disabled = true;
         request.layout = null;
         try {
-            request.artArea = request.render(canvas, request.card, layout, {
+            const stats = characterCardStats(request.card, {
+                buildStats: selectedFilterStats, elementalCup: elementalCupEnabled,
+                highlightBuild: highlight.checked, damageMode: damageMode.value,
+                specificElements: new Set(elementInputs.filter(input => input.checked).map(input => input.value)),
+            });
+            request.artArea = request.render(canvas, { ...request.card, stats }, layout, {
                 colors: cardColors(palette, theme.value), texture: texture.value, illustration: request.illustration,
-                featherEdges: feather.checked,
+                featherEdges: feather.checked, artifactMetrics: additionalData.checked ? additionalArtifactData() : null,
             });
             canvas.setAttribute('aria-label', t('characterCard.preview', {
                 name: request.card.name, layout: t(`characterCard.${layout}`),
@@ -108,7 +144,7 @@ export function initCharacterCard() {
         status.textContent = t('characterCard.loading');
         try {
             const [{ loadCharacterCard }, { renderCharacterCard }] = await Promise.all([
-                import('./character-card-data.js?v=character-card-preview'), import('./character-card-renderer.js?v=square-card-sets'),
+                import('./character-card-data.js?v=character-card-stats'), import('./character-card-renderer.js?v=character-card-portrait'),
             ]);
             const card = await loadCharacterCard(request.character, controller.signal);
             if (session !== request || controller.signal.aborted) return;
@@ -137,7 +173,13 @@ export function initCharacterCard() {
     section.addEventListener('change', event => {
         if (!session) return;
         if (event.target.name === 'character-card-layout') stopDragging();
-        if (event.target.name === 'character-card-layout' || [theme, texture, feather].includes(event.target)) preview(session);
+        if (event.target === damageMode) elements.hidden = damageMode.value !== 'specific';
+        if (event.target.name === 'character-card-layout' || [theme, texture, feather, highlight, additionalData, damageMode].includes(event.target)
+            || elements.contains(event.target)) preview(session);
+    });
+
+    document.addEventListener(PLANNER_CHANGE_EVENT, () => {
+        if (session?.character === currentSelectedChar) schedulePreview();
     });
 
     new MutationObserver(() => {
@@ -280,6 +322,8 @@ export function initCharacterCard() {
         session = character ? { key, character, language, illustration, drawVersion: 0, imageVersion: 0 } : undefined;
         section.hidden = !character;
         if (!sameCharacter) {
+            const element = characterCardElement(character?.element);
+            elementInputs.forEach(input => { input.checked = input.value === element; });
             section.open = false;
             file.value = '';
             canvas.width = 1;

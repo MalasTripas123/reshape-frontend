@@ -112,7 +112,7 @@ function featheredIllustration(picture, width, height, left, top, pictureWidth, 
     return illustrationLayer;
 }
 
-export function renderCharacterCard(canvas, card, layout, { colors, texture, illustration, featherEdges = true }) {
+export function renderCharacterCard(canvas, card, layout, { colors, texture, illustration, featherEdges = true, artifactMetrics }) {
     const sizes = { horizontal: [1680, 1030], vertical: [1080, 1920], equipment: [1680, 1000], square: [1360, 1360] };
     const [width, height] = sizes[layout];
     if (canvas.width !== width) canvas.width = width;
@@ -174,8 +174,8 @@ export function renderCharacterCard(canvas, card, layout, { colors, texture, ill
         text(value, x, y, { size, serif: true, align, max });
     }
 
-    function wrapped(value, x, y, w, { size = 19, lines = 2, ...style } = {}) {
-        font(size, style.weight);
+    function wrapLines(value, w, size, weight, lines = 2) {
+        font(size, weight);
         const words = value.split(/\s+/);
         const rows = [];
         let row = '';
@@ -187,6 +187,11 @@ export function renderCharacterCard(canvas, card, layout, { colors, texture, ill
             } else row = next;
         }
         rows.push(row);
+        return rows;
+    }
+
+    function wrapped(value, x, y, w, { size = 19, lines = 2, ...style } = {}) {
+        const rows = wrapLines(value, w, size, style.weight, lines);
         rows.forEach((part, i) => text(part, x, y + i * (size + 3), { ...style, size, max: w }));
         return rows.length * (size + 3);
     }
@@ -275,12 +280,14 @@ export function renderCharacterCard(canvas, card, layout, { colors, texture, ill
         }
     }
 
-    function progress(x, y, max, center = false) {
-        font(19, 600);
-        const span = Math.min(max - 29, ctx.measureText(card.progress).width);
-        const left = center ? x - (span + 29) / 2 : x;
-        if (card.elementIcon) image(card.elementIcon, left, y - 22, 24, 24);
-        text(card.progress, left + (card.elementIcon ? 29 : 0), y, { size: 19, weight: 600, fill: accent, max: span });
+    function progress(x, y, max, center = false, size = 19) {
+        const iconSize = Math.round(24 * size / 19);
+        const iconWidth = iconSize + 5;
+        font(size, 600);
+        const span = Math.min(max - iconWidth, ctx.measureText(card.progress).width);
+        const left = center ? x - (span + iconWidth) / 2 : x;
+        if (card.elementIcon) image(card.elementIcon, left, y - iconSize + 2, iconSize, iconSize);
+        text(card.progress, left + (card.elementIcon ? iconWidth : 0), y, { size, weight: 600, fill: accent, max: span });
     }
 
     function weapon(x, y, w, h) {
@@ -362,13 +369,13 @@ export function renderCharacterCard(canvas, card, layout, { colors, texture, ill
         });
     }
 
-    function hero(x, y, w, h) {
+    function heroBackdrop(x, y, w, h, artHeight = h) {
         panel(x, y, w, h, colors.tile, 22);
         ctx.save();
         ctx.beginPath();
         ctx.roundRect(x, y, w, h, 22);
         ctx.clip();
-        characterArt(card.hero, x + w * .31, y, w * .69, h, { bounds: card.heroBounds });
+        characterArt(card.hero, x + w * .31, y, w * .69, artHeight, { bounds: card.heroBounds });
         const shade = ctx.createLinearGradient(x, y, x + w * .72, y);
         shade.addColorStop(0, colors.dark);
         shade.addColorStop(.52, colors.dark + 'ed');
@@ -376,6 +383,10 @@ export function renderCharacterCard(canvas, card, layout, { colors, texture, ill
         ctx.fillStyle = shade;
         ctx.fillRect(x, y, w, h);
         ctx.restore();
+    }
+
+    function hero(x, y, w, h) {
+        heroBackdrop(x, y, w, h);
         progress(x + 31, y + 59, w * .5);
         title(card.name, x + 29, y + 144, w * .53);
         weapon(x + 29, y + 178, 420, 133);
@@ -383,25 +394,81 @@ export function renderCharacterCard(canvas, card, layout, { colors, texture, ill
         constellations(x + 29, y + 435, 420, 84);
     }
 
-    function stats(x, y, w, h, columns = 1) {
+    function largerPanel(draw, x, y, w, h) {
+        const scale = 1.4;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(scale, scale);
+        draw(0, 0, w / scale, h / scale);
+        ctx.restore();
+    }
+
+    function portraitHero(x, y, w, h) {
+        heroBackdrop(x, y, w, h, h - 112);
+        progress(x + 27, y + 63, 525, false, 29);
+        title(card.name, x + 25, y + 153, 564, 'left', 84);
+        largerPanel(weapon, x + 24, y + 208, 527, 184);
+        const half = (w - 62) / 2;
+        largerPanel(talents, x + 24, y + 441, half, 145);
+        largerPanel(constellations, x + 38 + half, y + 441, half, 145);
+    }
+
+    function stats(x, y, w, h) {
         panel(x, y, w, h);
         text(copy.attributes, x + 21, y + 40, { size: 26, weight: 700 });
-        const rows = Math.ceil(card.stats.length / columns);
-        const step = Math.min(72, (h - 68) / Math.max(rows, 1));
-        const span = (w - 40) / columns;
+        const step = Math.min(72, (h - 68) / Math.max(card.stats.length, 1));
+        const left = x + 20;
+        const end = x + w - 20;
         const small = step < 43;
         card.stats.forEach((stat, i) => {
-            const left = x + 20 + Math.floor(i / rows) * span;
-            const end = left + span - (columns > 1 ? 13 : 0);
-            const baseline = y + 66 + (i % rows) * step;
-            if (i % rows) line(left, baseline - (small ? 19 : 24), end);
+            const baseline = y + 66 + i * step;
+            if (i) line(left, baseline - (small ? 19 : 24), end);
             image(stat.image, left, baseline - 19, 22, 22);
-            text(stat.label, left + 32, baseline, { size: small ? 15 : 18, fill: colors.muted, max: end - left - 112 });
+            text(stat.label, left + 32, baseline, { size: small ? 15 : 18, fill: stat.highlighted ? accent : colors.muted, max: end - left - 112 });
             text(stat.number, end, baseline, { size: small ? 19 : 24, weight: 700,
-                align: 'right', fill: stat.key.startsWith('crit') ? accent : colors.ink, max: 106 });
+                align: 'right', fill: stat.highlighted ? accent : colors.ink, max: 106 });
             if (stat.split) text(stat.split, end, baseline + (small ? 13 : 16), {
                 size: small ? 10 : 12, fill: colors.muted, align: 'right',
             });
+        });
+    }
+
+    function portraitStats(x, y, w, h) {
+        panel(x, y, w, h);
+        text(copy.attributes, x + 24, y + 48, { size: 38, weight: 700 });
+        const length = Math.ceil(card.stats.length / 2);
+        if (!length) return;
+        const compact = length > 5;
+        const nameSize = compact ? 27 : 30;
+        const valueSize = compact ? 31 : 36;
+        const splitSize = compact ? 16 : 19;
+        const rows = Array.from({ length }, (_, index) => [card.stats[index], card.stats[index + length]]);
+        const rowHeights = rows.map(row => (compact ? 35 : 49) + (row.some(stat => stat?.split) ? 16 : 0));
+        const extra = Math.min(28, (h - 78 - rowHeights.reduce((sum, rowHeight) => sum + rowHeight, 0)) / length);
+        const span = (w - 48) / 2;
+        let top = y + 64;
+        line(x + w / 2, top, x + w / 2, y + h - 14);
+        rows.forEach((row, index) => {
+            const rowHeight = rowHeights[index] + extra;
+            const middle = top + rowHeight / 2;
+            if (index) line(x + 24, top, x + w - 24);
+            row.forEach((stat, column) => {
+                if (!stat) return;
+                const left = x + 24 + column * span + (column ? 12 : 0);
+                const end = x + 24 + (column + 1) * span - (column ? 0 : 12);
+                const baseline = stat.split ? middle + 1 : middle + 11;
+                image(stat.image, left, middle - 15, 30, 30);
+                text(stat.label, left + 40, middle + 9, {
+                    size: nameSize, max: end - left - 174, fill: stat.highlighted ? accent : colors.muted,
+                });
+                text(stat.number, end, baseline, {
+                    size: valueSize, weight: 700, align: 'right', max: 130, fill: stat.highlighted ? accent : colors.ink,
+                });
+                if (stat.split) text(stat.split, end, baseline + splitSize + 1, {
+                    size: splitSize, align: 'right', fill: colors.muted, max: 155,
+                });
+            });
+            top += rowHeight;
         });
     }
 
@@ -453,7 +520,7 @@ export function renderCharacterCard(canvas, card, layout, { colors, texture, ill
         }
     }
 
-    function rolls(sub, x, y, w, size = 16) {
+    function rolls(sub, x, y, w, size = 16, dotSize = 6) {
         font(size, 650);
         const valueWidth = ctx.measureText(sub.value).width;
         text(sub.value, x + w, y, { size, weight: 650, align: 'right' });
@@ -462,7 +529,7 @@ export function renderCharacterCard(canvas, card, layout, { colors, texture, ill
         for (let i = 0; i < total; i++) {
             ctx.save();
             ctx.globalAlpha = i < sub.count ? 1 : .23;
-            panel(x + i * 10, y + 6, 6, 6, accent, 1.5, null);
+            panel(x + i * (dotSize + 4), y + 6, dotSize, dotSize, accent, 1.5, null);
             ctx.restore();
         }
     }
@@ -493,42 +560,98 @@ export function renderCharacterCard(canvas, card, layout, { colors, texture, ill
         });
     }
 
-    function pieceRow(artifact, x, y, w, h, table = false) {
+    function equipmentRow(artifact, x, y, w, h) {
         panel(x, y, w, h, colors.panel, 14);
-        const icon = table ? 84 : 118;
+        const icon = 84;
         panel(x + 10, y + (h - icon) / 2, icon, icon, colors.tile, 11, null);
         image(artifact.image, x + 14, y + (h - icon) / 2 + 4, icon - 8, icon - 8);
         const nameX = x + icon + 23;
-        const mainX = x + (table ? 422 : 477);
-        const subsX = x + (table ? 577 : 652);
+        const mainX = x + 422;
+        const subsX = x + 577;
         text(pieceLabel(artifact), nameX, y + 25, { size: 14, weight: 700, fill: colors.gold });
-        const nameHeight = pieceTitle(artifact, nameX, y + 51, mainX - nameX - 16, table ? 19 : 22);
+        const nameHeight = pieceTitle(artifact, nameX, y + 51, mainX - nameX - 16, 19);
         if (!artifact.name) return;
         text(artifact.set, nameX, y + 53 + nameHeight, { size: 15, fill: colors.muted, max: mainX - nameX - 16 });
         text(artifact.main, mainX, y + 33, { size: 16, fill: colors.muted, max: subsX - mainX - 15 });
         text(artifact.mainValue, mainX, y + 65, { size: 26, weight: 700, max: subsX - mainX - 15 });
-        if (table) text(artifact.cv, x + w - 17, y + 59, { size: 22, weight: 700, fill: accent, align: 'right' });
-        else text(`${artifact.cv} CV`, mainX, y + 94, { size: 17, weight: 650, fill: accent });
-        const cols = table ? 2 : 1;
-        const span = table ? 182 : w - (subsX - x) - 20;
+        text(artifact.cv, x + w - 17, y + 59, { size: 22, weight: 700, fill: accent, align: 'right' });
         artifact.substats.forEach((sub, i) => {
-            rolls(sub, subsX + (i % cols) * (span + 15), y + (table ? 30 : 22) + Math.floor(i / cols) * (table ? 48 : 34),
-                span, table ? 16 : 18);
+            rolls(sub, subsX + (i % 2) * 197, y + 30 + Math.floor(i / 2) * 48, 182);
+        });
+    }
+
+    function centeredStack(x, y, w, rows) {
+        const gap = 3;
+        const height = rows.reduce((sum, row) => sum + row.size, (rows.length - 1) * gap);
+        let top = y - height / 2;
+        for (const { value, ...style } of rows) {
+            text(value, x, top + style.size * .83, { ...style, align: 'center', max: w });
+            top += style.size + gap;
+        }
+    }
+
+    function portraitPiece(artifact, x, y, w, h) {
+        panel(x, y, w, h, colors.panel, 14);
+        const middle = y + h / 2;
+        const icon = 83;
+        panel(x + 13, middle - icon / 2, icon, icon, colors.tile, 10, null);
+        image(artifact.image, x + 17, middle - icon / 2 + 4, icon - 8, icon - 8);
+        const identityWidth = 285;
+        const names = wrapLines(artifact.name ?? copy.empty, identityWidth, 28, 700);
+        const identity = [
+            { value: pieceLabel(artifact), size: 21, weight: 700, fill: colors.gold },
+            ...names.map(value => ({ value, size: 28, weight: 700 })),
+        ];
+        if (artifact.name) identity.push({ value: artifact.set, size: 21, fill: colors.muted });
+        centeredStack(x + 110 + identityWidth / 2, middle, identityWidth, identity);
+        if (!artifact.name) return;
+
+        const mainWidth = 164;
+        const main = wrapLines(artifact.main, mainWidth, 23, 400)
+            .map(value => ({ value, size: 23, fill: colors.muted }));
+        main.push({ value: artifact.mainValue, size: 33, weight: 700 },
+            { value: `${artifact.cv} CV`, size: 22, weight: 650, fill: accent });
+        centeredStack(x + 416 + mainWidth / 2, middle, mainWidth, main);
+        line(x + 404, y + 14, x + 404, y + h - 14);
+        line(x + 588, y + 14, x + 588, y + h - 14);
+
+        const subsX = x + 606;
+        const gap = 16;
+        const span = (w - 606 - 17 - gap) / 2;
+        const rowCount = Math.ceil(artifact.substats.length / 2);
+        if (rowCount > 1) line(subsX, middle + 1, x + w - 17);
+        artifact.substats.forEach((sub, i) => {
+            const baseline = middle + 4 + (Math.floor(i / 2) - (rowCount - 1) / 2) * 46;
+            rolls(sub, subsX + (i % 2) * (span + gap), baseline, span, 24, 8);
+        });
+    }
+
+    function artifactSummaryStrip(x, y, w, metrics, h = 42) {
+        const tall = h > 42;
+        const column = w / metrics.length;
+        panel(x, y, w, h, colors.panel, 9);
+        metrics.forEach(({ label, value }, i) => {
+            const left = x + i * column;
+            const center = left + column / 2;
+            if (i) line(left, y + 7, left, y + h - 7);
+            text(label, center, y + (tall ? 21 : 16), { size: tall ? 19 : 14, fill: colors.muted, align: 'center', max: column - 16 });
+            text(value, center, y + h - 8, { size: tall ? 24 : 17, weight: 700, fill: accent, align: 'center', max: column - 16 });
         });
     }
 
     function horizontal() {
         hero(40, 32, 935, 548);
         stats(996, 32, 644, 548);
-        artifactHeading(40, 633, 1600);
-        card.artifacts.forEach((artifact, i) => pieceTile(artifact, 40 + i * 323, 658, 308, 318));
+        const offset = artifactMetrics ? 17 : 0;
+        artifactHeading(40, 633 - offset, 1600);
+        card.artifacts.forEach((artifact, i) => pieceTile(artifact, 40 + i * 323, 658 - offset, 308, artifactMetrics ? 294 : 318));
     }
 
     function vertical() {
-        hero(36, 30, 1008, 537);
-        stats(36, 587, 1008, 345, 2);
-        artifactHeading(36, 983, 1008);
-        card.artifacts.forEach((artifact, i) => pieceRow(artifact, 36, 1008 + i * 170, 1008, 152));
+        portraitHero(36, 30, 1008, 610);
+        portraitStats(36, 652, 1008, 416);
+        artifactHeading(36, 1110, 1008);
+        card.artifacts.forEach((artifact, i) => portraitPiece(artifact, 36, 1132 + i * 137, 1008, 128));
     }
 
     function equipment() {
@@ -540,13 +663,15 @@ export function renderCharacterCard(canvas, card, layout, { colors, texture, ill
         weapon(590, 47, 336, 138);
         talents(939, 47, 336, 138);
         constellations(1288, 47, 336, 138, 3);
-        stats(40, 222, 447, 708);
+        stats(40, 222, 447, artifactMetrics ? 681 : 708);
         artifactHeading(508, 264, 1132);
         line(508, 283, 1640);
         skyLabelPlate(508, 289, 1132, 27);
         [[copy.piece, 525], [copy.main, 930], [copy.substats, 1085], ['CV', 1610]]
             .forEach(([label, x]) => text(label, x, 307, { size: 14, fill: colors.muted, weight: 650 }));
-        card.artifacts.forEach((artifact, i) => pieceRow(artifact, 508, 325 + i * 122, 1132, 114, true));
+        const step = artifactMetrics ? 117 : 122;
+        const rowHeight = artifactMetrics ? 110 : 114;
+        card.artifacts.forEach((artifact, i) => equipmentRow(artifact, 508, 325 + i * step, 1132, rowHeight));
     }
 
     function square() {
@@ -580,6 +705,10 @@ export function renderCharacterCard(canvas, card, layout, { colors, texture, ill
 
     background();
     ({ horizontal, vertical, equipment, square })[layout]();
+    if (artifactMetrics) {
+        const stripHeight = layout === 'vertical' ? 54 : 42;
+        artifactSummaryStrip(40, height - 48 - stripHeight, xRight - 40, artifactMetrics, stripHeight);
+    }
     line(40, height - 42, xRight);
     text('RESHAPE', 40, height - 21, { size: 13, weight: 700, fill: colors.muted });
     const frame = ornamentedFrame(card.frame, width, height, colors.ink);
