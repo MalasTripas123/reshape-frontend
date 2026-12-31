@@ -3,9 +3,9 @@ import { characterWeapon } from '../domain/character-weapon.js';
 import { getCurrentLanguage, t } from '../ui/language.js';
 import { characterConstellation, characterTalents } from '../domain/character-talents.js';
 import { isPlayerUid, playerSummary } from '../domain/player-directory.js';
+import { getApiBaseUrls, LOCAL_API_BASE_URL } from './api-endpoints.js';
 
-const REMOTE_API_BASE_URL = 'https://reshape-backend-api.onrender.com';
-const LOCAL_API_BASE_URL = 'http://127.0.0.1:3000';
+export { getApiBaseUrls };
 const LOCAL_LOOKUP_TIMEOUT_MS = 3000;
 const LOCAL_RETRY_DELAY_MS = 30000;
 let retryLocalLookupAt = 0;
@@ -148,27 +148,6 @@ async function fetchApiJson(baseUrl, path, options) {
     const data = await response.json().catch(() => null);
     options.signal?.throwIfAborted();
     return { response, data };
-}
-
-export function getApiBaseUrls() {
-    const configuredBaseUrl = normalizeApiBaseUrl(globalThis.APP_CONFIG?.apiBaseUrl);
-    if (configuredBaseUrl) return [configuredBaseUrl];
-
-    if (isLocalFrontend()) {
-        return [LOCAL_API_BASE_URL, REMOTE_API_BASE_URL];
-    }
-
-    return [REMOTE_API_BASE_URL];
-}
-
-function normalizeApiBaseUrl(baseUrl) {
-    if (typeof baseUrl !== 'string') return '';
-    return baseUrl.trim().replace(/\/+$/, '');
-}
-
-function isLocalFrontend() {
-    const hostname = globalThis.location?.hostname || '';
-    return hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '::1';
 }
 
 export function normalizeEnkaProfile(uid, data) {

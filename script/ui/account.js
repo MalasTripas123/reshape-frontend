@@ -115,24 +115,14 @@ export function initAccountEvents(selectProfile) {
     });
     render();
     const existingToken = readToken();
-    const googleRedirect = takeGoogleRedirect();
     window.addEventListener('storage', event => {
         if (event.key !== rememberedKey && event.key !== null) return;
         const token = authUser?.token ?? existingToken;
         if (token?.startsWith('rm_') && readToken() !== token) void updateSession(null);
     });
-    let restoration;
-    if (existingToken) {
-        restoreAccountScope();
-        restoration = restoreSession(existingToken);
-    }
     window.addEventListener('pageshow', event => {
         if (event.persisted && googleNavigating) location.reload();
     });
-    if (googleRedirect) {
-        dialog.showModal();
-        void resumeGoogleRedirect(googleRedirect.owner, restoration);
-    }
     function openEmailAction() {
         const link = readEmailLink();
         if (!link) return;
@@ -142,8 +132,27 @@ export function initAccountEvents(selectProfile) {
         if (!dialog.open) dialog.showModal();
         void prepareConfiguration();
     }
-    window.addEventListener('hashchange', openEmailAction);
-    openEmailAction();
+    return {
+        needsAccountBackend() {
+            if (readToken() || new URLSearchParams(location.hash.slice(1)).has('reshapeAuth')) return true;
+            try { return Boolean(sessionStorage.getItem(googleRedirectKey)); } catch { return false; }
+        },
+        async restore(signal) {
+            const token = readToken();
+            if (!token) return;
+            restoreAccountScope();
+            await restoreSession(token, AbortSignal.any([signal, AbortSignal.timeout(15_000)]));
+        },
+        openInitialActions() {
+            const googleRedirect = takeGoogleRedirect();
+            if (googleRedirect) {
+                dialog.showModal();
+                void resumeGoogleRedirect(googleRedirect.owner);
+            }
+            window.addEventListener('hashchange', openEmailAction);
+            openEmailAction();
+        },
+    };
 }
 
 function readEmailLink() {
@@ -200,19 +209,21 @@ async function prepareGoogle() {
     }
 }
 
-async function restoreSession(existingToken) {
+async function restoreSession(existingToken, signal) {
     const revision = authRevision;
+    let user;
     try {
-        const { user } = await accountRequest('/account/auth/session', { user: { token: existingToken }, signal: AbortSignal.timeout(12_000) });
-        if (revision === authRevision) await updateSession({ ...user, token: existingToken }, false);
+        ({ user } = await accountRequest('/account/auth/session', { user: { token: existingToken }, signal }));
+        if (!user?.uid) throw new Error('invalid-session-response');
     } catch (error) {
         if (revision !== authRevision) return;
-        await setAccountUser(null);
-        if (error.status === 401) clearToken(existingToken);
+        if (error.status !== 401) throw error;
+        clearToken(existingToken);
     }
+    if (revision === authRevision) await updateSession(user && { ...user, token: existingToken }, { persist: false, signal });
 }
 
-async function updateSession(user, persist = true) {
+async function updateSession(user, { persist = true, signal } = {}) {
     const revision = ++authRevision;
     if (authUser?.uid !== user?.uid) {
         importData = undefined;
@@ -228,8 +239,9 @@ async function updateSession(user, persist = true) {
     notice.textContent = '';
     notice.hidden = true;
     try {
-        await setAccountUser(user);
+        await setAccountUser(user, { signal });
     } catch (error) {
+        if (signal) throw error;
         if (revision === authRevision) status = accountErrorText(error);
     }
     if (revision === authRevision) render();
@@ -484,10 +496,10 @@ async function continueWithGoogle(link) {
     await completeGoogleSignIn(result.user, owner);
 }
 
-async function resumeGoogleRedirect(owner, restoration) {
+async function resumeGoogleRedirect(owner) {
     return run(async () => {
         try {
-            await Promise.all([prepareConfiguration(), restoration]);
+            await prepareConfiguration();
             if (!firebase) throw googleError ?? configError ?? new Error('auth-google-not-configured');
             const result = await firebase.sdk.getRedirectResult(firebase.auth);
             if (!result) throw new Error('auth-google-redirect-cancelled');
@@ -576,7 +588,7 @@ async function clickAction(button) {
             await accountRequest('/account/auth/session', { method: 'DELETE', user: authUser, signal: AbortSignal.timeout(5_000) }).catch(() => {});
             await updateSession(null);
         }
-        if (accountAction === 'retry-session') await updateSession(authUser, false);
+        if (accountAction === 'retry-session') await updateSession(authUser, { persist: false });
         if (accountAction === 'add-password') {
             await signedRequest('/account/auth/add-password', { method: 'POST', body: { language: document.documentElement.lang } });
             status = accountText('passwordLinkSent');

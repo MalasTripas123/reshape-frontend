@@ -388,9 +388,14 @@
             pointer-events: auto;
         }
 
-        body.is-loading {
+        body:is(.is-loading, .is-starting) {
             overflow: hidden;
         }
+        body.is-starting > :not(.loading-overlay) { display: none; }
+        .loading-overlay.can-retry :is(.loading-spinner, .loading-progress) { display: none; }
+        .loading-overlay.can-retry .loading-copy { grid-column: 1 / -1; }
+        #loading-retry { grid-column: 1 / -1; justify-self: start; }
+        #loading-retry[hidden] { display: none; }
 
         .loading-modal {
             width: min(360px, 100%);
@@ -422,7 +427,7 @@
             border-width: 2px;
         }
         @media (prefers-reduced-motion: reduce) {
-            .loading-spinner.player-search-spinner { animation: none; }
+            .loading-spinner, .loading-progress span { animation: none; }
         }
 
         .loading-copy h2 {

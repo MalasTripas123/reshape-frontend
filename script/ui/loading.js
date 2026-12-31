@@ -24,6 +24,8 @@ function clearLoadingTimers() {
 export function showLoading({
     title = t('search.loadingSearch'),
     message = t('loading.connecting'),
+    waitingKey = 'loading.waking',
+    retry = false,
 } = {}) {
     const { overlay, title: titleElement, message: messageElement } = getLoadingElements();
     if (!overlay || !titleElement || !messageElement) return;
@@ -31,12 +33,17 @@ export function showLoading({
     clearLoadingTimers();
     titleElement.innerText = title;
     messageElement.innerText = message;
+    const retryButton = overlay.querySelector('#loading-retry');
+    retryButton.textContent = t('loading.retry');
+    retryButton.hidden = !retry;
+    overlay.classList.toggle('can-retry', retry);
     overlay.classList.add('show');
     overlay.setAttribute('aria-hidden', 'false');
     document.body.classList.add('is-loading');
 
+    if (retry) return;
     activeTimers = loadingSteps.map(step => setTimeout(() => {
-        messageElement.innerText = t(step.messageKey);
+        messageElement.innerText = t(step.messageKey === 'loading.waking' ? waitingKey : step.messageKey);
     }, step.delay));
 }
 

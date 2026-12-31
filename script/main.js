@@ -10,17 +10,23 @@ import { initAccountEvents } from './ui/account.js';
 import { initPlanSharing } from './ui/plan-sharing.js';
 import { currentSelectedChar } from './state.js';
 
-//console.log('CONECTADO AL MAIN');
-
-initAccountEvents(uid => openPlayerProfile({ uid }));
-initLanguageEvents();
-initThemeEvents();
-initPageAtmosphere();
-initSectionNavigation();
-initSearchEvents();
-initPlayerEvents();
-initCharacterEvents();
-initMaximizerEvents();
-initPlanSharing(() => {
-    if (currentSelectedChar) showCharacter(currentSelectedChar.avatarId, false);
-});
+export function prepareApp() {
+    const account = initAccountEvents(uid => openPlayerProfile({ uid }));
+    initLanguageEvents();
+    return {
+        account,
+        start() {
+            initThemeEvents();
+            initPageAtmosphere();
+            initSectionNavigation();
+            initPlayerEvents();
+            initCharacterEvents();
+            initMaximizerEvents();
+            initPlanSharing(() => {
+                if (currentSelectedChar) showCharacter(currentSelectedChar.avatarId, false);
+            });
+            initSearchEvents();
+            account.openInitialActions();
+        },
+    };
+}

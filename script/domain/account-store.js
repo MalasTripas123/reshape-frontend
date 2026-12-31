@@ -28,7 +28,7 @@ export function restoreAccountScope() {
     restoring = true;
 }
 
-export async function setAccountUser(user) {
+export async function setAccountUser(user, { signal } = {}) {
     restoring = false;
     if (user?.uid && user.uid === account?.user.uid && user.token === account.user.token && account.ready) return;
     if (account) {
@@ -39,8 +39,9 @@ export async function setAccountUser(user) {
     notify('scope');
     if (!account) return;
     const context = account;
-    const data = await request(context, '/account');
+    const data = await request(context, '/account', { signal });
     if (!current(context)) return;
+    if (!Array.isArray(data.favorites) || !Array.isArray(data.history)) throw new Error('accounts-unavailable');
     context.data = data;
     context.ready = true;
     notify('scope');
@@ -48,7 +49,8 @@ export async function setAccountUser(user) {
 
 const current = context => context === account && !context.controller.signal.aborted;
 const request = (context, path, options) => accountRequest(path, {
-    ...options, user: context.user, signal: context.controller.signal,
+    ...options, user: context.user,
+    signal: options?.signal ? AbortSignal.any([context.controller.signal, options.signal]) : context.controller.signal,
 });
 
 function handleFailure(context, error) {

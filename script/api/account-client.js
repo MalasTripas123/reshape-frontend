@@ -1,4 +1,4 @@
-import { getApiBaseUrls } from './enka-client.js';
+import { getApiBaseUrls } from './api-endpoints.js';
 
 export async function accountRequest(path, { user, signal, method = 'GET', body } = {}) {
     const headers = { Accept: 'application/json' };

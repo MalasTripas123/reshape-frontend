@@ -6,20 +6,21 @@
     <title>Reshape</title>
     <meta name="description" content="Optimiza los artefactos de tus personajes de Genshin Impact y planifica tus metas de atributos con Reshape.">
     <link rel="icon" type="image/png" sizes="256x256" href="./assets/dust_of_enlightenment_icon.png">
-    <link rel="stylesheet" href="style.css?v=character-build-notices">
+    <link rel="stylesheet" href="style.css?v=server-startup">
     <!-- Update the form and its shared translations together, including imports from cached modules. -->
     <script type="importmap">
         {
             "imports": {
-                "./script/ui/account.js": "./script/ui/account.js?v=profile-link",
+                "./script/ui/account.js": "./script/ui/account.js?v=server-startup",
                 "./script/ui/account-copy.js": "./script/ui/account-copy.js?v=plan-notice",
                 "./script/ui/search.js": "./script/ui/search.js?v=character-card-section",
                 "./script/ui/player-directory.js": "./script/ui/player-directory.js?v=profile-link",
                 "./script/ui/plan-sharing.js": "./script/ui/plan-sharing.js?v=plan-notice",
-                "./script/domain/account-store.js": "./script/domain/account-store.js?v=profile-link",
-                "./script/api/account-client.js": "./script/api/account-client.js?v=remember-me",
-                "./script/api/enka-client.js": "./script/api/enka-client.js?v=artifact-registry",
-                "./script/ui/language.js": "./script/ui/language.js?v=character-card-summary",
+                "./script/domain/account-store.js": "./script/domain/account-store.js?v=server-startup",
+                "./script/api/account-client.js": "./script/api/account-client.js?v=server-startup",
+                "./script/api/enka-client.js": "./script/api/enka-client.js?v=server-startup",
+                "./script/ui/language.js": "./script/ui/language.js?v=server-startup",
+                "./script/ui/loading.js": "./script/ui/loading.js?v=server-startup",
                 "./script/ui/navigation.js": "./script/ui/navigation.js?v=compact-section-nav",
                 "./script/ui/character.js": "./script/ui/character.js?v=character-card-nav",
                 "./script/ui/character-card.js": "./script/ui/character-card.js?v=character-card-portrait",
@@ -40,7 +41,7 @@
         }
     </script>
 </head>
-<body data-theme="dark">
+<body class="is-starting" data-theme="dark">
     <script>
         // Apply the saved palette before any visible content is parsed.
         (() => {
@@ -494,15 +495,16 @@
         </footer>
     </main>
     <div id="loading-overlay" class="loading-overlay" aria-hidden="true">
-        <div class="loading-modal" role="status" aria-live="polite">
+        <div class="loading-modal">
             <div class="loading-spinner" aria-hidden="true"></div>
-            <div class="loading-copy">
-                <h2 id="loading-title" data-i18n="search.loadingSearch">Buscando jugador</h2>
-                <p id="loading-message" data-i18n="loading.connecting">Conectando con el servidor...</p>
+            <div class="loading-copy" role="status">
+                <h2 id="loading-title">Iniciando Reshape</h2>
+                <p id="loading-message">Conectando con el servidor...</p>
             </div>
             <div class="loading-progress" aria-hidden="true"><span></span></div>
+            <button type="button" id="loading-retry" class="fav-menu-btn" hidden>Volver a intentar</button>
         </div>
     </div>
-    <script type="module" src="script/main.js?v=character-card-portrait"></script>
+    <script type="module" src="script/startup.js?v=server-startup"></script>
 </body>
 </html>
